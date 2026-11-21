@@ -1,191 +1,123 @@
-/* auto-generated */
+/* hand-maintained — canonical source of truth for the org logging providers.
+ *
+ * `validate:` struct tags drive pkg/validate.FromType. See
+ * nodelibs/schema/src/orgLogging.ts and the tag DSL on
+ * go-libs/schema/ipSet/models.go. The ElasticLogging .xor and the region-enum leaf
+ * types (CloudWatchLoggingRegion, StackdriverLoggingLocation) are attached in
+ * validate.go.
+ */
 
 package orgLogging
 
-type CloudWatchLoggingRegion string
-
-const (
-	CloudWatchLoggingRegionUsEast1      CloudWatchLoggingRegion = "us-east-1"
-	CloudWatchLoggingRegionUsEast2      CloudWatchLoggingRegion = "us-east-2"
-	CloudWatchLoggingRegionUsWest1      CloudWatchLoggingRegion = "us-west-1"
-	CloudWatchLoggingRegionUsWest2      CloudWatchLoggingRegion = "us-west-2"
-	CloudWatchLoggingRegionApSouth1     CloudWatchLoggingRegion = "ap-south-1"
-	CloudWatchLoggingRegionApNortheast2 CloudWatchLoggingRegion = "ap-northeast-2"
-	CloudWatchLoggingRegionApSoutheast1 CloudWatchLoggingRegion = "ap-southeast-1"
-	CloudWatchLoggingRegionApSoutheast2 CloudWatchLoggingRegion = "ap-southeast-2"
-	CloudWatchLoggingRegionApNortheast1 CloudWatchLoggingRegion = "ap-northeast-1"
-	CloudWatchLoggingRegionEuCentral1   CloudWatchLoggingRegion = "eu-central-1"
-	CloudWatchLoggingRegionEuWest1      CloudWatchLoggingRegion = "eu-west-1"
-	CloudWatchLoggingRegionEuWest2      CloudWatchLoggingRegion = "eu-west-2"
-	CloudWatchLoggingRegionEuSouth1     CloudWatchLoggingRegion = "eu-south-1"
-	CloudWatchLoggingRegionEuWest3      CloudWatchLoggingRegion = "eu-west-3"
-	CloudWatchLoggingRegionEuNorth1     CloudWatchLoggingRegion = "eu-north-1"
-	CloudWatchLoggingRegionMeSouth1     CloudWatchLoggingRegion = "me-south-1"
-	CloudWatchLoggingRegionSaEast1      CloudWatchLoggingRegion = "sa-east-1"
-	CloudWatchLoggingRegionAfSouth1     CloudWatchLoggingRegion = "af-south-1"
-)
+// CloudWatchLoggingRegion is orgLogging.ts:148 `Joi.string().valid(...AWS_REGIONS)`;
+// EnumValues (below) carries the AWS_REGIONS list in TS declaration order.
+type CloudWatchLoggingRegion string //ts:'us-east-1' | 'us-east-2' | 'us-west-1' | 'us-west-2' | 'ap-south-1' | 'ap-northeast-2' | 'ap-southeast-1' | 'ap-southeast-2' | 'ap-northeast-1' | 'eu-central-1' | 'eu-west-1' | 'eu-west-2' | 'eu-south-1' | 'eu-west-3' | 'eu-north-1' | 'me-south-1' | 'sa-east-1' | 'af-south-1'
 
 type CloudWatchLoggingExtractFields map[string]string
 
 type CloudWatchLogging struct {
-	Region        CloudWatchLoggingRegion        `json:"region,omitempty"`
-	Credentials   string                         `json:"credentials"`
-	RetentionDays *float32                       `json:"retentionDays,omitempty"`
-	GroupName     string                         `json:"groupName"`
-	StreamName    string                         `json:"streamName"`
-	ExtractFields CloudWatchLoggingExtractFields `json:"extractFields,omitempty"`
+	Region        CloudWatchLoggingRegion        `json:"region,omitzero"`
+	Credentials   SecretLink                     `json:"credentials"`
+	RetentionDays *float64                       `json:"retentionDays,omitzero"`
+	GroupName     FluentBitTemplate              `json:"groupName"`
+	StreamName    FluentBitTemplate              `json:"streamName"`
+	ExtractFields CloudWatchLoggingExtractFields `json:"extractFields,omitzero"`
 }
 
 type CoralogixLoggingCluster string
 
-const (
-	CoralogixLoggingClusterCoralogixCom       CoralogixLoggingCluster = "coralogix.com"
-	CoralogixLoggingClusterCoralogixUs        CoralogixLoggingCluster = "coralogix.us"
-	CoralogixLoggingClusterAppCoralogixIn     CoralogixLoggingCluster = "app.coralogix.in"
-	CoralogixLoggingClusterAppEu2CoralogixCom CoralogixLoggingCluster = "app.eu2.coralogix.com"
-	CoralogixLoggingClusterAppCoralogixsgCom  CoralogixLoggingCluster = "app.coralogixsg.com"
-)
-
 type CoralogixLogging struct {
-	Cluster     CoralogixLoggingCluster `json:"cluster,omitempty"`
-	Credentials string                  `json:"credentials"`
-	App         string                  `json:"app,omitempty"`
-	Subsystem   string                  `json:"subsystem,omitempty"`
+	Cluster     CoralogixLoggingCluster `json:"cluster,omitzero"`
+	Credentials SecretLink              `json:"credentials"`
+	App         LogPattern              `json:"app,omitzero"`
+	Subsystem   LogPattern              `json:"subsystem,omitzero"`
 }
 
 type DatadogLoggingHost string
 
-const (
-	DatadogLoggingHostHttpIntakeLogsDatadoghqCom    DatadogLoggingHost = "http-intake.logs.datadoghq.com"
-	DatadogLoggingHostHttpIntakeLogsUs3DatadoghqCom DatadogLoggingHost = "http-intake.logs.us3.datadoghq.com"
-	DatadogLoggingHostHttpIntakeLogsUs5DatadoghqCom DatadogLoggingHost = "http-intake.logs.us5.datadoghq.com"
-	DatadogLoggingHostHttpIntakeLogsDatadoghqEu     DatadogLoggingHost = "http-intake.logs.datadoghq.eu"
-)
-
 type DatadogLogging struct {
-	Host        DatadogLoggingHost `json:"host,omitempty"`
-	Credentials string             `json:"credentials"`
+	Host        DatadogLoggingHost `json:"host,omitzero"`
+	Credentials SecretLink         `json:"credentials"`
 }
 
+// ElasticLoggingAws ports orgLogging.ts AwsProvider.
 type ElasticLoggingAws struct {
-	Host        string  `json:"host"`
-	Port        float32 `json:"port"`
-	Index       string  `json:"index"`
-	Type        string  `json:"type"`
-	Credentials string  `json:"credentials"`
-	Region      string  `json:"region"`
+	Host        EsAmazonHost `json:"host"`
+	Port        float64      `json:"port"`
+	Index       string       `json:"index"`
+	Type        string       `json:"type"`
+	Credentials SecretLink   `json:"credentials"`
+	Region      string       `json:"region"`
 }
 
+// ElasticLoggingElasticCloud ports orgLogging.ts ElastiCloudProvider.
 type ElasticLoggingElasticCloud struct {
-	Index       string `json:"index"`
-	Type        string `json:"type"`
-	Credentials string `json:"credentials"`
-	CloudId     string `json:"cloudId"`
+	Index       string     `json:"index"`
+	Type        string     `json:"type"`
+	Credentials SecretLink `json:"credentials"`
+	CloudId     string     `json:"cloudId"`
 }
 
+// ElasticLoggingGeneric ports orgLogging.ts GenericESProvider.
 type ElasticLoggingGeneric struct {
-	Host        string   `json:"host"`
-	Port        *float32 `json:"port,omitempty"`
-	Path        string   `json:"path,omitempty"`
-	Index       string   `json:"index"`
-	Type        string   `json:"type"`
-	Credentials string   `json:"credentials"`
-	Username    string   `json:"username,omitempty"`
-	Password    string   `json:"password,omitempty"`
+	Host        EsHost     `json:"host"`
+	Port        *float64   `json:"port,omitzero"`
+	Path        EsPath     `json:"path,omitzero"`
+	Index       string     `json:"index"`
+	Type        string     `json:"type"`
+	Credentials SecretLink `json:"credentials"`
+	Username    string     `json:"username,omitzero"`
+	Password    string     `json:"password,omitzero"`
 }
 
+// ElasticLogging ports orgLogging.ts:224. .xor(elasticCloud, aws, generic) is
+// attached by ValidationRule in validate.go.
 type ElasticLogging struct {
-	Aws          ElasticLoggingAws          `json:"aws,omitempty"`
-	ElasticCloud ElasticLoggingElasticCloud `json:"elasticCloud,omitempty"`
-	Generic      ElasticLoggingGeneric      `json:"generic,omitempty"`
+	Aws          *ElasticLoggingAws          `json:"aws,omitzero"`
+	ElasticCloud *ElasticLoggingElasticCloud `json:"elasticCloud,omitzero"`
+	Generic      *ElasticLoggingGeneric      `json:"generic,omitzero"`
 }
 
 type FluentdLogging struct {
-	Host string   `json:"host"`
-	Port *float32 `json:"port,omitempty"`
+	Host string       `json:"host"`
+	Port *FluentdPort `json:"port,omitzero"`
 }
 
 type LogzioLoggingListenerHost string
 
-const (
-	LogzioLoggingListenerHostListenerLogzIo   LogzioLoggingListenerHost = "listener.logz.io"
-	LogzioLoggingListenerHostListenerNlLogzIo LogzioLoggingListenerHost = "listener-nl.logz.io"
-)
-
 type LogzioLogging struct {
-	ListenerHost LogzioLoggingListenerHost `json:"listenerHost,omitempty"`
-	Credentials  string                    `json:"credentials"`
+	ListenerHost LogzioLoggingListenerHost `json:"listenerHost,omitzero"`
+	Credentials  SecretLink                `json:"credentials"`
 }
 
 type LokiLogging struct {
-	Endpoint    string `json:"endpoint"`
-	Credentials string `json:"credentials,omitempty"`
-	TenantId    string `json:"tenantId,omitempty"`
+	Endpoint    string     `json:"endpoint"`
+	Credentials SecretLink `json:"credentials,omitzero"`
+	TenantId    string     `json:"tenantId,omitzero"`
 }
 
 type OpenTelemetryLoggingHeaders map[string]string
 
 type OpenTelemetryLogging struct {
 	Endpoint    string                      `json:"endpoint"`
-	Headers     OpenTelemetryLoggingHeaders `json:"headers,omitempty"`
-	Credentials string                      `json:"credentials,omitempty"`
+	Headers     OpenTelemetryLoggingHeaders `json:"headers,omitzero"`
+	Credentials SecretLink                  `json:"credentials,omitzero"`
 }
 
 type S3Logging struct {
-	Bucket      string `json:"bucket"`
-	Region      string `json:"region"`
-	Prefix      string `json:"prefix,omitempty"`
-	Credentials string `json:"credentials"`
+	Bucket      string     `json:"bucket"`
+	Region      string     `json:"region"`
+	Prefix      string     `json:"prefix,omitzero"`
+	Credentials SecretLink `json:"credentials"`
 }
 
-type StackdriverLoggingLocation string
-
-const (
-	StackdriverLoggingLocationUsEast1                StackdriverLoggingLocation = "us-east1"
-	StackdriverLoggingLocationUsEast4                StackdriverLoggingLocation = "us-east4"
-	StackdriverLoggingLocationUsCentral1             StackdriverLoggingLocation = "us-central1"
-	StackdriverLoggingLocationUsWest1                StackdriverLoggingLocation = "us-west1"
-	StackdriverLoggingLocationEuropeWest4            StackdriverLoggingLocation = "europe-west4"
-	StackdriverLoggingLocationEuropeWest1            StackdriverLoggingLocation = "europe-west1"
-	StackdriverLoggingLocationEuropeWest3            StackdriverLoggingLocation = "europe-west3"
-	StackdriverLoggingLocationEuropeWest2            StackdriverLoggingLocation = "europe-west2"
-	StackdriverLoggingLocationAsiaEast1              StackdriverLoggingLocation = "asia-east1"
-	StackdriverLoggingLocationAsiaSoutheast1         StackdriverLoggingLocation = "asia-southeast1"
-	StackdriverLoggingLocationAsiaNortheast1         StackdriverLoggingLocation = "asia-northeast1"
-	StackdriverLoggingLocationAsiaSouth1             StackdriverLoggingLocation = "asia-south1"
-	StackdriverLoggingLocationAustraliaSoutheast1    StackdriverLoggingLocation = "australia-southeast1"
-	StackdriverLoggingLocationSouthamericaEast1      StackdriverLoggingLocation = "southamerica-east1"
-	StackdriverLoggingLocationAfricaSouth1           StackdriverLoggingLocation = "africa-south1"
-	StackdriverLoggingLocationAsiaEast2              StackdriverLoggingLocation = "asia-east2"
-	StackdriverLoggingLocationAsiaNortheast2         StackdriverLoggingLocation = "asia-northeast2"
-	StackdriverLoggingLocationAsiaNortheast3         StackdriverLoggingLocation = "asia-northeast3"
-	StackdriverLoggingLocationAsiaSouth2             StackdriverLoggingLocation = "asia-south2"
-	StackdriverLoggingLocationAsiaSoutheast2         StackdriverLoggingLocation = "asia-southeast2"
-	StackdriverLoggingLocationAustraliaSoutheast2    StackdriverLoggingLocation = "australia-southeast2"
-	StackdriverLoggingLocationEuropeCentral2         StackdriverLoggingLocation = "europe-central2"
-	StackdriverLoggingLocationEuropeNorth1           StackdriverLoggingLocation = "europe-north1"
-	StackdriverLoggingLocationEuropeSouthwest1       StackdriverLoggingLocation = "europe-southwest1"
-	StackdriverLoggingLocationEuropeWest10           StackdriverLoggingLocation = "europe-west10"
-	StackdriverLoggingLocationEuropeWest12           StackdriverLoggingLocation = "europe-west12"
-	StackdriverLoggingLocationEuropeWest6            StackdriverLoggingLocation = "europe-west6"
-	StackdriverLoggingLocationEuropeWest8            StackdriverLoggingLocation = "europe-west8"
-	StackdriverLoggingLocationEuropeWest9            StackdriverLoggingLocation = "europe-west9"
-	StackdriverLoggingLocationMeCentral1             StackdriverLoggingLocation = "me-central1"
-	StackdriverLoggingLocationMeCentral2             StackdriverLoggingLocation = "me-central2"
-	StackdriverLoggingLocationMeWest1                StackdriverLoggingLocation = "me-west1"
-	StackdriverLoggingLocationNorthamericaNortheast1 StackdriverLoggingLocation = "northamerica-northeast1"
-	StackdriverLoggingLocationNorthamericaNortheast2 StackdriverLoggingLocation = "northamerica-northeast2"
-	StackdriverLoggingLocationSouthamericaWest1      StackdriverLoggingLocation = "southamerica-west1"
-	StackdriverLoggingLocationUsEast5                StackdriverLoggingLocation = "us-east5"
-	StackdriverLoggingLocationUsSouth1               StackdriverLoggingLocation = "us-south1"
-	StackdriverLoggingLocationUsWest2                StackdriverLoggingLocation = "us-west2"
-	StackdriverLoggingLocationUsWest3                StackdriverLoggingLocation = "us-west3"
-	StackdriverLoggingLocationUsWest4                StackdriverLoggingLocation = "us-west4"
-)
+// StackdriverLoggingLocation is orgLogging.ts:232 `Joi.string().valid(...GCP_REGIONS)`;
+// EnumValues (below) carries the GCP_REGIONS list in TS declaration order.
+type StackdriverLoggingLocation string //ts:'us-east1' | 'us-east4' | 'us-central1' | 'us-west1' | 'europe-west4' | 'europe-west1' | 'europe-west3' | 'europe-west2' | 'asia-east1' | 'asia-southeast1' | 'asia-northeast1' | 'asia-south1' | 'australia-southeast1' | 'southamerica-east1' | 'africa-south1' | 'asia-east2' | 'asia-northeast2' | 'asia-northeast3' | 'asia-south2' | 'asia-southeast2' | 'australia-southeast2' | 'europe-central2' | 'europe-north1' | 'europe-southwest1' | 'europe-west10' | 'europe-west12' | 'europe-west6' | 'europe-west8' | 'europe-west9' | 'me-central1' | 'me-central2' | 'me-west1' | 'northamerica-northeast1' | 'northamerica-northeast2' | 'southamerica-west1' | 'us-east5' | 'us-south1' | 'us-west2' | 'us-west3' | 'us-west4'
 
 type StackdriverLogging struct {
-	Credentials string                     `json:"credentials"`
-	Location    StackdriverLoggingLocation `json:"location,omitempty"`
+	Credentials SecretLink                 `json:"credentials"`
+	Location    StackdriverLoggingLocation `json:"location,omitzero"`
 }
 
 type SyslogLoggingMode string
@@ -205,8 +137,36 @@ const (
 
 type SyslogLogging struct {
 	Host     string              `json:"host"`
-	Port     float32             `json:"port"`
-	Mode     SyslogLoggingMode   `json:"mode,omitempty"`
-	Format   SyslogLoggingFormat `json:"format,omitempty"`
-	Severity float32             `json:"severity"`
+	Port     float64             `json:"port"`
+	Mode     SyslogLoggingMode   `json:"mode,omitzero"`
+	Format   SyslogLoggingFormat `json:"format,omitzero"`
+	Severity float64             `json:"severity"`
 }
+
+// --- validation leaf types (ValidationRule methods live in validate.go) ---
+
+// SecretLink is a localLink string pointing to a resource of kind secret. Fields
+// keep their required/optional modifier tag.
+type SecretLink string
+
+// FluentBitTemplate is a fluent-bit template string: every $...$ pair must contain
+// a '.' or ',' separator.
+type FluentBitTemplate string
+
+// LogPattern is a log pattern string: only {org}/{gvc}/{workload}/{location}
+// template vars are allowed.
+type LogPattern string
+
+// EsHost is an RFC-1123-ish hostname (Joi.string().hostname()).
+type EsHost string
+
+// EsAmazonHost is a hostname that must additionally end with es.amazonaws.com
+// (validHostname then esAmazonHost, in that order).
+type EsAmazonHost string
+
+// EsPath is an elasticsearch path that must start with '/'.
+type EsPath string
+
+// FluentdPort is the fluentd port. The field's min/max/integer/default modifier
+// tags layer on top of the required-with-default custom.
+type FluentdPort float64
