@@ -53,6 +53,11 @@ func TestToHTTPStatus(t *testing.T) {
 			expected: http.StatusServiceUnavailable,
 		},
 		{
+			name:     "rate limited error",
+			err:      RateLimited("slow down"),
+			expected: http.StatusTooManyRequests,
+		},
+		{
 			name:     "legacy ErrorCode",
 			err:      NewErrorCode("custom", http.StatusTeapot),
 			expected: http.StatusTeapot,

@@ -24,6 +24,8 @@ func ToHTTPStatus(err error) int {
 			return http.StatusForbidden
 		case ErrKindUnavailable:
 			return http.StatusServiceUnavailable
+		case ErrKindRateLimited:
+			return http.StatusTooManyRequests
 		case ErrKindInternal:
 			return http.StatusInternalServerError
 		default:

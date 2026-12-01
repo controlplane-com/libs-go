@@ -13,6 +13,7 @@ const (
 	ErrKindForbidden    ErrorKind = "forbidden"
 	ErrKindInternal     ErrorKind = "internal"
 	ErrKindUnavailable  ErrorKind = "unavailable"
+	ErrKindRateLimited  ErrorKind = "rate_limited"
 )
 
 // DomainError represents a business logic error without HTTP coupling.
@@ -108,4 +109,9 @@ func Internalf(cause error, format string, args ...interface{}) *DomainError {
 // Unavailable creates an unavailable error (maps to 503 Service Unavailable)
 func Unavailable(msg string) *DomainError {
 	return &DomainError{Kind: ErrKindUnavailable, Message: msg}
+}
+
+// RateLimited creates a rate-limited error (maps to 429 Too Many Requests)
+func RateLimited(msg string) *DomainError {
+	return &DomainError{Kind: ErrKindRateLimited, Message: msg}
 }
