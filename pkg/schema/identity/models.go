@@ -19,6 +19,9 @@ type AwsRoleName string //ts:export
 // PolicyRef ports `PolicyRef` (identity.ts:11).
 type PolicyRef string //ts:export
 
+// AwsInlinePolicy ports `AwsInlinePolicy`: the policy document as text, validated and compacted by the Joi schema.
+type AwsInlinePolicy string //ts:export
+
 // GcpRoleName ports `GcpRoleName` (identity.ts:15).
 type GcpRoleName string //ts:export
 
@@ -88,6 +91,7 @@ type NetworkPortList []NetworkPort
 type AwsIdentity struct {
 	CloudAccountLink CloudAccountLink   `json:"cloudAccountLink"`
 	PolicyRefs       []PolicyRef        `json:"policyRefs,omitzero"`
+	InlinePolicy     AwsInlinePolicy    `json:"inlinePolicy,omitzero"`
 	TrustPolicy      *AwsPolicyDocument `json:"trustPolicy,omitzero"`
 	RoleName         AwsRoleName        `json:"roleName,omitzero"`
 }
