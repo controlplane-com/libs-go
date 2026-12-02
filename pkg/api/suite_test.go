@@ -156,7 +156,7 @@ func (s *IntegrationSuite) createTestAccount(ctx context.Context) (string, error
 			AccountName: "Integration Test Account",
 			Description: "libs-go-integration-test",
 			Email:       testEmail,
-			Phone:       "555-1234",
+			Phone:       "+14155552671",
 			Address: &api.BillingAddress{
 				Address1:   "123 Test Street",
 				City:       "Test City",
@@ -212,7 +212,7 @@ func (s *IntegrationSuite) updateOrgQuota(ctx context.Context, accountID string,
 			"fullName":    "Integration Test Account",
 			"accountName": "libs-go-integration-test",
 			"email":       fmt.Sprintf("%s@example.com", s.testOrg),
-			"phone":       "555-1234",
+			"phone":       "+14155552671",
 			"address": map[string]string{
 				"address1":   "123 Test Street",
 				"city":       "Test City",

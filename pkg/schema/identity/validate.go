@@ -130,11 +130,11 @@ func (Identity) ValidationRule() *validate.Rule {
 }
 
 // ValidationRule reflects AwsIdentity and layers its presence relations
-// (identity.ts:24): exactly one of roleName/policyRefs, at most one of
-// roleName/trustPolicy.
+// (identity.ts AwsIdentity): exactly one of roleName/policyRefs/inlinePolicy, at most
+// one of roleName/trustPolicy. Only Joi validates inlinePolicy's text.
 func (AwsIdentity) ValidationRule() *validate.Rule {
 	return validate.Reflect(AwsIdentity{}).
-		Xor("roleName", "policyRefs").
+		Xor("roleName", "policyRefs", "inlinePolicy").
 		Oxor("roleName", "trustPolicy")
 }
 
