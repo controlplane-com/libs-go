@@ -155,8 +155,9 @@ func RouteCanaryRule() *validate.Rule {
 // RouteCanaryAffinityRule ports domain.ts RouteCanaryAffinity.
 func RouteCanaryAffinityRule() *validate.Rule {
 	return validate.Object(map[string]*validate.Rule{
-		"cookie": validate.String().Regex(sessionCookieRe).Max(64).Required(),
-	})
+		"cookie": validate.String().Regex(sessionCookieRe).Max(64).Optional(),
+		"header": validate.String().Regex(sessionCookieRe).Max(64).Optional(),
+	}).Or("cookie", "header")
 }
 
 // RouteSessionAffinityRule ports domain.ts RouteSessionAffinity.

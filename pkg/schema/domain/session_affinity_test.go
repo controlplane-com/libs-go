@@ -25,7 +25,10 @@ func TestRouteSessionAffinity(t *testing.T) {
 		{"invalid cookie name", port("443", route("/", "a;b", "")), "pattern"},
 		{"cookie name too long", port("443", route("/", strings.Repeat("x", 65), "")), "64"},
 		{"canary required", port("443", `{"prefix":"/","workloadLink":"//gvc/g/workload/w","sessionAffinity":{}}`), "required"},
-		{"cookie required", port("443", `{"prefix":"/","workloadLink":"//gvc/g/workload/w","sessionAffinity":{"canary":{}}}`), "required"},
+		{"cookie or header required", port("443", `{"prefix":"/","workloadLink":"//gvc/g/workload/w","sessionAffinity":{"canary":{}}}`), "at least one of"},
+		{"header only", port("443", `{"prefix":"/","workloadLink":"//gvc/g/workload/w","sessionAffinity":{"canary":{"header":"visitor_id"}}}`), ""},
+		{"header and cookie", port("443", strings.Replace(route("/", "a", ""), `"cookie":"a"`, `"cookie":"a","header":"X-User"`, 1)), ""},
+		{"invalid header name", port("443", `{"prefix":"/","workloadLink":"//gvc/g/workload/w","sessionAffinity":{"canary":{"header":"a:b"}}}`), "pattern"},
 	} {
 		body := `{"acceptAllHosts":true,"ports":[` + c.ports + `]}`
 		_, verr := validate.Decode[DomainSpec](validate.Bytes(body), &validate.Context{Org: "o", Gvc: "g"}, validate.Prefs{})

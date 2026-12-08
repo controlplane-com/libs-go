@@ -126,12 +126,18 @@ var awsPolicyArnRe = regexp.MustCompile(`^arn:(aws|aws-us-gov|aws-cn):iam::([0-9
 
 func (AwsPolicyArn) ValidationRule() *validate.Rule { return validate.String().Regex(awsPolicyArnRe) }
 
-// gcpProjectIDRe ports GcpConfig.projectId's regex (cloudaccount.ts),
-// formerly RegisterPattern("gcpProjectId", …). Joi applies min/max separately, so
-// those stay declarative tags on the field.
-var gcpProjectIDRe = regexp.MustCompile(`[a-z]([a-z]|-|[0-9])+`)
+// gcpProjectIDRe ports GcpConfig.projectId's regex (cloudaccount.ts); anchored, so it
+// also fixes the length and bans the quotes and newlines the old one let through.
+var gcpProjectIDRe = regexp.MustCompile(`^[a-z][-a-z0-9]{4,28}[a-z0-9]$`)
 
 func (GcpProjectId) ValidationRule() *validate.Rule { return validate.String().Regex(gcpProjectIDRe) }
+
+// gcpBridgeAccountEmailRe is GCP_BRIDGE_ACCOUNT_EMAIL (nodelibs/misc/src/gcpBridge.ts).
+var gcpBridgeAccountEmailRe = regexp.MustCompile(`^cpln-[0-9][a-z0-9]{17}@[a-z][-a-z0-9]{4,28}[a-z0-9]\.iam\.gserviceaccount\.com$`)
+
+func (GcpBridgeAccountEmail) ValidationRule() *validate.Rule {
+	return validate.String().Regex(gcpBridgeAccountEmailRe)
+}
 
 // suffixRe is CloudAccountSuffix (cloudaccount.ts): 1-7 lowercase letters and digits.
 var suffixRe = regexp.MustCompile(`^[a-z0-9]{1,7}$`)

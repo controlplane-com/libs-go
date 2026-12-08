@@ -37,6 +37,43 @@ func TestBaseLocalLinkExpandAndKind(t *testing.T) {
 	}
 }
 
+func TestBaseLocalLinkRefusesDotSegments(t *testing.T) {
+	s := validate.ObjectSchema(validate.Object(map[string]*validate.Rule{"link": LocalLinkRule()}))
+	ctx := &validate.Context{Org: "attacker", Gvc: "g"}
+	for _, link := range []string{
+		"//cloudaccount/../../victim/cloudaccount/acc",
+		"/org/attacker/cloudaccount/../../victim/cloudaccount/acc",
+		"//secret/./x",
+		"//cloudaccount/%2e%2e/%2e%2e/victim/cloudaccount/acc",
+		"//cloudaccount/.%2e/x",
+		`//cloudaccount/..\..\victim`,
+		"//cloudaccount/.\t./.\n./victim/cloudaccount/x",
+		"//cloudaccount/x/..\x01",
+	} {
+		if err := s.ApplyCtx(map[string]any{"link": link}, ctx, validate.Prefs{}); err == nil {
+			t.Errorf("%s: expected to be refused", link)
+		}
+	}
+	for _, link := range []string{"//cloudaccount/acc", "//secret/a.b", "//cloudaccount/..acc", "/org/attacker/secret/x"} {
+		if err := s.ApplyCtx(map[string]any{"link": link}, ctx, validate.Prefs{}); err != nil {
+			t.Errorf("%s: rejected: %v", link, err)
+		}
+	}
+}
+
+func TestBaseImageLinkRefusesDotSegments(t *testing.T) {
+	for _, link := range []string{"/org/attacker/image/../../victim/image/x:1", "//image/%2E%2E/x:1", `//image/..\x:1`} {
+		if _, err := ExpandImageLink(link, "attacker", "g"); err == nil {
+			t.Errorf("%s: expected to be refused", link)
+		}
+	}
+	for _, link := range []string{"//image/x:1.2", "/org/attacker/image/x:1", "nginx:1.25"} {
+		if _, err := ExpandImageLink(link, "attacker", "g"); err != nil {
+			t.Errorf("%s: rejected: %v", link, err)
+		}
+	}
+}
+
 func TestBaseTagsCustom(t *testing.T) {
 	r := Tags(nil).ValidationRule()
 	s := validate.ObjectSchema(validate.Object(map[string]*validate.Rule{"tags": r}))

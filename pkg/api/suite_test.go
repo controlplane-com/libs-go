@@ -195,17 +195,16 @@ func (s *IntegrationSuite) createTestAccount(ctx context.Context) (string, error
 	}
 	s.T().Log("Updated org quota to 10")
 
+	if err := s.verifyPhone(ctx, accountResp.ID); err != nil {
+		return "", fmt.Errorf("verify phone: %w", err)
+	}
+	s.T().Log("Verified phone")
+
 	return accountResp.ID, nil
 }
 
 // updateOrgQuota updates the org quota for an account using a raw HTTP request.
 func (s *IntegrationSuite) updateOrgQuota(ctx context.Context, accountID string, quota int) error {
-	billingURL := os.Getenv("BILLING_URL")
-	if billingURL == "" {
-		return fmt.Errorf("BILLING_URL not set")
-	}
-
-	url := fmt.Sprintf("%s/account/%s", billingURL, accountID)
 	// PUT requires all required account fields
 	body := map[string]any{
 		"account": map[string]any{
@@ -226,12 +225,30 @@ func (s *IntegrationSuite) updateOrgQuota(ctx context.Context, accountID string,
 			"orgQuota": quota,
 		},
 	}
+	return s.billingRequest(ctx, http.MethodPut, "/account/"+accountID, body)
+}
+
+// verifyPhone verifies the account's phone with the code billing-ng's Twilio stub approves.
+func (s *IntegrationSuite) verifyPhone(ctx context.Context, accountID string) error {
+	path := fmt.Sprintf("/account/%s/account-verification", accountID)
+	if err := s.billingRequest(ctx, http.MethodPost, path, map[string]any{}); err != nil {
+		return err
+	}
+	return s.billingRequest(ctx, http.MethodPost, path+"/check", map[string]any{"code": "000000"})
+}
+
+// billingRequest sends a raw HTTP request to billing-ng.
+func (s *IntegrationSuite) billingRequest(ctx context.Context, method, path string, body any) error {
+	billingURL := os.Getenv("BILLING_URL")
+	if billingURL == "" {
+		return fmt.Errorf("BILLING_URL not set")
+	}
 	jsonBody, err := json.Marshal(body)
 	if err != nil {
 		return err
 	}
 
-	req, err := http.NewRequestWithContext(ctx, "PUT", url, bytes.NewReader(jsonBody))
+	req, err := http.NewRequestWithContext(ctx, method, billingURL+path, bytes.NewReader(jsonBody))
 	if err != nil {
 		return err
 	}
@@ -245,7 +262,7 @@ func (s *IntegrationSuite) updateOrgQuota(ctx context.Context, accountID string,
 	defer resp.Body.Close()
 
 	if resp.StatusCode >= 400 {
-		return fmt.Errorf("failed to update org quota: status %d", resp.StatusCode)
+		return fmt.Errorf("%s %s: status %d", method, path, resp.StatusCode)
 	}
 	return nil
 }

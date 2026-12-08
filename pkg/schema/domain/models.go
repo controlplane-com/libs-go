@@ -177,6 +177,17 @@ func (ExternalPortTlsMinProtocolVersion) EnumValues() []string {
 	return []string{"TLSV1_3", "TLSV1_2", "TLSV1_1", "TLSV1_0"}
 }
 
+type ExternalPortTlsKeyExchange string
+
+const (
+	ExternalPortTlsKeyExchangeX25519         ExternalPortTlsKeyExchange = "X25519"
+	ExternalPortTlsKeyExchangeX25519Mlkem768 ExternalPortTlsKeyExchange = "X25519MLKEM768"
+)
+
+func (ExternalPortTlsKeyExchange) EnumValues() []string {
+	return []string{"X25519", "X25519MLKEM768"}
+}
+
 type ExternalPortTlsCipherSuites string
 
 const (
@@ -229,6 +240,7 @@ type ExternalPortTlsServerCertificate struct {
 type ExternalPortTls struct {
 	MinProtocolVersion ExternalPortTlsMinProtocolVersion `json:"minProtocolVersion,omitzero" validate:"default=TLSV1_2"`
 	CipherSuites       []ExternalPortTlsCipherSuites     `json:"cipherSuites,omitzero"`
+	KeyExchange        ExternalPortTlsKeyExchange        `json:"keyExchange,omitzero"`
 	ClientCertificate  *ExternalPortTlsClientCertificate `json:"clientCertificate,omitzero"`
 	ServerCertificate  *ExternalPortTlsServerCertificate `json:"serverCertificate,omitzero"`
 }
@@ -247,6 +259,7 @@ type ExternalPort struct {
 type ExternalPortTLS struct {
 	MinProtocolVersion ExternalPortTlsMinProtocolVersion `json:"minProtocolVersion,omitzero"`
 	CipherSuites       []ExternalPortTlsCipherSuites     `json:"cipherSuites,omitzero"`
+	KeyExchange        ExternalPortTlsKeyExchange        `json:"keyExchange,omitzero"`
 	ClientCertificate  *ExternalPortTlsClientCertificate `json:"clientCertificate,omitzero"`
 	ServerCertificate  *ExternalPortTlsServerCertificate `json:"serverCertificate,omitzero"`
 }
@@ -268,7 +281,8 @@ type RouteMirror struct {
 } //ts:export
 
 type RouteCanaryAffinity struct {
-	Cookie string `json:"cookie"`
+	Cookie string `json:"cookie,omitzero"`
+	Header string `json:"header,omitzero"`
 } //ts:export
 
 type RouteSessionAffinity struct {

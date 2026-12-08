@@ -10,6 +10,8 @@ package base
 
 import (
 	"errors"
+	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -84,12 +86,37 @@ func ExpandOrgLocalLink(link, org string) string {
 	return link
 }
 
+var dotSegmentRe = regexp.MustCompile(`(?i)^(\.|%2e){1,2}$`)
+
+// isUnsafeLink ports misc/linkPath.ts: a URL parser resolves a dot segment or a backslash, and drops tabs and
+// newlines, so the link can land in another org
+func isUnsafeLink(value string) bool {
+	path := value
+	if i := strings.IndexAny(path, "?#"); i >= 0 {
+		path = path[:i]
+	}
+	for _, r := range path {
+		if r == '\\' || r <= 0x20 || r == 0x7f {
+			return true
+		}
+	}
+	for _, seg := range strings.Split(path, "/") {
+		if dotSegmentRe.MatchString(seg) {
+			return true
+		}
+	}
+	return false
+}
+
 // ExpandLocalLink ports base.ts:152-195 LocalLink.custom: lowercase-check, then
 // route the `//kind/name` link to org- or gvc-expansion (gvc-scoped kinds need the
 // request gvc), passing through internal + already-absolute same-org links.
 func ExpandLocalLink(value, org, gvc string) (string, error) {
 	if value != strings.ToLower(value) {
 		return "", errors.New("Links must be lowercase")
+	}
+	if isUnsafeLink(value) {
+		return "", errors.New("Link " + strconv.Quote(value) + " must not contain '.' or '..' segments, backslashes, whitespace or control characters")
 	}
 	if org == "" {
 		return "", errors.New("Cannot expand " + value + " to an org-local link")
@@ -125,6 +152,9 @@ func ExpandImageLink(value, org, gvc string) (string, error) {
 	}
 	if ContainsJSWhitespace(value) {
 		return "", errors.New("image links cannot contain whitespace")
+	}
+	if isUnsafeLink(value) {
+		return "", errors.New("Link " + strconv.Quote(value) + " must not contain '.' or '..' segments, backslashes, whitespace or control characters")
 	}
 	if org == "" {
 		return "", errors.New("Cannot expand " + value + " to an org-local link")

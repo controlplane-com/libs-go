@@ -146,7 +146,7 @@ type Org struct {
 
 type QuotaOverride struct {
 	Name string  `json:"name" validate:"required"`
-	Max  float64 `json:"max" validate:"required,positive"`
+	Max  float64 `json:"max" validate:"required,min=0"`
 }
 
 type OrgConfig struct {

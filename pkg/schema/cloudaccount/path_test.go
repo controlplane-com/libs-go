@@ -1,6 +1,7 @@
 package cloudaccount
 
 import (
+	"encoding/json"
 	"net/http"
 	"reflect"
 	"strings"
@@ -110,4 +111,57 @@ func TestDataIsImmutable(t *testing.T) {
 		}
 	}
 	t.Fatal("data is not among the immutable fields")
+}
+
+func TestGcpBridgeAccountEmail(t *testing.T) {
+	for email, ok := range map[string]bool{
+		"cpln-0abcdefghijklmnopq@controlplane-test-268922.iam.gserviceaccount.com": true,
+		"cpln-acme@controlplane-test-268922.iam.gserviceaccount.com":               false,
+		"cpln-aabcdefghijklmnopq@controlplane-test-268922.iam.gserviceaccount.com": false,
+		"cpln-0abcdefghijklmnopq@acme-prod.example.com":                            false,
+	} {
+		body := `{"name":"ca1","provider":"gcp","data":{"projectId":"acme-prod","bridgeAccountEmail":"` + email + `"}}`
+		if _, verr := validate.Decode[CloudAccount](validate.Bytes(body), nil, validate.Prefs{}); (verr == nil) != ok {
+			t.Errorf("%s: accepted=%v, want %v (%v)", email, verr == nil, ok, verr)
+		}
+	}
+}
+
+// TestGcpProjectIdIsAnchored mirrors cloudaccount.test.ts: the old unanchored regex
+// accepted a quote or a newline, which reached the generated onboarding script.
+func TestGcpProjectIdIsAnchored(t *testing.T) {
+	for _, tc := range []struct {
+		projectId string
+		ok        bool
+	}{
+		{"acme-prod", true},
+		{"abcdef", true},
+		{"a" + strings.Repeat("b", 28) + "9", true},
+		{"acme-prod\"\nrm -rf /tmp/x", false},
+		{"acme\"prod", false},
+		{"acme prod", false},
+		{"../../projects/victim", false},
+		{"Acme-prod", false},
+		{"acme-prod-", false},
+		{"9acme-prod", false},
+		{"acme", false},
+		{"a" + strings.Repeat("b", 29) + "9", false},
+	} {
+		ctx := &validate.Context{Org: "o1", Method: http.MethodPost}
+		body, err := json.Marshal(map[string]any{
+			"name":     "ca1",
+			"provider": "gcp",
+			"data":     map[string]any{"projectId": tc.projectId},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, verr := validate.Decode[CloudAccount](validate.Bytes(string(body)), ctx, validate.Prefs{})
+		if tc.ok && verr != nil {
+			t.Errorf("projectId %q rejected: %v", tc.projectId, verr)
+		}
+		if !tc.ok && verr == nil {
+			t.Errorf("projectId %q accepted", tc.projectId)
+		}
+	}
 }
