@@ -28,6 +28,9 @@ type AwsPolicyArn string
 // `pattern=gcpProjectId` tag (Joi.string().regex(gcpProjectIDRe)).
 type GcpProjectId string
 
+// GcpBridgeAccountEmail is the bridge service account data-service assigns a GCP account on create.
+type GcpBridgeAccountEmail string
+
 // SecretLink is an org-local link constrained to a "secret" resource — the
 // strongly-typed replacement for the `localLink=secret` tag on the azure/ngs
 // credential body (Joi LocalLink.custom(toKind('secret')), cloudaccount.ts).
@@ -69,7 +72,8 @@ type CloudAccount struct {
 }
 
 type GcpConfig struct {
-	ProjectId GcpProjectId `json:"projectId"`
+	ProjectId          GcpProjectId          `json:"projectId"`
+	BridgeAccountEmail GcpBridgeAccountEmail `json:"bridgeAccountEmail,omitzero"`
 }
 
 type InstructionsData map[string]any

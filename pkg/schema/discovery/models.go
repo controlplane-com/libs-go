@@ -23,6 +23,7 @@ type DiscoveryEndpoints struct {
 	K8sCrdExporter    string `json:"k8s-crd-exporter,omitzero"`
 	Mcp               string `json:"mcp,omitzero"`
 	Auth              string `json:"auth,omitzero"`
+	Builder           string `json:"builder,omitzero"`
 }
 
 type DiscoveryFirebase struct {
