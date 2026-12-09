@@ -22,7 +22,6 @@ func NewListIterator[T any](client *DataServiceClient, url string) *ListIterator
 }
 
 func (i *ListIterator[T]) Next() bool {
-	var list base.GenericList[T]
 	//If we haven't iterated through the most recent collection...
 	if i.currentItemIndex < len(i.items)-1 {
 		i.currentItemIndex++
@@ -33,6 +32,7 @@ func (i *ListIterator[T]) Next() bool {
 	//as the server hands out a next link — stopping there would silently
 	//truncate the listing.
 	for i.nextUrl != "" {
+		var list base.GenericList[T]
 		fetched := i.nextUrl
 		_, err := i.client.Get(i.nextUrl, &list)
 		if err != nil {

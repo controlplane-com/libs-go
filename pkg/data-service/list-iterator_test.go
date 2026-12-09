@@ -97,3 +97,17 @@ func TestListIteratorEmptyList(t *testing.T) {
 		t.Fatalf("expected no items, got %v", items)
 	}
 }
+
+func TestListIteratorDoesNotReuseAnEmptyPagesLinks(t *testing.T) {
+	_, client := listServer(t, map[string]string{
+		"/org":      page(nil, "/org?pt=1"),
+		"/org?pt=1": `{"items":[{"name":"a"}]}`,
+	})
+	items, err := NewListIterator[testItem](client, "/org").List()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(items) != 1 || items[0].Name != "a" {
+		t.Fatalf("expected [a], got %v", items)
+	}
+}
