@@ -200,6 +200,12 @@ func (s *IntegrationSuite) createTestAccount(ctx context.Context) (string, error
 	}
 	s.T().Log("Verified phone")
 
+	// Hobby orgs get no agents, which the agent tests need.
+	if err := s.billingRequest(ctx, http.MethodPut, "/account/"+accountResp.ID+"/plan", map[string]any{"plan": "pro"}); err != nil {
+		return "", fmt.Errorf("set pro plan: %w", err)
+	}
+	s.T().Log("Moved to the pro plan")
+
 	return accountResp.ID, nil
 }
 
