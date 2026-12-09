@@ -22,22 +22,22 @@ func (ServiceAccountOrigin) EnumValues() []string {
 }
 
 type ServiceAccount struct {
-	Id           string               `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string               `json:"id,omitzero"`
 	Name         base.Name            `json:"name,omitzero"`
 	Kind         base.Kind            `json:"kind,omitzero"`
-	Version      *float64             `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string               `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         ServiceAccountTags   `json:"tags,omitzero" validate:"default={}"`
-	Created      string               `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string               `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links           `json:"links,omitzero" validate:"readOnly"`
-	Keys         []ServiceAccountKey  `json:"keys,omitzero" validate:"readOnly"`
-	Origin       ServiceAccountOrigin `json:"origin,omitzero" validate:"default=default,optional,readOnly"`
+	Version      *float64             `json:"version,omitzero"`
+	Description  string               `json:"description,omitzero"`
+	Tags         ServiceAccountTags   `json:"tags,omitzero"`
+	Created      string               `json:"created,omitzero"`
+	LastModified string               `json:"lastModified,omitzero"`
+	Links        base.Links           `json:"links,omitzero"`
+	Keys         []ServiceAccountKey  `json:"keys,omitzero"`
+	Origin       ServiceAccountOrigin `json:"origin,omitzero"`
 }
 
 type ServiceAccountKey struct {
-	Name        string `json:"name,omitzero" validate:"readOnly"`
-	Created     string `json:"created,omitzero" validate:"date,readOnly"`
-	Key         string `json:"key,omitzero" validate:"readOnly"`
-	Description string `json:"description" validate:"required,trim,max=250,allow="`
+	Name        string `json:"name,omitzero"`
+	Created     string `json:"created,omitzero"`
+	Key         string `json:"key,omitzero"`
+	Description string `json:"description"`
 }

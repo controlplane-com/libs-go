@@ -57,11 +57,11 @@ func (IpAddressState) EnumValues() []string {
 }
 
 type IpAddress struct {
-	Name    LocationLink   `json:"name" validate:"required"`
-	Ip      Ipv4NoCidr     `json:"ip" validate:"required"`
-	Id      string         `json:"id" validate:"required"`
-	State   IpAddressState `json:"state,omitzero" validate:"required"`
-	Created string         `json:"created" validate:"date,required"`
+	Name    LocationLink   `json:"name"`
+	Ip      Ipv4NoCidr     `json:"ip"`
+	Id      string         `json:"id"`
+	State   IpAddressState `json:"state,omitzero"`
+	Created string         `json:"created"`
 }
 
 // IpSetTags is an alias for base.Tags so the reflection base-type registry
@@ -69,21 +69,21 @@ type IpAddress struct {
 type IpSetTags = base.Tags
 
 type IpSetSpec struct {
-	Link      WorkloadOrGvcLink `json:"link,omitzero" validate:"optional"`
+	Link      WorkloadOrGvcLink `json:"link,omitzero"`
 	Locations []IpSetLocation   `json:"locations,omitzero"`
 }
 
 type IpSet struct {
-	Id           string       `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string       `json:"id,omitzero"`
 	Name         base.Name    `json:"name,omitzero"`
 	Kind         base.Kind    `json:"kind,omitzero"`
-	Version      *float64     `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string       `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         IpSetTags    `json:"tags,omitzero" validate:"default={}"`
-	Created      string       `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string       `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links   `json:"links,omitzero" validate:"readOnly"`
-	Spec         IpSetSpec    `json:"spec" validate:"required"`
+	Version      *float64     `json:"version,omitzero"`
+	Description  string       `json:"description,omitzero"`
+	Tags         IpSetTags    `json:"tags,omitzero"`
+	Created      string       `json:"created,omitzero"`
+	LastModified string       `json:"lastModified,omitzero"`
+	Links        base.Links   `json:"links,omitzero"`
+	Spec         IpSetSpec    `json:"spec"`
 	Status       *IpSetStatus `json:"status,omitzero"`
 }
 
@@ -95,12 +95,12 @@ const (
 )
 
 type IpSetLocation struct {
-	Name            LocationLink                 `json:"name" validate:"required"`
-	RetentionPolicy IpSetLocationRetentionPolicy `json:"retentionPolicy,omitzero" validate:"valid=keep|free,required"`
+	Name            LocationLink                 `json:"name"`
+	RetentionPolicy IpSetLocationRetentionPolicy `json:"retentionPolicy,omitzero"`
 }
 
 type IpSetStatus struct {
 	IpAddresses []IpAddress `json:"ipAddresses,omitzero"`
-	Error       string      `json:"error,omitzero" validate:"optional"`
-	Warning     string      `json:"warning,omitzero" validate:"optional"`
+	Error       string      `json:"error,omitzero"`
+	Warning     string      `json:"warning,omitzero"`
 }

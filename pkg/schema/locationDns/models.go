@@ -20,17 +20,17 @@ func (LocationDnsMessageOperation) EnumValues() []string {
 }
 
 type LocationDnsMessage struct {
-	Org                string                      `json:"org" validate:"required"`
-	Gvc                string                      `json:"gvc" validate:"required"`
-	GvcAlias           string                      `json:"gvcAlias" validate:"required"`
-	Workload           string                      `json:"workload" validate:"required"`
+	Org                string                      `json:"org"`
+	Gvc                string                      `json:"gvc"`
+	GvcAlias           string                      `json:"gvcAlias"`
+	Workload           string                      `json:"workload"`
 	WorkloadId         string                      `json:"workloadId,omitzero"`
-	Operation          LocationDnsMessageOperation `json:"operation,omitzero" validate:"valid=update|delete,required"`
+	Operation          LocationDnsMessageOperation `json:"operation,omitzero"`
 	DeleteReason       string                      `json:"deleteReason,omitzero"`
-	Name               string                      `json:"name" validate:"required"`
-	Target             string                      `json:"target" validate:"required"`
+	Name               string                      `json:"name"`
+	Target             string                      `json:"target"`
 	AvailabilityZone   string                      `json:"availabilityZone,omitzero"`
-	RoutingTier        *float64                    `json:"routingTier,omitzero" validate:"integer,min=0"`
-	LatencyOffsetMs    *float64                    `json:"latencyOffsetMs,omitzero" validate:"integer"`
-	LatencyToleranceMs *float64                    `json:"latencyToleranceMs,omitzero" validate:"integer,min=0"`
+	RoutingTier        *float64                    `json:"routingTier,omitzero"`
+	LatencyOffsetMs    *float64                    `json:"latencyOffsetMs,omitzero"`
+	LatencyToleranceMs *float64                    `json:"latencyToleranceMs,omitzero"`
 }

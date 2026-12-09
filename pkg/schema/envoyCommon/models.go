@@ -69,7 +69,7 @@ type ConfigSource struct {
 }
 
 type CustomHealthCheck struct {
-	Name         string `json:"name" validate:"required"`
+	Name         string `json:"name"`
 	Typed_config any    `json:"typed_config,omitzero"`
 }
 
@@ -115,7 +115,7 @@ type Empty struct {
 }
 
 type EnvoyInternalAddress struct {
-	Server_listener_name string `json:"server_listener_name" validate:"required"`
+	Server_listener_name string `json:"server_listener_name"`
 	Endpoint_id          string `json:"endpoint_id,omitzero"`
 }
 
@@ -132,13 +132,13 @@ type ExtraSourceAddress struct {
 }
 
 type FractionalPercent struct {
-	Numerator   *float64 `json:"numerator,omitzero" validate:"integer"`
-	Denominator *float64 `json:"denominator,omitzero" validate:"integer,valid=100|10000|1000000"`
+	Numerator   *float64 `json:"numerator,omitzero"`
+	Denominator *float64 `json:"denominator,omitzero"`
 }
 
 type GoogleCallCredentialsServiceAccountJwtAccess struct {
 	Json_key               string   `json:"json_key,omitzero"`
-	Token_lifetime_seconds *float64 `json:"token_lifetime_seconds,omitzero" validate:"integer"`
+	Token_lifetime_seconds *float64 `json:"token_lifetime_seconds,omitzero"`
 }
 
 type GoogleCallCredentialsGoogleIam struct {
@@ -157,8 +157,8 @@ type GoogleCallCredentialsStsService struct {
 	Audience                   string `json:"audience,omitzero"`
 	Scope                      string `json:"scope,omitzero"`
 	Requested_token_type       string `json:"requested_token_type,omitzero"`
-	Subject_token_path         string `json:"subject_token_path" validate:"required"`
-	Subject_token_type         string `json:"subject_token_type" validate:"required"`
+	Subject_token_path         string `json:"subject_token_path"`
+	Subject_token_type         string `json:"subject_token_type"`
 	Actor_token_path           string `json:"actor_token_path,omitzero"`
 	Actor_token_type           string `json:"actor_token_type,omitzero"`
 }
@@ -180,7 +180,7 @@ type GrpcHealthCheck struct {
 }
 
 type GrpcServiceEnvoyGrpc struct {
-	Cluster_name string       `json:"cluster_name" validate:"required"`
+	Cluster_name string       `json:"cluster_name"`
 	Authority    string       `json:"authority,omitzero"`
 	Retry_policy *RetryPolicy `json:"retry_policy,omitzero"`
 }
@@ -197,10 +197,10 @@ type GrpcServiceGoogleGrpcChannelCredentials struct {
 }
 
 type GrpcServiceGoogleGrpc struct {
-	Target_uri               string                                   `json:"target_uri" validate:"required"`
+	Target_uri               string                                   `json:"target_uri"`
 	Channel_credentials      *GrpcServiceGoogleGrpcChannelCredentials `json:"channel_credentials,omitzero"`
 	Call_credentials         []GoogleCallCredentials                  `json:"call_credentials,omitzero"`
-	Stat_prefix              string                                   `json:"stat_prefix" validate:"required"`
+	Stat_prefix              string                                   `json:"stat_prefix"`
 	Credentials_factory_name string                                   `json:"credentials_factory_name,omitzero"`
 	Config                   Struct                                   `json:"config,omitzero"`
 }
@@ -222,7 +222,7 @@ const (
 )
 
 type HeaderMatcher struct {
-	Name                          string         `json:"name" validate:"required"`
+	Name                          string         `json:"name"`
 	Safe_regex_match              *RegexMatcher  `json:"safe_regex_match,omitzero"`
 	Range_match                   *IntRange      `json:"range_match,omitzero"`
 	Present_match                 *bool          `json:"present_match,omitzero"`
@@ -232,7 +232,7 @@ type HeaderMatcher struct {
 }
 
 type HeaderValue struct {
-	Key       string `json:"key" validate:"required"`
+	Key       string `json:"key"`
 	Value     string `json:"value,omitzero"`
 	Raw_value Binary `json:"raw_value,omitzero"`
 }
@@ -333,7 +333,7 @@ type Http2ProtocolOptions struct {
 
 type HttpHealthCheck struct {
 	Host                      string               `json:"host,omitzero"`
-	Path                      string               `json:"path" validate:"required"`
+	Path                      string               `json:"path"`
 	Receive                   []HealthCheckPayload `json:"receive,omitzero"`
 	Response_buffer_size      *UInt64              `json:"response_buffer_size,omitzero"`
 	Request_headers_to_add    []HeaderValueOption  `json:"request_headers_to_add,omitzero"`
@@ -372,7 +372,7 @@ type IntRange struct {
 
 type KeepaliveSettings struct {
 	Interval                 Duration `json:"interval,omitzero"`
-	Timeout                  Duration `json:"timeout" validate:"required"`
+	Timeout                  Duration `json:"timeout"`
 	Interval_jitter          *Percent `json:"interval_jitter,omitzero"`
 	Connection_idle_interval Duration `json:"connection_idle_interval,omitzero"`
 }
@@ -390,7 +390,7 @@ type Locality struct {
 }
 
 type MetadataMatcherPath struct {
-	Key string `json:"key" validate:"required"`
+	Key string `json:"key"`
 }
 
 type MetadataMatcherValue struct {
@@ -402,22 +402,22 @@ type MetadataMatcherValue struct {
 }
 
 type MetadataMatcher struct {
-	Filter string                `json:"filter" validate:"required"`
+	Filter string                `json:"filter"`
 	Path   []MetadataMatcherPath `json:"path,omitzero"`
-	Value  MetadataMatcherValue  `json:"value" validate:"required"`
+	Value  MetadataMatcherValue  `json:"value"`
 	Invert *bool                 `json:"invert,omitzero"`
 }
 
 type PathConfigSource struct {
-	Path              string            `json:"path" validate:"required"`
+	Path              string            `json:"path"`
 	Watched_directory *WatchedDirectory `json:"watched_directory,omitzero"`
 }
 
 type Percent float64
 
 type Pipe struct {
-	Path string   `json:"path" validate:"required"`
-	Mode *float64 `json:"mode,omitzero" validate:"integer"`
+	Path string   `json:"path"`
+	Mode *float64 `json:"mode,omitzero"`
 }
 
 type Port float64
@@ -425,7 +425,7 @@ type Port float64
 type Priority float64
 
 type QueryParameterMatcher struct {
-	Name          string         `json:"name" validate:"required"`
+	Name          string         `json:"name"`
 	String_match  *StringMatcher `json:"string_match,omitzero"`
 	Present_match *bool          `json:"present_match,omitzero"`
 }
@@ -436,12 +436,12 @@ type RateLimitSettings struct {
 }
 
 type RegexMatcherGoogleRe2 struct {
-	Max_program_size *float64 `json:"max_program_size,omitzero" validate:"integer"`
+	Max_program_size *float64 `json:"max_program_size,omitzero"`
 }
 
 type RegexMatcher struct {
 	Google_re2 *RegexMatcherGoogleRe2 `json:"google_re2,omitzero"`
-	Regex      string                 `json:"regex" validate:"required"`
+	Regex      string                 `json:"regex"`
 }
 
 type RequestMethod string
@@ -461,7 +461,7 @@ const (
 
 type RetryPolicy struct {
 	Retry_back_off *TimeInterval `json:"retry_back_off,omitzero"`
-	Num_retries    *float64      `json:"num_retries,omitzero" validate:"default=1"`
+	Num_retries    *float64      `json:"num_retries,omitzero"`
 }
 
 type RouteMatchGrpc struct {
@@ -503,17 +503,17 @@ const (
 
 type RuntimeDouble struct {
 	Default_value *float64 `json:"default_value,omitzero"`
-	Runtime_key   string   `json:"runtime_key" validate:"required"`
+	Runtime_key   string   `json:"runtime_key"`
 }
 
 type RuntimeFeatureFlag struct {
-	Default_value bool   `json:"default_value" validate:"required"`
-	Runtime_key   string `json:"runtime_key" validate:"required"`
+	Default_value bool   `json:"default_value"`
+	Runtime_key   string `json:"runtime_key"`
 }
 
 type RuntimeFractionalPercent struct {
 	Default_value *FractionalPercent `json:"default_value,omitzero"`
-	Runtime_key   string             `json:"runtime_key" validate:"required"`
+	Runtime_key   string             `json:"runtime_key"`
 }
 
 type SocketAddressProtocol string
@@ -525,8 +525,8 @@ const (
 
 type SocketAddress struct {
 	Protocol      SocketAddressProtocol `json:"protocol,omitzero"`
-	Address       string                `json:"address" validate:"required"`
-	Port_value    *float64              `json:"port_value,omitzero" validate:"integer"`
+	Address       string                `json:"address"`
+	Port_value    *float64              `json:"port_value,omitzero"`
 	Named_port    string                `json:"named_port,omitzero"`
 	Resolver_name any                   `json:"resolver_name,omitzero"`
 	Ipv4_compat   *bool                 `json:"ipv4_compat,omitzero"`
@@ -542,9 +542,9 @@ const (
 
 type SocketOption struct {
 	Description string            `json:"description,omitzero"`
-	Level       *float64          `json:"level,omitzero" validate:"integer"`
-	Name        *float64          `json:"name,omitzero" validate:"integer"`
-	Int_value   *float64          `json:"int_value,omitzero" validate:"integer"`
+	Level       *float64          `json:"level,omitzero"`
+	Name        *float64          `json:"name,omitzero"`
+	Int_value   *float64          `json:"int_value,omitzero"`
 	Buf_value   Binary            `json:"buf_value,omitzero"`
 	State       SocketOptionState `json:"state,omitzero"`
 }
@@ -638,7 +638,7 @@ type TcpKeepalive struct {
 }
 
 type TimeInterval struct {
-	Base_interval Duration `json:"base_interval" validate:"required"`
+	Base_interval Duration `json:"base_interval"`
 	Max_interval  Duration `json:"max_interval,omitzero"`
 }
 
@@ -654,12 +654,12 @@ type TransportSocketTypedConfig struct {
 }
 
 type TransportSocket struct {
-	Name         string                      `json:"name" validate:"required"`
+	Name         string                      `json:"name"`
 	Typed_config *TransportSocketTypedConfig `json:"typed_config,omitzero"`
 }
 
 type TypedExtensionConfig struct {
-	Name         string `json:"name" validate:"required"`
+	Name         string `json:"name"`
 	Typed_config any    `json:"typed_config,omitzero"`
 }
 
@@ -682,5 +682,10 @@ type ValueMatcher struct {
 }
 
 type WatchedDirectory struct {
-	Path string `json:"path" validate:"required"`
+	Path string `json:"path"`
 }
+
+// Binary is Joi.binary(): the wire carries a string, which Joi (convert:true)
+// turns into a Buffer. It is a defined interface type so a single RegisterTypeRule
+// covers every binary field rather than tagging each one.
+type Binary any

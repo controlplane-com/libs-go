@@ -115,7 +115,7 @@ type TritonProvider struct {
 	Connection       TritonProviderConnection     `json:"connection"`
 	Networking       *TritonProviderNetworking    `json:"networking,omitzero"`
 	PreInstallScript mk8sCommon.PreInstallScript  `json:"preInstallScript,omitzero"`
-	Location         TritonProviderLocation       `json:"location,omitzero" validate:"required"`
+	Location         TritonProviderLocation       `json:"location,omitzero"`
 	LoadBalancer     *LoadBalancerConfig          `json:"loadBalancer,omitzero"`
 	PrivateNetworkId string                       `json:"privateNetworkId"`
 	FirewallEnabled  *bool                        `json:"firewallEnabled,omitzero"`

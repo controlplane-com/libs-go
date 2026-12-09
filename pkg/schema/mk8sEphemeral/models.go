@@ -26,8 +26,8 @@ type EphemeralPool struct {
 	Taints  mk8sCommon.Taints   `json:"taints,omitzero"`
 	MaxPods *mk8sCommon.MaxPods `json:"maxPods,omitzero"`
 	Count   float64             `json:"count"`
-	Arch    EphemeralPoolArch   `json:"arch,omitzero" validate:"required"`
-	Flavor  EphemeralPoolFlavor `json:"flavor,omitzero" validate:"required"`
+	Arch    EphemeralPoolArch   `json:"arch,omitzero"`
+	Flavor  EphemeralPoolFlavor `json:"flavor,omitzero"`
 	Cpu     string              `json:"cpu"`
 	Memory  string              `json:"memory"`
 }
@@ -43,7 +43,7 @@ const (
 )
 
 type EphemeralProvider struct {
-	Location  EphemeralProviderLocation `json:"location,omitzero" validate:"required"`
+	Location  EphemeralProviderLocation `json:"location,omitzero"`
 	NodePools []EphemeralPool           `json:"nodePools,omitzero"`
 }
 

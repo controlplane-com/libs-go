@@ -57,10 +57,10 @@ type IdentityLink string
 type RetryCondition string
 
 type ContainerOverride struct {
-	Name    string              `json:"name" validate:"required"`
+	Name    string              `json:"name"`
 	Env     env.EnvCollection   `json:"env,omitzero"`
 	EnvFrom []env.EnvFromSource `json:"envFrom,omitzero"`
-	Command string              `json:"command,omitzero" validate:"max=256"`
+	Command string              `json:"command,omitzero"`
 	Args    []string            `json:"args,omitzero"`
 	Memory  Memory              `json:"memory,omitzero"`
 	Cpu     Cpu                 `json:"cpu,omitzero"`
@@ -72,15 +72,15 @@ type ContainerOverride struct {
 // deliberately NOT the generic ContainerOverride: it carries NO memory/cpu/image keys (a
 // submitted one is rejected as unknown) and NO command length cap (TS command has no max).
 type CronWorkloadContainerOverride struct {
-	Name    string            `json:"name" validate:"required"`
+	Name    string            `json:"name"`
 	Env     env.EnvCollection `json:"env,omitzero"`
 	Command string            `json:"command,omitzero"`
 	Args    []string          `json:"args,omitzero"`
 }
 
 type ContainerSpecMetrics struct {
-	Port        port.Port    `json:"port" validate:"required"`
-	Path        string       `json:"path" validate:"required,default=/metrics,max=128"`
+	Port        port.Port    `json:"port"`
+	Path        string       `json:"path"`
 	DropMetrics []base.Regex `json:"dropMetrics,omitzero"`
 }
 
@@ -98,12 +98,12 @@ func (ContainerSpecPortsProtocol) EnumValues() []string {
 }
 
 type ContainerSpecPorts struct {
-	Protocol ContainerSpecPortsProtocol `json:"protocol,omitzero" validate:"default=http"`
-	Number   port.Port                  `json:"number" validate:"required"`
+	Protocol ContainerSpecPortsProtocol `json:"protocol,omitzero"`
+	Number   port.Port                  `json:"number"`
 }
 
 type ContainerSpecReadinessProbeExec struct {
-	Command []string `json:"command,omitzero" validate:"min=1"`
+	Command []string `json:"command,omitzero"`
 }
 
 type ContainerSpecReadinessProbeGrpc struct {
@@ -115,8 +115,8 @@ type ContainerSpecReadinessProbeTcpSocket struct {
 }
 
 type ContainerSpecReadinessProbeHttpGetHttpHeaders struct {
-	Name  string `json:"name" validate:"max=128,required"`
-	Value string `json:"value" validate:"max=128,required"`
+	Name  string `json:"name"`
+	Value string `json:"value"`
 }
 
 type ContainerSpecReadinessProbeHttpGetScheme string
@@ -131,10 +131,10 @@ func (ContainerSpecReadinessProbeHttpGetScheme) EnumValues() []string {
 }
 
 type ContainerSpecReadinessProbeHttpGet struct {
-	Path        string                                   `json:"path,omitzero" validate:"default=/,max=256"`
+	Path        string                                   `json:"path,omitzero"`
 	Port        *port.Port                               `json:"port,omitzero"`
 	HttpHeaders ReadinessHttpHeaderList                  `json:"httpHeaders,omitzero"`
-	Scheme      ContainerSpecReadinessProbeHttpGetScheme `json:"scheme,omitzero" validate:"default=HTTP"`
+	Scheme      ContainerSpecReadinessProbeHttpGetScheme `json:"scheme,omitzero"`
 }
 
 type ContainerSpecReadinessProbe struct {
@@ -142,15 +142,15 @@ type ContainerSpecReadinessProbe struct {
 	Grpc                *ContainerSpecReadinessProbeGrpc      `json:"grpc,omitzero"`
 	TcpSocket           *ContainerSpecReadinessProbeTcpSocket `json:"tcpSocket,omitzero"`
 	HttpGet             *ContainerSpecReadinessProbeHttpGet   `json:"httpGet,omitzero"`
-	InitialDelaySeconds *float64                              `json:"initialDelaySeconds,omitzero" validate:"integer,min=0,max=600,default=10"`
-	PeriodSeconds       *float64                              `json:"periodSeconds,omitzero" validate:"integer,min=1,max=600,default=10"`
-	TimeoutSeconds      *float64                              `json:"timeoutSeconds,omitzero" validate:"integer,min=1,max=600,default=1"`
-	SuccessThreshold    *float64                              `json:"successThreshold,omitzero" validate:"integer,min=1,max=20,default=1"`
-	FailureThreshold    *float64                              `json:"failureThreshold,omitzero" validate:"integer,min=1,max=20,default=3"`
+	InitialDelaySeconds *float64                              `json:"initialDelaySeconds,omitzero"`
+	PeriodSeconds       *float64                              `json:"periodSeconds,omitzero"`
+	TimeoutSeconds      *float64                              `json:"timeoutSeconds,omitzero"`
+	SuccessThreshold    *float64                              `json:"successThreshold,omitzero"`
+	FailureThreshold    *float64                              `json:"failureThreshold,omitzero"`
 }
 
 type ContainerSpecLivenessProbeExec struct {
-	Command []string `json:"command,omitzero" validate:"min=1"`
+	Command []string `json:"command,omitzero"`
 }
 
 type ContainerSpecLivenessProbeGrpc struct {
@@ -162,8 +162,8 @@ type ContainerSpecLivenessProbeTcpSocket struct {
 }
 
 type ContainerSpecLivenessProbeHttpGetHttpHeaders struct {
-	Name  string `json:"name" validate:"max=128,required"`
-	Value string `json:"value" validate:"max=128,required"`
+	Name  string `json:"name"`
+	Value string `json:"value"`
 }
 
 type ContainerSpecLivenessProbeHttpGetScheme string
@@ -178,10 +178,10 @@ func (ContainerSpecLivenessProbeHttpGetScheme) EnumValues() []string {
 }
 
 type ContainerSpecLivenessProbeHttpGet struct {
-	Path        string                                  `json:"path,omitzero" validate:"default=/,max=256"`
+	Path        string                                  `json:"path,omitzero"`
 	Port        *port.Port                              `json:"port,omitzero"`
 	HttpHeaders LivenessHttpHeaderList                  `json:"httpHeaders,omitzero"`
-	Scheme      ContainerSpecLivenessProbeHttpGetScheme `json:"scheme,omitzero" validate:"default=HTTP"`
+	Scheme      ContainerSpecLivenessProbeHttpGetScheme `json:"scheme,omitzero"`
 }
 
 type ContainerSpecLivenessProbe struct {
@@ -189,22 +189,22 @@ type ContainerSpecLivenessProbe struct {
 	Grpc                *ContainerSpecLivenessProbeGrpc      `json:"grpc,omitzero"`
 	TcpSocket           *ContainerSpecLivenessProbeTcpSocket `json:"tcpSocket,omitzero"`
 	HttpGet             *ContainerSpecLivenessProbeHttpGet   `json:"httpGet,omitzero"`
-	PeriodSeconds       *float64                             `json:"periodSeconds,omitzero" validate:"integer,min=1,max=600,default=10"`
-	TimeoutSeconds      *float64                             `json:"timeoutSeconds,omitzero" validate:"integer,min=1,max=600,default=1"`
-	SuccessThreshold    *float64                             `json:"successThreshold,omitzero" validate:"integer,min=1,max=20,default=1"`
-	FailureThreshold    *float64                             `json:"failureThreshold,omitzero" validate:"integer,min=1,max=20,default=3"`
-	InitialDelaySeconds *float64                             `json:"initialDelaySeconds,omitzero" validate:"integer,min=0,max=600,default=60"`
+	PeriodSeconds       *float64                             `json:"periodSeconds,omitzero"`
+	TimeoutSeconds      *float64                             `json:"timeoutSeconds,omitzero"`
+	SuccessThreshold    *float64                             `json:"successThreshold,omitzero"`
+	FailureThreshold    *float64                             `json:"failureThreshold,omitzero"`
+	InitialDelaySeconds *float64                             `json:"initialDelaySeconds,omitzero"`
 }
 
 type ContainerSpecGpuNvidia struct {
 	Model    any      `json:"model,omitzero"`
-	Quantity *float64 `json:"quantity,omitzero" validate:"min=0,max=4,default=1"`
+	Quantity *float64 `json:"quantity,omitzero"`
 }
 
 type ContainerSpecGpuCustom struct {
-	Resource     GpuResourceName     `json:"resource" validate:"max=64,required"`
-	RuntimeClass GpuRuntimeClassName `json:"runtimeClass,omitzero" validate:"max=64"`
-	Quantity     *float64            `json:"quantity,omitzero" validate:"min=0,max=8,default=1"`
+	Resource     GpuResourceName     `json:"resource"`
+	RuntimeClass GpuRuntimeClassName `json:"runtimeClass,omitzero"`
+	Quantity     *float64            `json:"quantity,omitzero"`
 }
 
 type ContainerSpecGpu struct {
@@ -213,7 +213,7 @@ type ContainerSpecGpu struct {
 }
 
 type ContainerSpecLifecyclePostStartExec struct {
-	Command []string `json:"command,omitzero" validate:"max=256"`
+	Command []string `json:"command,omitzero"`
 }
 
 type ContainerSpecLifecyclePostStart struct {
@@ -221,7 +221,7 @@ type ContainerSpecLifecyclePostStart struct {
 }
 
 type ContainerSpecLifecyclePreStopExec struct {
-	Command []string `json:"command,omitzero" validate:"max=256"`
+	Command []string `json:"command,omitzero"`
 }
 
 type ContainerSpecLifecyclePreStop struct {
@@ -234,26 +234,26 @@ type ContainerSpecLifecycle struct {
 }
 
 type ContainerSpec struct {
-	Name           ContainerName                `json:"name,omitzero" validate:"max=64,unmodifiable"`
+	Name           ContainerName                `json:"name,omitzero"`
 	Image          ContainerImage               `json:"image,omitzero"`
-	WorkingDir     WorkingDir                   `json:"workingDir,omitzero" validate:"max=128"`
+	WorkingDir     WorkingDir                   `json:"workingDir,omitzero"`
 	Metrics        *ContainerSpecMetrics        `json:"metrics,omitzero"`
 	Port           *port.Port                   `json:"port,omitzero"`
 	Ports          []ContainerSpecPorts         `json:"ports,omitzero"`
-	Memory         Memory                       `json:"memory,omitzero" validate:"default=128Mi"`
+	Memory         Memory                       `json:"memory,omitzero"`
 	ReadinessProbe *ContainerSpecReadinessProbe `json:"readinessProbe,omitzero"`
 	LivenessProbe  *ContainerSpecLivenessProbe  `json:"livenessProbe,omitzero"`
-	Cpu            Cpu                          `json:"cpu,omitzero" validate:"default=50m"`
+	Cpu            Cpu                          `json:"cpu,omitzero"`
 	MinCpu         Cpu                          `json:"minCpu,omitzero"`
 	MinMemory      Memory                       `json:"minMemory,omitzero"`
 	Env            env.EnvCollection            `json:"env,omitzero"`
 	EnvFrom        []env.EnvFromSource          `json:"envFrom,omitzero"`
 	Gpu            *ContainerSpecGpu            `json:"gpu,omitzero"`
-	InheritEnv     *bool                        `json:"inheritEnv,omitzero" validate:"default=false"`
-	Command        string                       `json:"command,omitzero" validate:"max=256"`
+	InheritEnv     *bool                        `json:"inheritEnv,omitzero"`
+	Command        string                       `json:"command,omitzero"`
 	Args           []string                     `json:"args,omitzero"`
 	Lifecycle      *ContainerSpecLifecycle      `json:"lifecycle,omitzero"`
-	Volumes        VolumeList                   `json:"volumes,omitzero" validate:"max=15"`
+	Volumes        VolumeList                   `json:"volumes,omitzero"`
 }
 
 type Cpu string
@@ -285,7 +285,7 @@ const (
 )
 
 type FirewallSpecExternalOutboundAllowPort struct {
-	Protocol FirewallSpecExternalOutboundAllowPortProtocol `json:"protocol,omitzero" validate:"required"`
+	Protocol FirewallSpecExternalOutboundAllowPortProtocol `json:"protocol,omitzero"`
 	Number   float64                                       `json:"number"`
 }
 
@@ -339,7 +339,7 @@ type GpuResource struct {
 }
 
 type HeaderFilter struct {
-	Key           string       `json:"key" validate:"max=128,required"`
+	Key           string       `json:"key"`
 	AllowedValues []base.Regex `json:"allowedValues,omitzero"`
 	BlockedValues []base.Regex `json:"blockedValues,omitzero"`
 }
@@ -388,13 +388,13 @@ type HealthCheckSpec struct {
 }
 
 type HealthCheckStatus struct {
-	Active      bool     `json:"active" validate:"required"`
+	Active      bool     `json:"active"`
 	Success     *bool    `json:"success,omitzero"`
-	Code        *float64 `json:"code,omitzero" validate:"integer,min=200,max=599"`
+	Code        *float64 `json:"code,omitzero"`
 	Message     string   `json:"message,omitzero"`
-	Failures    *float64 `json:"failures,omitzero" validate:"integer,min=0"`
-	Successes   *float64 `json:"successes,omitzero" validate:"integer,min=0"`
-	LastChecked string   `json:"lastChecked,omitzero" validate:"date"`
+	Failures    *float64 `json:"failures,omitzero"`
+	Successes   *float64 `json:"successes,omitzero"`
+	LastChecked string   `json:"lastChecked,omitzero"`
 }
 
 type JobSpecConcurrencyPolicy string
@@ -487,8 +487,8 @@ func (LoadBalancerPortScheme) EnumValues() []string {
 }
 
 type LoadBalancerPort struct {
-	ExternalPort  float64                  `json:"externalPort" validate:"min=22,max=32768,required"`
-	Protocol      LoadBalancerPortProtocol `json:"protocol,omitzero" validate:"required"`
+	ExternalPort  float64                  `json:"externalPort"`
+	Protocol      LoadBalancerPortProtocol `json:"protocol,omitzero"`
 	Scheme        LoadBalancerPortScheme   `json:"scheme,omitzero"`
 	ContainerPort *port.Port               `json:"containerPort,omitzero"`
 }
@@ -519,7 +519,7 @@ type LoadBalancerSpec struct {
 
 type LoadBalancerStatus struct {
 	Origin string `json:"origin,omitzero"`
-	Url    string `json:"url,omitzero" validate:"uri"`
+	Url    string `json:"url,omitzero"`
 }
 
 type Memory string
@@ -575,9 +575,9 @@ type RequestRetryPolicy struct {
 type ResolvedImageManifestsPlatform map[string]string
 
 type ResolvedImageManifests struct {
-	Image     string                         `json:"image" validate:"required"`
-	MediaType string                         `json:"mediaType" validate:"required"`
-	Digest    string                         `json:"digest" validate:"required"`
+	Image     string                         `json:"image"`
+	MediaType string                         `json:"mediaType"`
+	Digest    string                         `json:"digest"`
 	Platform  ResolvedImageManifestsPlatform `json:"platform,omitzero"`
 }
 
@@ -587,10 +587,10 @@ type ResolvedImage struct {
 }
 
 type ResolvedImages struct {
-	ResolvedForVersion *float64        `json:"resolvedForVersion,omitzero" validate:"integer"`
-	ResolvedAt         string          `json:"resolvedAt,omitzero" validate:"date"`
+	ResolvedForVersion *float64        `json:"resolvedForVersion,omitzero"`
+	ResolvedAt         string          `json:"resolvedAt,omitzero"`
 	ErrorMessages      []string        `json:"errorMessages,omitzero"`
-	NextRetryAt        string          `json:"nextRetryAt,omitzero" validate:"date"`
+	NextRetryAt        string          `json:"nextRetryAt,omitzero"`
 	Images             []ResolvedImage `json:"images,omitzero"`
 }
 
@@ -631,8 +631,8 @@ func (WorkloadSpecFirewallConfigExternalOutboundAllowPortProtocol) EnumValues() 
 }
 
 type WorkloadSpecFirewallConfigExternalOutboundAllowPort struct {
-	Protocol WorkloadSpecFirewallConfigExternalOutboundAllowPortProtocol `json:"protocol,omitzero" validate:"default=tcp,required"`
-	Number   port.Port                                                   `json:"number" validate:"positive,max=65000,required"`
+	Protocol WorkloadSpecFirewallConfigExternalOutboundAllowPortProtocol `json:"protocol,omitzero"`
+	Number   port.Port                                                   `json:"number"`
 }
 
 type WorkloadSpecFirewallConfigExternalHttp struct {
@@ -640,12 +640,12 @@ type WorkloadSpecFirewallConfigExternalHttp struct {
 }
 
 type WorkloadSpecFirewallConfigExternal struct {
-	InboundAllowCIDR      CIDRList                                              `json:"inboundAllowCIDR,omitzero" validate:"max=250,sort,default=[]"`
-	InboundBlockedCIDR    CIDRList                                              `json:"inboundBlockedCIDR,omitzero" validate:"sort,default=[]"`
-	OutboundAllowHostname []DnsName                                             `json:"outboundAllowHostname,omitzero" validate:"default=[]"`
+	InboundAllowCIDR      CIDRList                                              `json:"inboundAllowCIDR,omitzero"`
+	InboundBlockedCIDR    CIDRList                                              `json:"inboundBlockedCIDR,omitzero"`
+	OutboundAllowHostname []DnsName                                             `json:"outboundAllowHostname,omitzero"`
 	OutboundAllowPort     []WorkloadSpecFirewallConfigExternalOutboundAllowPort `json:"outboundAllowPort,omitzero"`
-	OutboundAllowCIDR     CIDRList                                              `json:"outboundAllowCIDR,omitzero" validate:"default=[],sort"`
-	OutboundBlockedCIDR   CIDRList                                              `json:"outboundBlockedCIDR,omitzero" validate:"default=[],sort"`
+	OutboundAllowCIDR     CIDRList                                              `json:"outboundAllowCIDR,omitzero"`
+	OutboundBlockedCIDR   CIDRList                                              `json:"outboundBlockedCIDR,omitzero"`
 	Http                  *WorkloadSpecFirewallConfigExternalHttp               `json:"http,omitzero"`
 }
 
@@ -663,8 +663,8 @@ func (WorkloadSpecFirewallConfigInternalInboundAllowType) EnumValues() []string 
 }
 
 type WorkloadSpecFirewallConfigInternal struct {
-	InboundAllowType     WorkloadSpecFirewallConfigInternalInboundAllowType `json:"inboundAllowType,omitzero" validate:"default=none"`
-	InboundAllowWorkload WorkloadLinkList                                   `json:"inboundAllowWorkload,omitzero" validate:"default=[],sort"`
+	InboundAllowType     WorkloadSpecFirewallConfigInternalInboundAllowType `json:"inboundAllowType,omitzero"`
+	InboundAllowWorkload WorkloadLinkList                                   `json:"inboundAllowWorkload,omitzero"`
 }
 
 type WorkloadSpecFirewallConfig struct {
@@ -694,11 +694,11 @@ const (
 func (WorkloadSpecJobRestartPolicy) EnumValues() []string { return []string{"OnFailure", "Never"} }
 
 type WorkloadSpecJob struct {
-	Schedule              ScheduleType                     `json:"schedule" validate:"required"`
-	ConcurrencyPolicy     WorkloadSpecJobConcurrencyPolicy `json:"concurrencyPolicy,omitzero" validate:"default=Forbid"`
-	HistoryLimit          *float64                         `json:"historyLimit,omitzero" validate:"integer,default=5,min=1,max=10"`
+	Schedule              ScheduleType                     `json:"schedule"`
+	ConcurrencyPolicy     WorkloadSpecJobConcurrencyPolicy `json:"concurrencyPolicy,omitzero"`
+	HistoryLimit          *float64                         `json:"historyLimit,omitzero"`
 	RestartPolicy         WorkloadSpecJobRestartPolicy     `json:"restartPolicy,omitzero"`
-	ActiveDeadlineSeconds *float64                         `json:"activeDeadlineSeconds,omitzero" validate:"min=1,max=86400"`
+	ActiveDeadlineSeconds *float64                         `json:"activeDeadlineSeconds,omitzero"`
 }
 
 // WorkloadSpecSidecarEnvoy is the SAME shape gvc's sidecar carries. It used to be a
@@ -722,41 +722,41 @@ func (WorkloadSpecRolloutOptionsScalingPolicy) EnumValues() []string {
 }
 
 type WorkloadSpecRolloutOptions struct {
-	MinReadySeconds               *float64                                `json:"minReadySeconds,omitzero" validate:"integer,default=0"`
-	MaxUnavailableReplicas        IntOrPercent                            `json:"maxUnavailableReplicas,omitzero" validate:"max=5"`
-	MaxSurgeReplicas              IntOrPercent                            `json:"maxSurgeReplicas,omitzero" validate:"max=5"`
-	ScalingPolicy                 WorkloadSpecRolloutOptionsScalingPolicy `json:"scalingPolicy,omitzero" validate:"default=OrderedReady"`
-	TerminationGracePeriodSeconds *float64                                `json:"terminationGracePeriodSeconds,omitzero" validate:"min=0,max=3600,default=90"`
+	MinReadySeconds               *float64                                `json:"minReadySeconds,omitzero"`
+	MaxUnavailableReplicas        IntOrPercent                            `json:"maxUnavailableReplicas,omitzero"`
+	MaxSurgeReplicas              IntOrPercent                            `json:"maxSurgeReplicas,omitzero"`
+	ScalingPolicy                 WorkloadSpecRolloutOptionsScalingPolicy `json:"scalingPolicy,omitzero"`
+	TerminationGracePeriodSeconds *float64                                `json:"terminationGracePeriodSeconds,omitzero"`
 	RolloutOnReferenceChange      *bool                                   `json:"rolloutOnReferenceChange,omitzero"`
 }
 
 type WorkloadSpecSecurityOptions struct {
-	FilesystemGroupId *float64 `json:"filesystemGroupId,omitzero" validate:"integer,min=1,max=65534"`
-	RunAsUser         *float64 `json:"runAsUser,omitzero" validate:"integer,min=1,max=65534"`
+	FilesystemGroupId *float64 `json:"filesystemGroupId,omitzero"`
+	RunAsUser         *float64 `json:"runAsUser,omitzero"`
 }
 
 type WorkloadSpecLoadBalancerDirect struct {
-	Enabled bool               `json:"enabled" validate:"required"`
+	Enabled bool               `json:"enabled"`
 	Ports   []LoadBalancerPort `json:"ports,omitzero"`
 	IpSet   *IpSetLink         `json:"ipSet,omitzero"`
 }
 
 type WorkloadSpecLoadBalancerGeoLocationHeaders struct {
-	Asn     string `json:"asn,omitzero" validate:"max=128"`
-	City    string `json:"city,omitzero" validate:"max=128"`
-	Country string `json:"country,omitzero" validate:"max=128"`
-	Region  string `json:"region,omitzero" validate:"max=128"`
+	Asn     string `json:"asn,omitzero"`
+	City    string `json:"city,omitzero"`
+	Country string `json:"country,omitzero"`
+	Region  string `json:"region,omitzero"`
 }
 
 type WorkloadSpecLoadBalancerGeoLocation struct {
-	Enabled *bool                                       `json:"enabled,omitzero" validate:"default=false"`
+	Enabled *bool                                       `json:"enabled,omitzero"`
 	Headers *WorkloadSpecLoadBalancerGeoLocationHeaders `json:"headers,omitzero"`
 }
 
 type WorkloadSpecLoadBalancer struct {
 	Direct        *WorkloadSpecLoadBalancerDirect      `json:"direct,omitzero"`
 	GeoLocation   *WorkloadSpecLoadBalancerGeoLocation `json:"geoLocation,omitzero"`
-	ReplicaDirect *bool                                `json:"replicaDirect,omitzero" validate:"default=false"`
+	ReplicaDirect *bool                                `json:"replicaDirect,omitzero"`
 }
 
 type WorkloadSpecNetworkingInternalRouting string
@@ -793,20 +793,20 @@ type WorkloadSpecExtras struct {
 }
 
 type WorkloadSpecRequestRetryPolicy struct {
-	Attempts *float64         `json:"attempts,omitzero" validate:"integer,min=0,max=4294967295,default=2"`
+	Attempts *float64         `json:"attempts,omitzero"`
 	RetryOn  []RetryCondition `json:"retryOn,omitzero"`
 }
 
 type WorkloadSpec struct {
-	Type               WorkloadType                    `json:"type,omitzero" validate:"default=serverless"`
+	Type               WorkloadType                    `json:"type,omitzero"`
 	IdentityLink       *IdentityLink                   `json:"identityLink,omitzero"`
-	Containers         []ContainerSpec                 `json:"containers" validate:"min=1,max=8,required"`
+	Containers         []ContainerSpec                 `json:"containers"`
 	FirewallConfig     *WorkloadSpecFirewallConfig     `json:"firewallConfig,omitzero"`
 	DefaultOptions     *workloadOptions.DefaultOptions `json:"defaultOptions,omitzero"`
 	LocalOptions       workloadOptions.LocalOptions    `json:"localOptions,omitzero"`
 	Job                *WorkloadSpecJob                `json:"job,omitzero"`
 	Sidecar            *WorkloadSpecSidecar            `json:"sidecar,omitzero"`
-	SupportDynamicTags *bool                           `json:"supportDynamicTags,omitzero" validate:"default=false"`
+	SupportDynamicTags *bool                           `json:"supportDynamicTags,omitzero"`
 	RolloutOptions     *WorkloadSpecRolloutOptions     `json:"rolloutOptions,omitzero"`
 	DisruptionBudget   *DisruptionBudget               `json:"disruptionBudget,omitzero"`
 	SecurityOptions    *WorkloadSpecSecurityOptions    `json:"securityOptions,omitzero"`
@@ -815,31 +815,31 @@ type WorkloadSpec struct {
 	Extras             *WorkloadSpecExtras             `json:"extras,omitzero"`
 	RequestRetryPolicy *WorkloadSpecRequestRetryPolicy `json:"requestRetryPolicy,omitzero"`
 	Vm                 *vm.VmSpec                      `json:"vm,omitzero"`
-	Sandbox            *sandbox.SandboxSpec            `json:"sandbox,omitzero" validate:"optional"`
+	Sandbox            *sandbox.SandboxSpec            `json:"sandbox,omitzero"`
 }
 
 type WorkloadStatusHealthCheck struct {
-	Active      bool     `json:"active" validate:"required"`
+	Active      bool     `json:"active"`
 	Success     *bool    `json:"success,omitzero"`
-	Code        *float64 `json:"code,omitzero" validate:"integer,min=200,max=599"`
+	Code        *float64 `json:"code,omitzero"`
 	Message     string   `json:"message,omitzero"`
-	Failures    *float64 `json:"failures,omitzero" validate:"integer,min=0"`
-	Successes   *float64 `json:"successes,omitzero" validate:"integer,min=0"`
-	LastChecked string   `json:"lastChecked,omitzero" validate:"date"`
+	Failures    *float64 `json:"failures,omitzero"`
+	Successes   *float64 `json:"successes,omitzero"`
+	LastChecked string   `json:"lastChecked,omitzero"`
 }
 
 type WorkloadStatusResolvedImages struct {
-	ResolvedForVersion *float64        `json:"resolvedForVersion,omitzero" validate:"integer"`
-	ResolvedAt         string          `json:"resolvedAt,omitzero" validate:"date"`
+	ResolvedForVersion *float64        `json:"resolvedForVersion,omitzero"`
+	ResolvedAt         string          `json:"resolvedAt,omitzero"`
 	ErrorMessages      []string        `json:"errorMessages,omitzero"`
-	NextRetryAt        string          `json:"nextRetryAt,omitzero" validate:"date"`
+	NextRetryAt        string          `json:"nextRetryAt,omitzero"`
 	Images             []ResolvedImage `json:"images,omitzero"`
 }
 
 type WorkloadStatus struct {
-	ParentId             string                        `json:"parentId,omitzero" validate:"uuid"`
-	CanonicalEndpoint    string                        `json:"canonicalEndpoint,omitzero" validate:"uri"`
-	Endpoint             string                        `json:"endpoint,omitzero" validate:"uri"`
+	ParentId             string                        `json:"parentId,omitzero"`
+	CanonicalEndpoint    string                        `json:"canonicalEndpoint,omitzero"`
+	Endpoint             string                        `json:"endpoint,omitzero"`
 	InternalName         string                        `json:"internalName,omitzero"`
 	ReplicaInternalNames []string                      `json:"replicaInternalNames,omitzero"`
 	HealthCheck          *WorkloadStatusHealthCheck    `json:"healthCheck,omitzero"`
@@ -863,28 +863,28 @@ func (s *WorkloadStatus) UnmarshalJSON(b []byte) error {
 }
 
 type Workload struct {
-	Id           string          `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string          `json:"id,omitzero"`
 	Kind         base.Kind       `json:"kind,omitzero"`
-	Version      *float64        `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string          `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         WorkloadTags    `json:"tags,omitzero" validate:"default={}"`
-	Created      string          `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string          `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links      `json:"links,omitzero" validate:"readOnly"`
-	Name         WorkloadName    `json:"name,omitzero" validate:"max=49,unmodifiable"`
-	Gvc          string          `json:"gvc,omitzero" validate:"allow=,max=64"`
+	Version      *float64        `json:"version,omitzero"`
+	Description  string          `json:"description,omitzero"`
+	Tags         WorkloadTags    `json:"tags,omitzero"`
+	Created      string          `json:"created,omitzero"`
+	LastModified string          `json:"lastModified,omitzero"`
+	Links        base.Links      `json:"links,omitzero"`
+	Name         WorkloadName    `json:"name,omitzero"`
+	Gvc          string          `json:"gvc,omitzero"`
 	Health       *WorkloadHealth `json:"health,omitzero"`
-	Spec         WorkloadSpec    `json:"spec" validate:"required"`
+	Spec         WorkloadSpec    `json:"spec"`
 	Status       *WorkloadStatus `json:"status,omitzero"`
 }
 
 type WorkloadHealth struct {
 	Readiness      string   `json:"readiness,omitzero"`
 	SyncFailed     *bool    `json:"syncFailed,omitzero"`
-	ReadyLocations *float64 `json:"readyLocations,omitzero" validate:"integer,min=0"`
-	TotalLocations *float64 `json:"totalLocations,omitzero" validate:"integer,min=0"`
-	ReadyReplicas  *float64 `json:"readyReplicas,omitzero" validate:"integer,min=0"`
-	TotalReplicas  *float64 `json:"totalReplicas,omitzero" validate:"integer,min=0"`
+	ReadyLocations *float64 `json:"readyLocations,omitzero"`
+	TotalLocations *float64 `json:"totalLocations,omitzero"`
+	ReadyReplicas  *float64 `json:"readyReplicas,omitzero"`
+	TotalReplicas  *float64 `json:"totalReplicas,omitzero"`
 } //ts:export
 
 type WorkloadType string

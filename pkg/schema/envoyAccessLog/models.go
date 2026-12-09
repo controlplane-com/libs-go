@@ -16,7 +16,7 @@ func (AccessLogName) EnumValues() []string {
 }
 
 type AccessLogTypedConfigCommonConfig struct {
-	Log_name                    string                   `json:"log_name" validate:"required"`
+	Log_name                    string                   `json:"log_name"`
 	Grpc_service                *envoyCommon.GrpcService `json:"grpc_service,omitzero"`
 	Transport_api_version       envoyCommon.ApiVersion   `json:"transport_api_version,omitzero"`
 	Buffer_flush_interval       envoyCommon.Duration     `json:"buffer_flush_interval,omitzero"`
@@ -29,7 +29,7 @@ type AccessLogTypedConfig struct {
 	// `@type` is a BARE literal in envoyAccessLog.ts:21, which Joi compiles to
 	// any().valid(lit) — not string().valid(lit). A Go string would answer "must be a
 	// string" where TS answers "must be [<lit>]".
-	Type                                any                               `json:"@type,omitzero" validate:"valid=type.googleapis.com/envoy.extensions.access_loggers.grpc.v3.HttpGrpcAccessLogConfig"`
+	Type                                any                               `json:"@type,omitzero"`
 	Common_config                       *AccessLogTypedConfigCommonConfig `json:"common_config,omitzero"`
 	Additional_request_headers_to_log   []string                          `json:"additional_request_headers_to_log,omitzero"`
 	Additional_response_headers_to_log  []string                          `json:"additional_response_headers_to_log,omitzero"`

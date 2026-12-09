@@ -71,8 +71,8 @@ func (Mk8SClusterSpecVersion) EnumValues() []string {
 }
 
 type Mk8SClusterSpecFirewall struct {
-	SourceCIDR  FirewallSourceCIDR `json:"sourceCIDR" validate:"required"`
-	Description string             `json:"description,omitzero" validate:"allow="`
+	SourceCIDR  FirewallSourceCIDR `json:"sourceCIDR"`
+	Description string             `json:"description,omitzero"`
 }
 
 type Mk8SClusterSpecProvider struct {
@@ -112,24 +112,24 @@ type Mk8SClusterSpecAddOns struct {
 }
 
 type Mk8SClusterSpec struct {
-	Version  Mk8SClusterSpecVersion    `json:"version,omitzero" validate:"required"`
+	Version  Mk8SClusterSpecVersion    `json:"version,omitzero"`
 	Firewall []Mk8SClusterSpecFirewall `json:"firewall,omitzero"`
-	Provider Mk8SClusterSpecProvider   `json:"provider" validate:"required"`
+	Provider Mk8SClusterSpecProvider   `json:"provider"`
 	AddOns   *Mk8SClusterSpecAddOns    `json:"addOns,omitzero"`
 }
 
 type Mk8sCluster struct {
-	Id           string          `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string          `json:"id,omitzero"`
 	Name         base.Name       `json:"name,omitzero"`
 	Kind         base.Kind       `json:"kind,omitzero"`
-	Version      *float64        `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string          `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         Mk8SClusterTags `json:"tags,omitzero" validate:"default={}"`
-	Created      string          `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string          `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links      `json:"links,omitzero" validate:"readOnly"`
-	Spec         Mk8SClusterSpec `json:"spec" validate:"required"`
-	Alias        string          `json:"alias,omitzero" validate:"optional,readOnly"`
+	Version      *float64        `json:"version,omitzero"`
+	Description  string          `json:"description,omitzero"`
+	Tags         Mk8SClusterTags `json:"tags,omitzero"`
+	Created      string          `json:"created,omitzero"`
+	LastModified string          `json:"lastModified,omitzero"`
+	Links        base.Links      `json:"links,omitzero"`
+	Spec         Mk8SClusterSpec `json:"spec"`
+	Alias        string          `json:"alias,omitzero"`
 	Status       *Mk8sStatus     `json:"status,omitzero"`
 }
 
@@ -196,7 +196,7 @@ type Mk8SSpecAddOns struct {
 }
 
 type Mk8sSpec struct {
-	Version  Mk8SSpecVersion    `json:"version,omitzero" validate:"required"`
+	Version  Mk8SSpecVersion    `json:"version,omitzero"`
 	Firewall []Mk8SSpecFirewall `json:"firewall,omitzero"`
 	Provider Mk8SSpecProvider   `json:"provider"`
 	AddOns   *Mk8SSpecAddOns    `json:"addOns,omitzero"`
@@ -214,8 +214,8 @@ type Mk8SStatusAddOns struct {
 }
 
 type Mk8sStatus struct {
-	OidcProviderUrl string            `json:"oidcProviderUrl,omitzero" validate:"uri"`
-	ServerUrl       string            `json:"serverUrl,omitzero" validate:"uri"`
+	OidcProviderUrl string            `json:"oidcProviderUrl,omitzero"`
+	ServerUrl       string            `json:"serverUrl,omitzero"`
 	HomeLocation    string            `json:"homeLocation,omitzero"`
 	AddOns          *Mk8SStatusAddOns `json:"addOns,omitzero"`
 }

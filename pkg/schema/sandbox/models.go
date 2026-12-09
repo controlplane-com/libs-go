@@ -46,21 +46,21 @@ type SandboxPort float64
 // SandboxVolume is the home volumeset's sole knob. initialCapacity is the GB size the
 // server creates it at; immutable after create (resize the volumeset itself).
 type SandboxVolume struct {
-	InitialCapacity *float64 `json:"initialCapacity,omitzero" validate:"integer,min=10,default=20"`
+	InitialCapacity *float64 `json:"initialCapacity,omitzero"`
 }
 
 type SandboxSpec struct {
-	Ide  SandboxIde  `json:"ide,omitzero" validate:"default=browser"`
-	Type SandboxType `json:"type,omitzero" validate:"default=dev"`
+	Ide  SandboxIde  `json:"ide,omitzero"`
+	Type SandboxType `json:"type,omitzero"`
 	// retired; stripped not rejected, so legacy rows and older clients stay writable
-	Password         string          `json:"password,omitzero" validate:"strip"`
-	Token            string          `json:"token,omitzero" validate:"min=16,max=512"`
-	Volume           *SandboxVolume  `json:"volume,omitzero" validate:"default={}"`
-	AppPort          *SandboxPort    `json:"appPort,omitzero" validate:"default=8080"`
-	ScaleToZeroDelay *float64        `json:"scaleToZeroDelay,omitzero" validate:"min=30,max=3600,default=300"`
+	Password         string          `json:"password,omitzero"`
+	Token            string          `json:"token,omitzero"`
+	Volume           *SandboxVolume  `json:"volume,omitzero"`
+	AppPort          *SandboxPort    `json:"appPort,omitzero"`
+	ScaleToZeroDelay *float64        `json:"scaleToZeroDelay,omitzero"`
 	Scaling          *SandboxScaling `json:"scaling,omitzero"`
 	// retired; stripped not rejected
-	Ttl string `json:"ttl,omitzero" validate:"strip"`
+	Ttl string `json:"ttl,omitzero"`
 }
 
 const (
@@ -126,8 +126,8 @@ const (
 // SandboxScaling is the worker-pool policy for a worker sandbox's identity (sandbox.ts
 // SandboxScaling, master a7e9e4899). maxWorkers must be >= minWorkers (validate.go).
 type SandboxScaling struct {
-	MaxSessions     *float64 `json:"maxSessions,omitzero" validate:"integer,min=1,max=500,default=20"`
-	MinWorkers      *float64 `json:"minWorkers,omitzero" validate:"integer,min=1,max=100,default=1"`
-	MaxWorkers      *float64 `json:"maxWorkers,omitzero" validate:"integer,min=1,max=100,default=10"`
-	IdleDeleteDelay *float64 `json:"idleDeleteDelay,omitzero" validate:"integer,min=300,max=604800,default=3600"`
+	MaxSessions     *float64 `json:"maxSessions,omitzero"`
+	MinWorkers      *float64 `json:"minWorkers,omitzero"`
+	MaxWorkers      *float64 `json:"maxWorkers,omitzero"`
+	IdleDeleteDelay *float64 `json:"idleDeleteDelay,omitzero"`
 }

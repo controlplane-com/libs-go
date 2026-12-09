@@ -39,8 +39,8 @@ const (
 func (ClusterSpecPostgresDefaultsSize) EnumValues() []string { return dbSizeValues }
 
 type ClusterSpecPostgresDefaults struct {
-	Size      ClusterSpecPostgresDefaultsSize `json:"size,omitzero" validate:"required"`
-	Instances float64                         `json:"instances" validate:"integer,required,min=1,max=3"`
+	Size      ClusterSpecPostgresDefaultsSize `json:"size,omitzero"`
+	Instances float64                         `json:"instances"`
 }
 
 type ClusterSpecPostgresLocationsSize string
@@ -59,7 +59,7 @@ type ClusterSpecPostgresLocations struct {
 	Name      string                           `json:"name,omitzero"`
 	Writable  *bool                            `json:"writable,omitzero"`
 	Size      ClusterSpecPostgresLocationsSize `json:"size,omitzero"`
-	Instances *float64                         `json:"instances,omitzero" validate:"integer,min=1,max=3"`
+	Instances *float64                         `json:"instances,omitzero"`
 }
 
 // ClusterSpecPostgresLocationsList is the strongly-typed replacement for the
@@ -70,33 +70,33 @@ type ClusterSpecPostgresLocationsList []ClusterSpecPostgresLocations
 
 type ClusterSpecPostgres struct {
 	Version   ClusterSpecPostgresVersion       `json:"version,omitzero"`
-	StorageGB float64                          `json:"storageGB" validate:"integer,required,min=1,max=10000"`
+	StorageGB float64                          `json:"storageGB"`
 	Defaults  *ClusterSpecPostgresDefaults     `json:"defaults,omitzero"`
-	Locations ClusterSpecPostgresLocationsList `json:"locations,omitzero" validate:"min=1,dedupeBy=name"`
+	Locations ClusterSpecPostgresLocationsList `json:"locations,omitzero"`
 }
 
 type ClusterSpec struct {
-	ExternalAccessEnabled *bool               `json:"externalAccessEnabled,omitzero" validate:"default=false"`
-	Postgres              ClusterSpecPostgres `json:"postgres" validate:"required"`
+	ExternalAccessEnabled *bool               `json:"externalAccessEnabled,omitzero"`
+	Postgres              ClusterSpecPostgres `json:"postgres"`
 }
 
 // ClusterStatus ports `Joi.object({parentId, externalEndpoint}).unknown(true)`.
 // unknown(true) is a RegisterObjectRules (schema_reflect_datanet.go).
 type ClusterStatus struct {
-	ParentId         string `json:"parentId,omitzero" validate:"uuid"`
+	ParentId         string `json:"parentId,omitzero"`
 	ExternalEndpoint string `json:"externalEndpoint,omitzero"`
 }
 
 type DbCluster struct {
-	Id           string         `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string         `json:"id,omitzero"`
 	Name         base.Name      `json:"name,omitzero"`
 	Kind         base.Kind      `json:"kind,omitzero"`
-	Version      *float64       `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string         `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         DbClusterTags  `json:"tags,omitzero" validate:"default={}"`
-	Created      string         `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string         `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links     `json:"links,omitzero" validate:"readOnly"`
+	Version      *float64       `json:"version,omitzero"`
+	Description  string         `json:"description,omitzero"`
+	Tags         DbClusterTags  `json:"tags,omitzero"`
+	Created      string         `json:"created,omitzero"`
+	LastModified string         `json:"lastModified,omitzero"`
+	Links        base.Links     `json:"links,omitzero"`
 	Spec         *ClusterSpec   `json:"spec,omitzero"`
 	Status       *ClusterStatus `json:"status,omitzero"`
 	Alias        string         `json:"alias,omitzero"`
@@ -106,6 +106,6 @@ type DbCluster struct {
 // is number().positive().integer(); both rules were dropped in the port.
 type DbClusterStatus struct {
 	Data         *ClusterStatus `json:"data,omitzero"`
-	LastModified string         `json:"lastModified,omitzero" validate:"date"`
-	Version      *float64       `json:"version,omitzero" validate:"positive,integer"`
+	LastModified string         `json:"lastModified,omitzero"`
+	Version      *float64       `json:"version,omitzero"`
 }

@@ -14,12 +14,12 @@ package tracing
 type SecretLink string
 
 type LightstepTracing struct {
-	Endpoint    string     `json:"endpoint" validate:"required"`
-	Credentials SecretLink `json:"credentials,omitzero" validate:"optional"`
+	Endpoint    string     `json:"endpoint"`
+	Credentials SecretLink `json:"credentials,omitzero"`
 }
 
 type OpenTelemetry struct {
-	Endpoint string `json:"endpoint" validate:"required"`
+	Endpoint string `json:"endpoint"`
 }
 
 type TracingCustomTags map[string]TracingCustomTag
@@ -36,14 +36,14 @@ type TracingProvider struct {
 
 // Tracing ports tracing.ts:20. tracingRefine handles the lightstep<->provider mirror.
 type Tracing struct {
-	Sampling   float64            `json:"sampling" validate:"min=0,max=100,precision=2,required"`
+	Sampling   float64            `json:"sampling"`
 	Lightstep  *LightstepTracing  `json:"lightstep,omitzero"`
 	CustomTags *TracingCustomTags `json:"customTags,omitzero"`
 	Provider   *TracingProvider   `json:"provider,omitzero"`
 }
 
 type TracingCustomTagLiteral struct {
-	Value string `json:"value,omitzero" validate:"max=50"`
+	Value string `json:"value,omitzero"`
 }
 
 type TracingCustomTag struct {

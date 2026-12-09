@@ -25,18 +25,18 @@ type ImageTags = base.Tags
 type ImageManifest map[string]any
 
 type Image struct {
-	Id           string        `json:"id,omitzero" validate:"uuid"`
+	Id           string        `json:"id,omitzero"`
 	Name         string        `json:"name,omitzero"`
 	Kind         base.Kind     `json:"kind,omitzero"`
-	Version      *float64      `json:"version,omitzero" validate:"positive"`
-	Created      string        `json:"created,omitzero" validate:"date"`
-	LastModified string        `json:"lastModified,omitzero" validate:"date"`
-	Tags         ImageTags     `json:"tags,omitzero" validate:"default={}"`
+	Version      *float64      `json:"version,omitzero"`
+	Created      string        `json:"created,omitzero"`
+	LastModified string        `json:"lastModified,omitzero"`
+	Tags         ImageTags     `json:"tags,omitzero"`
 	Links        base.Links    `json:"links,omitzero"`
-	Repository   string        `json:"repository,omitzero" validate:"allow=,readOnly"`
-	Tag          string        `json:"tag,omitzero" validate:"readOnly"`
-	Manifest     ImageManifest `json:"manifest,omitzero" validate:"readOnly"`
-	Digest       string        `json:"digest,omitzero" validate:"readOnly"`
+	Repository   string        `json:"repository,omitzero"`
+	Tag          string        `json:"tag,omitzero"`
+	Manifest     ImageManifest `json:"manifest,omitzero"`
+	Digest       string        `json:"digest,omitzero"`
 }
 
 type ImageSummaryRepositories struct {

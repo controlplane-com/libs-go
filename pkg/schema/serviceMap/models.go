@@ -5,7 +5,7 @@
  * The Joi rules are carried as struct tags anyway (every serviceMap.ts field is
  * `.required()`, and `type` is an enum) so that the day this shape IS validated —
  * or reused in a request schema — the constraints are already there rather than
- * silently absent. `validate:"date"` on ServiceMap.LastUpdate additionally forces
+ * silently absent.  on ServiceMap.LastUpdate additionally forces
  * the schema-ts generator to emit `Date` (mirrors gvc.Created / location.Created).
  */
 
@@ -14,16 +14,16 @@ package serviceMap
 // ServicePortMap is a service-port to container-port mapping for a reachable
 // workload (serviceMap.ts:3).
 type ServicePortMap struct {
-	ServicePort   float64 `json:"servicePort" validate:"required"`
-	ContainerPort float64 `json:"containerPort" validate:"required"`
-	Protocol      string  `json:"protocol,omitzero" validate:"optional"`
+	ServicePort   float64 `json:"servicePort"`
+	ContainerPort float64 `json:"containerPort"`
+	Protocol      string  `json:"protocol,omitzero"`
 }
 
 // ServiceReplica is the per-location replica count for a replica-direct
 // (stateful) workload (serviceMap.ts:9).
 type ServiceReplica struct {
-	Location string  `json:"location" validate:"required"`
-	Replicas float64 `json:"replicas" validate:"required"`
+	Location string  `json:"location"`
+	Replicas float64 `json:"replicas"`
 }
 
 // ServiceWorkloadType is Service.workload.type's enum (serviceMap.ts:19).
@@ -53,35 +53,35 @@ func (ServiceWorkloadRouting) EnumValues() []string { return []string{"gvcEndpoi
 
 // ServiceWorkload is the inline `workload` shape of Service (serviceMap.ts:15).
 type ServiceWorkload struct {
-	Name              string              `json:"name" validate:"required"`
-	CanonicalEndpoint string              `json:"canonicalEndpoint" validate:"required"`
-	PortMap           []ServicePortMap    `json:"portMap" validate:"required"`
-	Type              ServiceWorkloadType `json:"type" validate:"required"`
+	Name              string              `json:"name"`
+	CanonicalEndpoint string              `json:"canonicalEndpoint"`
+	PortMap           []ServicePortMap    `json:"portMap"`
+	Type              ServiceWorkloadType `json:"type"`
 	Replicas          []ServiceReplica    `json:"replicas,omitzero"`
 	AgentAccessible   *bool               `json:"agentAccessible,omitzero"`
 	// kata / scaleToZero landed on master while this port was branched
 	// (serviceMap.ts:22-27): kata serverless has no knative queue-proxy, and
 	// scale-to-zero ranks live pods above the standing activator entry.
-	Kata             *bool `json:"kata,omitzero"`
-	ScaleToZero      *bool `json:"scaleToZero,omitzero"`
-	Routing          ServiceWorkloadRouting `json:"routing,omitzero"`
+	Kata        *bool                  `json:"kata,omitzero"`
+	ScaleToZero *bool                  `json:"scaleToZero,omitzero"`
+	Routing     ServiceWorkloadRouting `json:"routing,omitzero"`
 }
 
 // ServiceGvc is the inline `gvc` shape of Service (serviceMap.ts:23).
 type ServiceGvc struct {
-	Name  string `json:"name" validate:"required"`
-	Alias string `json:"alias" validate:"required"`
+	Name  string `json:"name"`
+	Alias string `json:"alias"`
 }
 
 // Service is a single reachable workload in a service map (serviceMap.ts:14).
 type Service struct {
-	Workload ServiceWorkload `json:"workload" validate:"required"`
-	Gvc      ServiceGvc      `json:"gvc" validate:"required"`
+	Workload ServiceWorkload `json:"workload"`
+	Gvc      ServiceGvc      `json:"gvc"`
 }
 
 // ServiceMap is the mTLS service-discovery map for a workload (serviceMap.ts:29).
 type ServiceMap struct {
-	Outbound      []Service `json:"outbound" validate:"required"`
-	LastUpdate    string    `json:"lastUpdate" validate:"date,required"`
+	Outbound      []Service `json:"outbound"`
+	LastUpdate    string    `json:"lastUpdate"`
 	OrgGvcAliases []string  `json:"orgGvcAliases,omitzero"`
 }

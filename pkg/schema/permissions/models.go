@@ -16,7 +16,7 @@ import "github.com/controlplane-com/libs-go/pkg/schema/base"
 type PermissionName string
 
 type Permission struct {
-	Name        PermissionName `json:"name" validate:"required,trim"`
+	Name        PermissionName `json:"name"`
 	Description string         `json:"description,omitzero"`
 }
 
@@ -102,8 +102,8 @@ type PermissionItems []Permission
 
 type Permissions struct {
 	Links      base.Links            `json:"links,omitzero"`
-	Kind       PermissionsKind       `json:"kind,omitzero" validate:"required"`
-	TargetKind PermissionsTargetKind `json:"targetKind,omitzero" validate:"required"`
-	Items      PermissionItems       `json:"items" validate:"min=1,required,uniqueBy=name"`
+	Kind       PermissionsKind       `json:"kind,omitzero"`
+	TargetKind PermissionsTargetKind `json:"targetKind,omitzero"`
+	Items      PermissionItems       `json:"items"`
 	Implied    PermissionsImplied    `json:"implied,omitzero"`
 }

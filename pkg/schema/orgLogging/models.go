@@ -16,19 +16,19 @@ type CloudWatchLoggingRegion string //ts:'us-east-1' | 'us-east-2' | 'us-west-1'
 type CloudWatchLoggingExtractFields map[string]string
 
 type CloudWatchLogging struct {
-	Region        CloudWatchLoggingRegion        `json:"region,omitzero" validate:"required"`
-	Credentials   SecretLink                     `json:"credentials" validate:"required"`
-	RetentionDays *float64                       `json:"retentionDays,omitzero" validate:"integer,valid=1|3|5|7|14|30|60|90|120|150|180|365|400|545|731|1827|3653"`
-	GroupName     FluentBitTemplate              `json:"groupName" validate:"required"`
-	StreamName    FluentBitTemplate              `json:"streamName" validate:"required"`
+	Region        CloudWatchLoggingRegion        `json:"region,omitzero"`
+	Credentials   SecretLink                     `json:"credentials"`
+	RetentionDays *float64                       `json:"retentionDays,omitzero"`
+	GroupName     FluentBitTemplate              `json:"groupName"`
+	StreamName    FluentBitTemplate              `json:"streamName"`
 	ExtractFields CloudWatchLoggingExtractFields `json:"extractFields,omitzero"`
 }
 
 type CoralogixLoggingCluster string
 
 type CoralogixLogging struct {
-	Cluster     CoralogixLoggingCluster `json:"cluster,omitzero" validate:"valid=coralogix.com|coralogix.us|app.coralogix.in|app.eu2.coralogix.com|app.coralogixsg.com,required"`
-	Credentials SecretLink              `json:"credentials" validate:"required"`
+	Cluster     CoralogixLoggingCluster `json:"cluster,omitzero"`
+	Credentials SecretLink              `json:"credentials"`
 	App         LogPattern              `json:"app,omitzero"`
 	Subsystem   LogPattern              `json:"subsystem,omitzero"`
 }
@@ -36,38 +36,38 @@ type CoralogixLogging struct {
 type DatadogLoggingHost string
 
 type DatadogLogging struct {
-	Host        DatadogLoggingHost `json:"host,omitzero" validate:"required,valid=http-intake.logs.datadoghq.com|http-intake.logs.us3.datadoghq.com|http-intake.logs.us5.datadoghq.com|http-intake.logs.datadoghq.eu"`
-	Credentials SecretLink         `json:"credentials" validate:"required"`
+	Host        DatadogLoggingHost `json:"host,omitzero"`
+	Credentials SecretLink         `json:"credentials"`
 }
 
 // ElasticLoggingAws ports orgLogging.ts AwsProvider.
 type ElasticLoggingAws struct {
-	Host        EsAmazonHost `json:"host" validate:"required"`
-	Port        float64      `json:"port" validate:"positive,default=443,integer,required"`
-	Index       string       `json:"index" validate:"required"`
-	Type        string       `json:"type" validate:"required"`
-	Credentials SecretLink   `json:"credentials" validate:"required"`
-	Region      string       `json:"region" validate:"required"`
+	Host        EsAmazonHost `json:"host"`
+	Port        float64      `json:"port"`
+	Index       string       `json:"index"`
+	Type        string       `json:"type"`
+	Credentials SecretLink   `json:"credentials"`
+	Region      string       `json:"region"`
 }
 
 // ElasticLoggingElasticCloud ports orgLogging.ts ElastiCloudProvider.
 type ElasticLoggingElasticCloud struct {
-	Index       string     `json:"index" validate:"required"`
-	Type        string     `json:"type" validate:"required"`
-	Credentials SecretLink `json:"credentials" validate:"required"`
-	CloudId     string     `json:"cloudId" validate:"required"`
+	Index       string     `json:"index"`
+	Type        string     `json:"type"`
+	Credentials SecretLink `json:"credentials"`
+	CloudId     string     `json:"cloudId"`
 }
 
 // ElasticLoggingGeneric ports orgLogging.ts GenericESProvider.
 type ElasticLoggingGeneric struct {
-	Host        EsHost     `json:"host" validate:"required"`
-	Port        *float64   `json:"port,omitzero" validate:"positive,default=443,integer"`
+	Host        EsHost     `json:"host"`
+	Port        *float64   `json:"port,omitzero"`
 	Path        EsPath     `json:"path,omitzero"`
-	Index       string     `json:"index" validate:"required"`
-	Type        string     `json:"type" validate:"required"`
-	Credentials SecretLink `json:"credentials" validate:"required"`
-	Username    string     `json:"username,omitzero" validate:"optional"`
-	Password    string     `json:"password,omitzero" validate:"optional"`
+	Index       string     `json:"index"`
+	Type        string     `json:"type"`
+	Credentials SecretLink `json:"credentials"`
+	Username    string     `json:"username,omitzero"`
+	Password    string     `json:"password,omitzero"`
 }
 
 // ElasticLogging ports orgLogging.ts:224. .xor(elasticCloud, aws, generic) is
@@ -79,36 +79,36 @@ type ElasticLogging struct {
 }
 
 type FluentdLogging struct {
-	Host string       `json:"host" validate:"required"`
-	Port *FluentdPort `json:"port,omitzero" validate:"min=1,max=65535,integer,default=24224"`
+	Host string       `json:"host"`
+	Port *FluentdPort `json:"port,omitzero"`
 }
 
 type LogzioLoggingListenerHost string
 
 type LogzioLogging struct {
-	ListenerHost LogzioLoggingListenerHost `json:"listenerHost,omitzero" validate:"valid=listener.logz.io|listener-nl.logz.io,required"`
-	Credentials  SecretLink                `json:"credentials" validate:"required"`
+	ListenerHost LogzioLoggingListenerHost `json:"listenerHost,omitzero"`
+	Credentials  SecretLink                `json:"credentials"`
 }
 
 type LokiLogging struct {
-	Endpoint    string     `json:"endpoint" validate:"required"`
-	Credentials SecretLink `json:"credentials,omitzero" validate:"optional"`
-	TenantId    string     `json:"tenantId,omitzero" validate:"optional"`
+	Endpoint    string     `json:"endpoint"`
+	Credentials SecretLink `json:"credentials,omitzero"`
+	TenantId    string     `json:"tenantId,omitzero"`
 }
 
 type OpenTelemetryLoggingHeaders map[string]string
 
 type OpenTelemetryLogging struct {
-	Endpoint    string                      `json:"endpoint" validate:"required"`
-	Headers     OpenTelemetryLoggingHeaders `json:"headers,omitzero" validate:"optional"`
-	Credentials SecretLink                  `json:"credentials,omitzero" validate:"optional"`
+	Endpoint    string                      `json:"endpoint"`
+	Headers     OpenTelemetryLoggingHeaders `json:"headers,omitzero"`
+	Credentials SecretLink                  `json:"credentials,omitzero"`
 }
 
 type S3Logging struct {
-	Bucket      string     `json:"bucket" validate:"required"`
-	Region      string     `json:"region" validate:"required"`
-	Prefix      string     `json:"prefix,omitzero" validate:"default=/"`
-	Credentials SecretLink `json:"credentials" validate:"required"`
+	Bucket      string     `json:"bucket"`
+	Region      string     `json:"region"`
+	Prefix      string     `json:"prefix,omitzero"`
+	Credentials SecretLink `json:"credentials"`
 }
 
 // StackdriverLoggingLocation is orgLogging.ts:232 `Joi.string().valid(...GCP_REGIONS)`;
@@ -116,8 +116,8 @@ type S3Logging struct {
 type StackdriverLoggingLocation string //ts:'us-east1' | 'us-east4' | 'us-central1' | 'us-west1' | 'europe-west4' | 'europe-west1' | 'europe-west3' | 'europe-west2' | 'asia-east1' | 'asia-southeast1' | 'asia-northeast1' | 'asia-south1' | 'australia-southeast1' | 'southamerica-east1' | 'africa-south1' | 'asia-east2' | 'asia-northeast2' | 'asia-northeast3' | 'asia-south2' | 'asia-southeast2' | 'australia-southeast2' | 'europe-central2' | 'europe-north1' | 'europe-southwest1' | 'europe-west10' | 'europe-west12' | 'europe-west6' | 'europe-west8' | 'europe-west9' | 'me-central1' | 'me-central2' | 'me-west1' | 'northamerica-northeast1' | 'northamerica-northeast2' | 'southamerica-west1' | 'us-east5' | 'us-south1' | 'us-west2' | 'us-west3' | 'us-west4'
 
 type StackdriverLogging struct {
-	Credentials SecretLink                 `json:"credentials" validate:"required"`
-	Location    StackdriverLoggingLocation `json:"location,omitzero" validate:"required"`
+	Credentials SecretLink                 `json:"credentials"`
+	Location    StackdriverLoggingLocation `json:"location,omitzero"`
 }
 
 type SyslogLoggingMode string
@@ -136,11 +136,11 @@ const (
 )
 
 type SyslogLogging struct {
-	Host     string              `json:"host" validate:"required"`
-	Port     float64             `json:"port" validate:"required,integer,positive"`
-	Mode     SyslogLoggingMode   `json:"mode,omitzero" validate:"required,valid=tcp|udp|tls,default=tcp"`
-	Format   SyslogLoggingFormat `json:"format,omitzero" validate:"valid=rfc3164|rfc5424,default=rfc5424,required"`
-	Severity float64             `json:"severity" validate:"valid=0|1|2|3|4|5|6|7,default=6,required"`
+	Host     string              `json:"host"`
+	Port     float64             `json:"port"`
+	Mode     SyslogLoggingMode   `json:"mode,omitzero"`
+	Format   SyslogLoggingFormat `json:"format,omitzero"`
+	Severity float64             `json:"severity"`
 }
 
 // --- validation leaf types (ValidationRule methods live in validate.go) ---

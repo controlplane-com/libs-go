@@ -44,7 +44,7 @@ type HetznerProviderHetznerLabels map[string]string
 type HetznerProviderFloatingIpSelector map[string]string
 
 type HetznerProvider struct {
-	Region                   HetznerProviderRegion             `json:"region,omitzero" validate:"required"`
+	Region                   HetznerProviderRegion             `json:"region,omitzero"`
 	HetznerLabels            HetznerProviderHetznerLabels      `json:"hetznerLabels,omitzero"`
 	Networking               *NetworkingConfig                 `json:"networking,omitzero"`
 	PreInstallScript         mk8sCommon.PreInstallScript       `json:"preInstallScript,omitzero"`

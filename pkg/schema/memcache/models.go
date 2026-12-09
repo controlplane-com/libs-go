@@ -23,18 +23,18 @@ const (
 )
 
 type ClusterSpecOptions struct {
-	EvictionsDisabled  *bool    `json:"evictionsDisabled,omitzero" validate:"default=true"`
-	IdleTimeoutSeconds *float64 `json:"idleTimeoutSeconds,omitzero" validate:"integer,min=0,default=600"`
-	MaxItemSizeKiB     *float64 `json:"maxItemSizeKiB,omitzero" validate:"integer,min=512,default=1024"`
-	MaxConnections     *float64 `json:"maxConnections,omitzero" validate:"integer,min=10,default=1024"`
+	EvictionsDisabled  *bool    `json:"evictionsDisabled,omitzero"`
+	IdleTimeoutSeconds *float64 `json:"idleTimeoutSeconds,omitzero"`
+	MaxItemSizeKiB     *float64 `json:"maxItemSizeKiB,omitzero"`
+	MaxConnections     *float64 `json:"maxConnections,omitzero"`
 }
 
 type ClusterSpec struct {
-	NodeCount   float64                `json:"nodeCount" validate:"integer,min=1,max=8,required"`
-	NodeSizeGiB float64                `json:"nodeSizeGiB" validate:"min=0.25,max=4,precision=2,required"`
-	Version     ClusterSpecVersion     `json:"version,omitzero" validate:"valid=1.6.17|1.5.22"`
-	Options     *ClusterSpecOptions    `json:"options,omitzero" validate:"default={}"`
-	Locations   []MemcacheLocationLink `json:"locations,omitzero" validate:"sort,min=1,dedupe"`
+	NodeCount   float64                `json:"nodeCount"`
+	NodeSizeGiB float64                `json:"nodeSizeGiB"`
+	Version     ClusterSpecVersion     `json:"version,omitzero"`
+	Options     *ClusterSpecOptions    `json:"options,omitzero"`
+	Locations   []MemcacheLocationLink `json:"locations,omitzero"`
 }
 
 type ClusterStatus map[string]any
@@ -47,38 +47,38 @@ const (
 )
 
 type MemcacheClusterSpecOptions struct {
-	EvictionsDisabled  *bool    `json:"evictionsDisabled,omitzero" validate:"default=true"`
-	IdleTimeoutSeconds *float64 `json:"idleTimeoutSeconds,omitzero" validate:"integer,min=0,default=600"`
-	MaxItemSizeKiB     *float64 `json:"maxItemSizeKiB,omitzero" validate:"integer,min=512,default=1024"`
-	MaxConnections     *float64 `json:"maxConnections,omitzero" validate:"integer,min=10,default=1024"`
+	EvictionsDisabled  *bool    `json:"evictionsDisabled,omitzero"`
+	IdleTimeoutSeconds *float64 `json:"idleTimeoutSeconds,omitzero"`
+	MaxItemSizeKiB     *float64 `json:"maxItemSizeKiB,omitzero"`
+	MaxConnections     *float64 `json:"maxConnections,omitzero"`
 }
 
 type MemcacheClusterSpec struct {
-	NodeCount   float64                     `json:"nodeCount" validate:"integer,min=1,max=8,required"`
-	NodeSizeGiB float64                     `json:"nodeSizeGiB" validate:"min=0.25,max=4,precision=2,required"`
-	Version     MemcacheClusterSpecVersion  `json:"version,omitzero" validate:"valid=1.6.17|1.5.22"`
-	Options     *MemcacheClusterSpecOptions `json:"options,omitzero" validate:"default={}"`
-	Locations   []MemcacheLocationLink      `json:"locations,omitzero" validate:"sort,min=1,dedupe"`
+	NodeCount   float64                     `json:"nodeCount"`
+	NodeSizeGiB float64                     `json:"nodeSizeGiB"`
+	Version     MemcacheClusterSpecVersion  `json:"version,omitzero"`
+	Options     *MemcacheClusterSpecOptions `json:"options,omitzero"`
+	Locations   []MemcacheLocationLink      `json:"locations,omitzero"`
 }
 
 // MemcacheCluster ports `MemcacheCluster = Base.keys({spec: required, status})`.
 type MemcacheCluster struct {
-	Id           string              `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string              `json:"id,omitzero"`
 	Name         base.Name           `json:"name,omitzero"`
 	Kind         base.Kind           `json:"kind,omitzero"`
-	Version      *float64            `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string              `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         MemcacheClusterTags `json:"tags,omitzero" validate:"default={}"`
-	Created      string              `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string              `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links          `json:"links,omitzero" validate:"readOnly"`
-	Spec         MemcacheClusterSpec `json:"spec" validate:"required"`
+	Version      *float64            `json:"version,omitzero"`
+	Description  string              `json:"description,omitzero"`
+	Tags         MemcacheClusterTags `json:"tags,omitzero"`
+	Created      string              `json:"created,omitzero"`
+	LastModified string              `json:"lastModified,omitzero"`
+	Links        base.Links          `json:"links,omitzero"`
+	Spec         MemcacheClusterSpec `json:"spec"`
 	Status       ClusterStatus       `json:"status,omitzero"`
 }
 
 type MemcacheOptions struct {
-	EvictionsDisabled  *bool    `json:"evictionsDisabled,omitzero" validate:"default=true"`
-	IdleTimeoutSeconds *float64 `json:"idleTimeoutSeconds,omitzero" validate:"integer,min=0,default=600"`
-	MaxItemSizeKiB     *float64 `json:"maxItemSizeKiB,omitzero" validate:"integer,min=512,default=1024"`
-	MaxConnections     *float64 `json:"maxConnections,omitzero" validate:"integer,min=10,default=1024"`
+	EvictionsDisabled  *bool    `json:"evictionsDisabled,omitzero"`
+	IdleTimeoutSeconds *float64 `json:"idleTimeoutSeconds,omitzero"`
+	MaxItemSizeKiB     *float64 `json:"maxItemSizeKiB,omitzero"`
+	MaxConnections     *float64 `json:"maxConnections,omitzero"`
 }

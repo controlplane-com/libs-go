@@ -5,7 +5,7 @@ package envoyHttp
 import "github.com/controlplane-com/libs-go/pkg/schema/envoyCommon"
 
 type BufferSettings struct {
-	Max_request_bytes     *float64 `json:"max_request_bytes,omitzero" validate:"integer,min=0"`
+	Max_request_bytes     *float64 `json:"max_request_bytes,omitzero"`
 	Allow_partial_message *bool    `json:"allow_partial_message,omitzero"`
 	Pack_as_bytes         *bool    `json:"pack_as_bytes,omitzero"`
 }
@@ -23,13 +23,13 @@ const (
 )
 
 type ConnectRpcTypedConfig struct {
-	Type ConnectRpcTypedConfigType `json:"@type,omitzero" validate:"required"`
+	Type ConnectRpcTypedConfigType `json:"@type,omitzero"`
 }
 
 type ConnectRpc struct {
 	Priority          *envoyCommon.Priority  `json:"priority,omitzero"`
 	ExcludedWorkloads []string               `json:"excludedWorkloads,omitzero"`
-	Name              ConnectRpcName         `json:"name,omitzero" validate:"required"`
+	Name              ConnectRpcName         `json:"name,omitzero"`
 	Typed_config      *ConnectRpcTypedConfig `json:"typed_config,omitzero"`
 }
 
@@ -55,13 +55,13 @@ type CorsTypedConfig struct {
 	Filter_enabled               *envoyCommon.RuntimeFractionalPercent `json:"filter_enabled,omitzero"`
 	Shadow_enabled               *envoyCommon.RuntimeFractionalPercent `json:"shadow_enabled,omitzero"`
 	Allow_private_network_access *bool                                 `json:"allow_private_network_access,omitzero"`
-	Type                         CorsTypedConfigType                   `json:"@type,omitzero" validate:"required"`
+	Type                         CorsTypedConfigType                   `json:"@type,omitzero"`
 }
 
 type Cors struct {
 	Priority          *envoyCommon.Priority `json:"priority,omitzero"`
 	ExcludedWorkloads []string              `json:"excludedWorkloads,omitzero"`
-	Name              CorsName              `json:"name,omitzero" validate:"required"`
+	Name              CorsName              `json:"name,omitzero"`
 	Typed_config      *CorsTypedConfig      `json:"typed_config,omitzero"`
 }
 
@@ -86,7 +86,7 @@ type DescriptorRateLimit struct {
 }
 
 type Descriptor struct {
-	Key             string               `json:"key" validate:"required"`
+	Key             string               `json:"key"`
 	Value           string               `json:"value,omitzero"`
 	Rate_limit      *DescriptorRateLimit `json:"rate_limit,omitzero"`
 	Shadow_mode     string               `json:"shadow_mode,omitzero"`
@@ -146,13 +146,13 @@ type ExtAuthzTypedConfig struct {
 	Include_tls_session                     *bool                           `json:"include_tls_session,omitzero"`
 	Charge_cluster_response_stats           *bool                           `json:"charge_cluster_response_stats,omitzero"`
 	Transport_api_version                   envoyCommon.ApiVersion          `json:"transport_api_version,omitzero"`
-	Type                                    ExtAuthzTypedConfigType         `json:"@type,omitzero" validate:"required"`
+	Type                                    ExtAuthzTypedConfigType         `json:"@type,omitzero"`
 }
 
 type ExtAuthz struct {
 	Priority          *envoyCommon.Priority `json:"priority,omitzero"`
 	ExcludedWorkloads []string              `json:"excludedWorkloads,omitzero"`
-	Name              ExtAuthzName          `json:"name,omitzero" validate:"required"`
+	Name              ExtAuthzName          `json:"name,omitzero"`
 	Typed_config      *ExtAuthzTypedConfig  `json:"typed_config,omitzero"`
 }
 
@@ -207,13 +207,13 @@ type GrpcJsonTranscoderTypedConfig struct {
 	Case_insensitive_enum_parsing   *bool                                                  `json:"case_insensitive_enum_parsing,omitzero"`
 	Max_request_body_size           *envoyCommon.UInt32                                    `json:"max_request_body_size,omitzero"`
 	Max_response_body_size          *envoyCommon.UInt32                                    `json:"max_response_body_size,omitzero"`
-	Type                            GrpcJsonTranscoderTypedConfigType                      `json:"@type,omitzero" validate:"required"`
+	Type                            GrpcJsonTranscoderTypedConfigType                      `json:"@type,omitzero"`
 }
 
 type GrpcJsonTranscoder struct {
 	Priority          *envoyCommon.Priority          `json:"priority,omitzero"`
 	ExcludedWorkloads []string                       `json:"excludedWorkloads,omitzero"`
-	Name              GrpcJsonTranscoderName         `json:"name,omitzero" validate:"required"`
+	Name              GrpcJsonTranscoderName         `json:"name,omitzero"`
 	Typed_config      *GrpcJsonTranscoderTypedConfig `json:"typed_config,omitzero"`
 }
 
@@ -230,13 +230,13 @@ const (
 )
 
 type GrpcWebTypedConfig struct {
-	Type GrpcWebTypedConfigType `json:"@type,omitzero" validate:"required"`
+	Type GrpcWebTypedConfigType `json:"@type,omitzero"`
 }
 
 type GrpcWeb struct {
 	Priority          *envoyCommon.Priority `json:"priority,omitzero"`
 	ExcludedWorkloads []string              `json:"excludedWorkloads,omitzero"`
-	Name              GrpcWebName           `json:"name,omitzero" validate:"required"`
+	Name              GrpcWebName           `json:"name,omitzero"`
 	Typed_config      *GrpcWebTypedConfig   `json:"typed_config,omitzero"`
 }
 
@@ -260,14 +260,14 @@ type HeaderMutationMutations struct {
 }
 
 type HeaderMutationTypedConfig struct {
-	Type      HeaderMutationTypedConfigType `json:"@type,omitzero" validate:"required"`
+	Type      HeaderMutationTypedConfigType `json:"@type,omitzero"`
 	Mutations *HeaderMutationMutations      `json:"mutations,omitzero"`
 }
 
 type HeaderMutation struct {
 	Priority          *envoyCommon.Priority      `json:"priority,omitzero"`
 	ExcludedWorkloads []string                   `json:"excludedWorkloads,omitzero"`
-	Name              HeaderMutationName         `json:"name,omitzero" validate:"required"`
+	Name              HeaderMutationName         `json:"name,omitzero"`
 	Typed_config      *HeaderMutationTypedConfig `json:"typed_config,omitzero"`
 }
 
@@ -275,14 +275,14 @@ type HeaderMutation struct {
 type HttpFilter any //ts:ExtAuthz | JwtAuthn | GrpcWeb | ConnectRpc | GrpcJsonTranscoder | Cors | RateLimit | HeaderMutation
 
 type HttpUri struct {
-	Uri     string               `json:"uri" validate:"required"`
-	Cluster string               `json:"cluster" validate:"required"`
-	Timeout envoyCommon.Duration `json:"timeout" validate:"required"`
+	Uri     string               `json:"uri"`
+	Cluster string               `json:"cluster"`
+	Timeout envoyCommon.Duration `json:"timeout"`
 }
 
 type HttpUriRestricted struct {
-	Uri     string                         `json:"uri" validate:"required"`
-	Cluster string                         `json:"cluster" validate:"required"`
+	Uri     string                         `json:"uri"`
+	Cluster string                         `json:"cluster"`
 	Timeout envoyCommon.DurationRestricted `json:"timeout,omitzero"`
 }
 
@@ -295,7 +295,7 @@ const (
 type JwtAuthnTypedConfigProviders map[string]JwtProvider
 
 type JwtAuthnTypedConfigFilterStateRules struct {
-	Name     string            `json:"name" validate:"required"`
+	Name     string            `json:"name"`
 	Requires JwtRequirementMap `json:"requires,omitzero"`
 }
 
@@ -313,19 +313,19 @@ type JwtAuthnTypedConfig struct {
 	Filter_state_rules    *JwtAuthnTypedConfigFilterStateRules `json:"filter_state_rules,omitzero"`
 	Bypass_cors_preflight *bool                                `json:"bypass_cors_preflight,omitzero"`
 	Requirement_map       JwtAuthnTypedConfigRequirementMap    `json:"requirement_map,omitzero"`
-	Type                  JwtAuthnTypedConfigType              `json:"@type,omitzero" validate:"required"`
+	Type                  JwtAuthnTypedConfigType              `json:"@type,omitzero"`
 }
 
 type JwtAuthn struct {
 	Priority          *envoyCommon.Priority `json:"priority,omitzero"`
 	ExcludedWorkloads []string              `json:"excludedWorkloads,omitzero"`
-	Name              JwtAuthnName          `json:"name,omitzero" validate:"required"`
+	Name              JwtAuthnName          `json:"name,omitzero"`
 	Typed_config      *JwtAuthnTypedConfig  `json:"typed_config,omitzero"`
 }
 
 type JwtProviderClaimToHeaders struct {
-	Header_name string `json:"header_name" validate:"required"`
-	Claim_name  string `json:"claim_name" validate:"required"`
+	Header_name string `json:"header_name"`
+	Claim_name  string `json:"claim_name"`
 }
 
 type JwtProviderRemoteJwksAsyncFetch struct {
@@ -348,8 +348,8 @@ type JwtProvider struct {
 }
 
 type JwtProviderUiRestrictedClaimToHeaders struct {
-	Header_name string `json:"header_name" validate:"required"`
-	Claim_name  string `json:"claim_name" validate:"required"`
+	Header_name string `json:"header_name"`
+	Claim_name  string `json:"claim_name"`
 }
 
 type JwtProviderUiRestrictedRemoteJwks struct {
@@ -431,8 +431,8 @@ const (
 )
 
 type RateLimitTypedConfig struct {
-	Domain                             string                                      `json:"domain" validate:"required"`
-	Stage                              *float64                                    `json:"stage,omitzero" validate:"integer,min=0,max=10"`
+	Domain                             string                                      `json:"domain"`
+	Stage                              *float64                                    `json:"stage,omitzero"`
 	Request_type                       RateLimitTypedConfigRequestType             `json:"request_type,omitzero"`
 	Timeout                            envoyCommon.Duration                        `json:"timeout,omitzero"`
 	Failure_mode_deny                  *bool                                       `json:"failure_mode_deny,omitzero"`
@@ -444,18 +444,18 @@ type RateLimitTypedConfig struct {
 	Response_headers_to_add            []envoyCommon.HeaderValueOption             `json:"response_headers_to_add,omitzero"`
 	Status_on_error                    *envoyCommon.HttpStatus                     `json:"status_on_error,omitzero"`
 	Stat_prefix                        string                                      `json:"stat_prefix,omitzero"`
-	Type                               RateLimitTypedConfigType                    `json:"@type,omitzero" validate:"required"`
+	Type                               RateLimitTypedConfigType                    `json:"@type,omitzero"`
 }
 
 type RateLimit struct {
 	Priority          *envoyCommon.Priority `json:"priority,omitzero"`
 	ExcludedWorkloads []string              `json:"excludedWorkloads,omitzero"`
-	Name              RateLimitName         `json:"name,omitzero" validate:"required"`
+	Name              RateLimitName         `json:"name,omitzero"`
 	Typed_config      *RateLimitTypedConfig `json:"typed_config,omitzero"`
 }
 
 type RateLimitServiceGrpcServiceEnvoyGrpc struct {
-	Cluster_name string                   `json:"cluster_name" validate:"required"`
+	Cluster_name string                   `json:"cluster_name"`
 	Authority    string                   `json:"authority,omitzero"`
 	Retry_policy *envoyCommon.RetryPolicy `json:"retry_policy,omitzero"`
 }
@@ -472,10 +472,10 @@ type RateLimitServiceGrpcServiceGoogleGrpcChannelCredentials struct {
 }
 
 type RateLimitServiceGrpcServiceGoogleGrpc struct {
-	Target_uri               string                                                   `json:"target_uri" validate:"required"`
+	Target_uri               string                                                   `json:"target_uri"`
 	Channel_credentials      *RateLimitServiceGrpcServiceGoogleGrpcChannelCredentials `json:"channel_credentials,omitzero"`
 	Call_credentials         []envoyCommon.GoogleCallCredentials                      `json:"call_credentials,omitzero"`
-	Stat_prefix              string                                                   `json:"stat_prefix" validate:"required"`
+	Stat_prefix              string                                                   `json:"stat_prefix"`
 	Credentials_factory_name string                                                   `json:"credentials_factory_name,omitzero"`
 	Config                   envoyCommon.Struct                                       `json:"config,omitzero"`
 }
@@ -488,6 +488,6 @@ type RateLimitServiceGrpcService struct {
 }
 
 type RateLimitService struct {
-	Grpc_service          RateLimitServiceGrpcService `json:"grpc_service" validate:"required"`
+	Grpc_service          RateLimitServiceGrpcService `json:"grpc_service"`
 	Transport_api_version envoyCommon.ApiVersion      `json:"transport_api_version,omitzero"`
 }

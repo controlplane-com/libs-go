@@ -34,8 +34,8 @@ func (QueryFetch) EnumValues() []string {
 
 type Query struct {
 	Kind    base.Kind     `json:"kind,omitzero"`
-	Context *QueryContext `json:"context,omitzero" validate:"readOnly"`
-	Fetch   QueryFetch    `json:"fetch,omitzero" validate:"default=items,optional"`
+	Context *QueryContext `json:"context,omitzero"`
+	Fetch   QueryFetch    `json:"fetch,omitzero"`
 	Spec    *Spec         `json:"spec,omitzero"`
 }
 
@@ -79,12 +79,12 @@ func (SpecSortOrder) EnumValues() []string {
 }
 
 type SpecSort struct {
-	By    string        `json:"by" validate:"required"`
-	Order SpecSortOrder `json:"order,omitzero" validate:"default=asc"`
+	By    string        `json:"by"`
+	Order SpecSortOrder `json:"order,omitzero"`
 }
 
 type Spec struct {
-	Match SpecMatch `json:"match,omitzero" validate:"trim,default=all"`
+	Match SpecMatch `json:"match,omitzero"`
 	Terms []Term    `json:"terms,omitzero"`
 	Sort  *SpecSort `json:"sort,omitzero"`
 }
@@ -120,9 +120,9 @@ func (TermOp) EnumValues() []string {
 type TermValue any //ts:string | number | boolean | Date
 
 type Term struct {
-	Op       TermOp    `json:"op,omitzero" validate:"trim,default=="`
-	Property string    `json:"property,omitzero" validate:"trim"`
-	Rel      string    `json:"rel,omitzero" validate:"trim"`
-	Tag      string    `json:"tag,omitzero" validate:"trim"`
+	Op       TermOp    `json:"op,omitzero"`
+	Property string    `json:"property,omitzero"`
+	Rel      string    `json:"rel,omitzero"`
+	Tag      string    `json:"tag,omitzero"`
 	Value    TermValue `json:"value,omitzero"`
 }

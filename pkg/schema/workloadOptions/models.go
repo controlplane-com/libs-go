@@ -21,17 +21,17 @@ package workloadOptions
 type LocationLink string
 
 type DefaultOptionsMultiZone struct {
-	Enabled *bool `json:"enabled,omitzero" validate:"default=false"`
+	Enabled *bool `json:"enabled,omitzero"`
 }
 
 type DefaultOptions struct {
 	Autoscaling             *OptionsAutoscaling      `json:"autoscaling,omitzero"`
-	TimeoutSeconds          *float64                 `json:"timeoutSeconds,omitzero" validate:"min=1,max=3600,default=5"`
+	TimeoutSeconds          *float64                 `json:"timeoutSeconds,omitzero"`
 	CapacityAI              *bool                    `json:"capacityAI,omitzero"`
-	CapacityAIUpdateMinutes *float64                 `json:"capacityAIUpdateMinutes,omitzero" validate:"integer,positive,min=2"`
+	CapacityAIUpdateMinutes *float64                 `json:"capacityAIUpdateMinutes,omitzero"`
 	Spot                    *bool                    `json:"spot,omitzero"`
-	Debug                   *bool                    `json:"debug,omitzero" validate:"default=false"`
-	Suspend                 *bool                    `json:"suspend,omitzero" validate:"default=false"`
+	Debug                   *bool                    `json:"debug,omitzero"`
+	Suspend                 *bool                    `json:"suspend,omitzero"`
 	MultiZone               *DefaultOptionsMultiZone `json:"multiZone,omitzero"`
 }
 
@@ -50,11 +50,11 @@ func (KedaTriggerMetricType) EnumValues() []string {
 }
 
 type KedaTriggerAuthenticationRef struct {
-	Name string `json:"name" validate:"required"`
+	Name string `json:"name"`
 }
 
 type KedaTrigger struct {
-	Type              string                        `json:"type" validate:"required"`
+	Type              string                        `json:"type"`
 	Metadata          KedaTriggerMetadata           `json:"metadata,omitzero"`
 	Name              string                        `json:"name,omitzero"`
 	UseCachedMetrics  *bool                         `json:"useCachedMetrics,omitzero"`
@@ -65,19 +65,19 @@ type KedaTrigger struct {
 type LocalOptions []LocalOptionsItem
 
 type LocalOptionsItemMultiZone struct {
-	Enabled *bool `json:"enabled,omitzero" validate:"default=false"`
+	Enabled *bool `json:"enabled,omitzero"`
 }
 
 type LocalOptionsItem struct {
 	Autoscaling             *OptionsAutoscaling        `json:"autoscaling,omitzero"`
-	TimeoutSeconds          *float64                   `json:"timeoutSeconds,omitzero" validate:"min=1,max=3600,default=5"`
+	TimeoutSeconds          *float64                   `json:"timeoutSeconds,omitzero"`
 	CapacityAI              *bool                      `json:"capacityAI,omitzero"`
-	CapacityAIUpdateMinutes *float64                   `json:"capacityAIUpdateMinutes,omitzero" validate:"integer,positive,min=2"`
+	CapacityAIUpdateMinutes *float64                   `json:"capacityAIUpdateMinutes,omitzero"`
 	Spot                    *bool                      `json:"spot,omitzero"`
-	Debug                   *bool                      `json:"debug,omitzero" validate:"default=false"`
-	Suspend                 *bool                      `json:"suspend,omitzero" validate:"default=false"`
+	Debug                   *bool                      `json:"debug,omitzero"`
+	Suspend                 *bool                      `json:"suspend,omitzero"`
 	MultiZone               *LocalOptionsItemMultiZone `json:"multiZone,omitzero"`
-	Location                LocationLink               `json:"location" validate:"required"`
+	Location                LocationLink               `json:"location"`
 }
 
 type OptionsAutoscalingMetric string
@@ -97,8 +97,8 @@ func (OptionsAutoscalingMetric) EnumValues() []string {
 }
 
 type OptionsAutoscalingMulti struct {
-	Metric any      `json:"metric,omitzero" validate:"valid=cpu|memory|rps"`
-	Target *float64 `json:"target,omitzero" validate:"integer,min=1,max=20000"`
+	Metric any      `json:"metric,omitzero"`
+	Target *float64 `json:"target,omitzero"`
 }
 
 type OptionsAutoscalingMetricPercentile string
@@ -136,9 +136,9 @@ type OptionsAutoscalingKedaAdvancedScalingModifiers struct {
 // declares it once and uses it for both scaleUp and scaleDown, so it is one type here
 // rather than the generator's two identical copies.
 type HpaScalingRules struct {
-	StabilizationWindowSeconds *float64               `json:"stabilizationWindowSeconds,omitzero" validate:"integer,min=0,max=3600,optional"`
-	SelectPolicy               HpaScalingSelectPolicy `json:"selectPolicy,omitzero" validate:"optional"`
-	Policies                   []HpaScalingPolicy     `json:"policies,omitzero" validate:"min=1,optional"`
+	StabilizationWindowSeconds *float64               `json:"stabilizationWindowSeconds,omitzero"`
+	SelectPolicy               HpaScalingSelectPolicy `json:"selectPolicy,omitzero"`
+	Policies                   []HpaScalingPolicy     `json:"policies,omitzero"`
 }
 
 type HpaScalingSelectPolicy string
@@ -154,9 +154,9 @@ func (HpaScalingSelectPolicy) EnumValues() []string {
 }
 
 type HpaScalingPolicy struct {
-	Type          HpaScalingPolicyType `json:"type" validate:"required"`
-	Value         float64              `json:"value" validate:"integer,min=1,required"`
-	PeriodSeconds float64              `json:"periodSeconds" validate:"integer,min=1,max=1800,required"`
+	Type          HpaScalingPolicyType `json:"type"`
+	Value         float64              `json:"value"`
+	PeriodSeconds float64              `json:"periodSeconds"`
 }
 
 type HpaScalingPolicyType string
@@ -171,12 +171,12 @@ func (HpaScalingPolicyType) EnumValues() []string {
 }
 
 type OptionsAutoscalingKedaAdvancedHorizontalPodAutoscalerConfigBehavior struct {
-	ScaleUp   *HpaScalingRules `json:"scaleUp,omitzero" validate:"optional"`
-	ScaleDown *HpaScalingRules `json:"scaleDown,omitzero" validate:"optional"`
+	ScaleUp   *HpaScalingRules `json:"scaleUp,omitzero"`
+	ScaleDown *HpaScalingRules `json:"scaleDown,omitzero"`
 }
 
 type OptionsAutoscalingKedaAdvancedHorizontalPodAutoscalerConfig struct {
-	Behavior *OptionsAutoscalingKedaAdvancedHorizontalPodAutoscalerConfigBehavior `json:"behavior,omitzero" validate:"optional"`
+	Behavior *OptionsAutoscalingKedaAdvancedHorizontalPodAutoscalerConfigBehavior `json:"behavior,omitzero"`
 }
 
 type OptionsAutoscalingKedaAdvanced struct {
@@ -198,8 +198,8 @@ func (OptionsAutoscalingKedaFallbackBehavior) EnumValues() []string {
 }
 
 type OptionsAutoscalingKedaFallback struct {
-	FailureThreshold float64                                `json:"failureThreshold" validate:"integer,required"`
-	Replicas         float64                                `json:"replicas" validate:"integer,required"`
+	FailureThreshold float64                                `json:"failureThreshold"`
+	Replicas         float64                                `json:"replicas"`
 	Behavior         OptionsAutoscalingKedaFallbackBehavior `json:"behavior,omitzero"`
 }
 
@@ -207,22 +207,22 @@ type OptionsAutoscalingKeda struct {
 	Triggers              []KedaTrigger                   `json:"triggers,omitzero"`
 	Advanced              *OptionsAutoscalingKedaAdvanced `json:"advanced,omitzero"`
 	Fallback              *OptionsAutoscalingKedaFallback `json:"fallback,omitzero"`
-	PollingInterval       *float64                        `json:"pollingInterval,omitzero" validate:"integer,min=1"`
-	CooldownPeriod        *float64                        `json:"cooldownPeriod,omitzero" validate:"integer,min=1"`
-	InitialCooldownPeriod *float64                        `json:"initialCooldownPeriod,omitzero" validate:"integer,min=1"`
+	PollingInterval       *float64                        `json:"pollingInterval,omitzero"`
+	CooldownPeriod        *float64                        `json:"cooldownPeriod,omitzero"`
+	InitialCooldownPeriod *float64                        `json:"initialCooldownPeriod,omitzero"`
 }
 
 type OptionsAutoscaling struct {
 	Metric           OptionsAutoscalingMetric           `json:"metric,omitzero"`
-	Multi            []OptionsAutoscalingMulti          `json:"multi,omitzero" validate:"min=1,uniqueComparing=metric"`
+	Multi            []OptionsAutoscalingMulti          `json:"multi,omitzero"`
 	MetricPercentile OptionsAutoscalingMetricPercentile `json:"metricPercentile,omitzero"`
 	// Target carries ResourceTarget's PARENT-AWARE default (validate.go) — 95
 	// unless `multi` is set or the metric is keda (workloadOptions.ts:134-141) —
 	// which no struct tag can express, so it is layered in OptionsAutoscaling's rule.
-	Target           *float64                `json:"target,omitzero" validate:"integer,min=1,max=20000"`
-	MaxScale         *float64                `json:"maxScale,omitzero" validate:"integer,min=0,default=5"`
-	MinScale         *float64                `json:"minScale,omitzero" validate:"integer,min=0,maxRef=maxScale,default=1"`
-	ScaleToZeroDelay *float64                `json:"scaleToZeroDelay,omitzero" validate:"min=30,max=3600,default=300"`
-	MaxConcurrency   *float64                `json:"maxConcurrency,omitzero" validate:"min=0,max=30000,default=0"`
+	Target           *float64                `json:"target,omitzero"`
+	MaxScale         *float64                `json:"maxScale,omitzero"`
+	MinScale         *float64                `json:"minScale,omitzero"`
+	ScaleToZeroDelay *float64                `json:"scaleToZeroDelay,omitzero"`
+	MaxConcurrency   *float64                `json:"maxConcurrency,omitzero"`
 	Keda             *OptionsAutoscalingKeda `json:"keda,omitzero"`
 }

@@ -16,13 +16,13 @@ type EnvCollection []EnvVar
 type EnvFromCollection []EnvFromSource
 
 type EnvFromSourceSecretRef struct {
-	Name base.Name `json:"name" validate:"required"`
+	Name base.Name `json:"name"`
 }
 
 // EnvFromSource references a dictionary (opaque key/value) secret whose keys are
 // injected as environment variables (env.ts EnvFromSource/EnvFromCollection).
 type EnvFromSource struct {
-	SecretRef EnvFromSourceSecretRef `json:"secretRef" validate:"required"`
+	SecretRef EnvFromSourceSecretRef `json:"secretRef"`
 }
 
 // EnvName is the env-var name value. Its Validator (validate.go) ports EnvName's
@@ -36,6 +36,6 @@ type EnvName string //ts:export
 type EnvValue string
 
 type EnvVar struct {
-	Name  EnvName  `json:"name" validate:"trim,max=120,required"`
-	Value EnvValue `json:"value,omitzero" validate:"max=4096,allow="`
+	Name  EnvName  `json:"name"`
+	Value EnvValue `json:"value,omitzero"`
 }

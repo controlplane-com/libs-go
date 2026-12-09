@@ -51,7 +51,7 @@ type OblivusPool struct {
 	MaxPods *mk8sCommon.MaxPods `json:"maxPods,omitzero"`
 	MinSize float64             `json:"minSize"`
 	MaxSize float64             `json:"maxSize"`
-	Flavor  OblivusPoolFlavor   `json:"flavor,omitzero" validate:"required"`
+	Flavor  OblivusPoolFlavor   `json:"flavor,omitzero"`
 }
 
 type OblivusProviderDatacenter string
@@ -62,7 +62,7 @@ const (
 )
 
 type OblivusProvider struct {
-	Datacenter         OblivusProviderDatacenter    `json:"datacenter,omitzero" validate:"required"`
+	Datacenter         OblivusProviderDatacenter    `json:"datacenter,omitzero"`
 	TokenSecretLink    string                       `json:"tokenSecretLink"`
 	NodePools          []OblivusPool                `json:"nodePools,omitzero"`
 	SshKeys            []string                     `json:"sshKeys,omitzero"`

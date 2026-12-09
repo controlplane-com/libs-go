@@ -5,7 +5,7 @@ package envoyRateLimit
 import "github.com/controlplane-com/libs-go/pkg/schema/envoyCommon"
 
 type RateLimitServiceGrpcServiceEnvoyGrpc struct {
-	Cluster_name string                   `json:"cluster_name" validate:"required"`
+	Cluster_name string                   `json:"cluster_name"`
 	Authority    string                   `json:"authority,omitzero"`
 	Retry_policy *envoyCommon.RetryPolicy `json:"retry_policy,omitzero"`
 }
@@ -22,10 +22,10 @@ type RateLimitServiceGrpcServiceGoogleGrpcChannelCredentials struct {
 }
 
 type RateLimitServiceGrpcServiceGoogleGrpc struct {
-	Target_uri               string                                                   `json:"target_uri" validate:"required"`
+	Target_uri               string                                                   `json:"target_uri"`
 	Channel_credentials      *RateLimitServiceGrpcServiceGoogleGrpcChannelCredentials `json:"channel_credentials,omitzero"`
 	Call_credentials         []envoyCommon.GoogleCallCredentials                      `json:"call_credentials,omitzero"`
-	Stat_prefix              string                                                   `json:"stat_prefix" validate:"required"`
+	Stat_prefix              string                                                   `json:"stat_prefix"`
 	Credentials_factory_name string                                                   `json:"credentials_factory_name,omitzero"`
 	Config                   envoyCommon.Struct                                       `json:"config,omitzero"`
 }
@@ -37,7 +37,7 @@ type RateLimitServiceGrpcService struct {
 }
 
 type RateLimitService struct {
-	Grpc_service          RateLimitServiceGrpcService `json:"grpc_service" validate:"required"`
+	Grpc_service          RateLimitServiceGrpcService `json:"grpc_service"`
 	Transport_api_version envoyCommon.ApiVersion      `json:"transport_api_version,omitzero"`
 }
 
@@ -57,8 +57,8 @@ const (
 )
 
 type RateLimit struct {
-	Domain                             string                           `json:"domain" validate:"required"`
-	Stage                              *float64                         `json:"stage,omitzero" validate:"integer,min=0,max=10"`
+	Domain                             string                           `json:"domain"`
+	Stage                              *float64                         `json:"stage,omitzero"`
 	Request_type                       RateLimitRequestType             `json:"request_type,omitzero"`
 	Timeout                            envoyCommon.Duration             `json:"timeout,omitzero"`
 	Failure_mode_deny                  *bool                            `json:"failure_mode_deny,omitzero"`

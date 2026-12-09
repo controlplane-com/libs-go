@@ -31,21 +31,21 @@ const (
 
 type DnsConfigRecord struct {
 	Type  string   `json:"type,omitzero"`
-	Ttl   *float64 `json:"ttl,omitzero" validate:"integer,positive"`
+	Ttl   *float64 `json:"ttl,omitzero"`
 	Host  string   `json:"host,omitzero"`
 	Value string   `json:"value,omitzero"`
 }
 
 type Domain struct {
-	Id           string        `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string        `json:"id,omitzero"`
 	Kind         base.Kind     `json:"kind,omitzero"`
-	Version      *float64      `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string        `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         DomainTags    `json:"tags,omitzero" validate:"default={}"`
-	Created      string        `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string        `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links    `json:"links,omitzero" validate:"readOnly"`
-	Name         string        `json:"name,omitzero" validate:"max=253"`
+	Version      *float64      `json:"version,omitzero"`
+	Description  string        `json:"description,omitzero"`
+	Tags         DomainTags    `json:"tags,omitzero"`
+	Created      string        `json:"created,omitzero"`
+	LastModified string        `json:"lastModified,omitzero"`
+	Links        base.Links    `json:"links,omitzero"`
+	Name         string        `json:"name,omitzero"`
 	Spec         *DomainSpec   `json:"spec,omitzero"`
 	Status       *DomainStatus `json:"status,omitzero"`
 }
@@ -75,15 +75,15 @@ type DomainSpec struct {
 	DnsMode                  DomainSpecDnsMode           `json:"dnsMode,omitzero"`
 	GvcLink                  GvcLink                     `json:"gvcLink,omitzero"`
 	CertChallengeType        DomainSpecCertChallengeType `json:"certChallengeType,omitzero"`
-	CertificateGeneratorLink CertificateGeneratorLink    `json:"certificateGeneratorLink,omitzero" validate:"optional"`
+	CertificateGeneratorLink CertificateGeneratorLink    `json:"certificateGeneratorLink,omitzero"`
 	WorkloadLink             WorkloadLink                `json:"workloadLink,omitzero"`
-	AcceptAllHosts           *bool                       `json:"acceptAllHosts,omitzero" validate:"default=false"`
-	AcceptAllSubdomains      *bool                       `json:"acceptAllSubdomains,omitzero" validate:"default=false"`
-	Ports                    []ExternalPort              `json:"ports,omitzero" validate:"min=0,max=10"`
+	AcceptAllHosts           *bool                       `json:"acceptAllHosts,omitzero"`
+	AcceptAllSubdomains      *bool                       `json:"acceptAllSubdomains,omitzero"`
+	Ports                    []ExternalPort              `json:"ports,omitzero"`
 }
 
 type DomainStatusEndpoints struct {
-	Url          string         `json:"url" validate:"required"`
+	Url          string         `json:"url"`
 	WorkloadLink base.LocalLink `json:"workloadLink,omitzero"`
 }
 
@@ -124,15 +124,15 @@ func (DomainStatusLocationsCertificateStatus) EnumValues() []string {
 }
 
 type DomainStatusLocations struct {
-	Name              string                                 `json:"name" validate:"required"`
+	Name              string                                 `json:"name"`
 	CertificateStatus DomainStatusLocationsCertificateStatus `json:"certificateStatus,omitzero"`
 }
 
 type DomainStatus struct {
 	Endpoints     []DomainStatusEndpoints `json:"endpoints,omitzero"`
 	Status        DomainStatusStatus      `json:"status,omitzero"`
-	Warning       string                  `json:"warning,omitzero" validate:"allow="`
-	StatusUpdated string                  `json:"statusUpdated,omitzero" validate:"date"`
+	Warning       string                  `json:"warning,omitzero"`
+	StatusUpdated string                  `json:"statusUpdated,omitzero"`
 	Locations     []DomainStatusLocations `json:"locations,omitzero"`
 	Fingerprint   string                  `json:"fingerprint,omitzero"`
 	DnsConfig     []DnsConfigRecord       `json:"dnsConfig,omitzero"`
@@ -238,7 +238,7 @@ type ExternalPortTlsServerCertificate struct {
 }
 
 type ExternalPortTls struct {
-	MinProtocolVersion ExternalPortTlsMinProtocolVersion `json:"minProtocolVersion,omitzero" validate:"default=TLSV1_2"`
+	MinProtocolVersion ExternalPortTlsMinProtocolVersion `json:"minProtocolVersion,omitzero"`
 	CipherSuites       []ExternalPortTlsCipherSuites     `json:"cipherSuites,omitzero"`
 	KeyExchange        ExternalPortTlsKeyExchange        `json:"keyExchange,omitzero"`
 	ClientCertificate  *ExternalPortTlsClientCertificate `json:"clientCertificate,omitzero"`
@@ -249,9 +249,9 @@ type ExternalPortTls struct {
 // rule (RegisterType) + the uniqueRoute array custom; the port-443 TLS-default /
 // route-sort / tcp-canary .custom() is the externalPortCustom Refine.
 type ExternalPort struct {
-	Number   *float64             `json:"number,omitzero" validate:"default=443"`
-	Protocol ExternalPortProtocol `json:"protocol,omitzero" validate:"default=http2"`
-	Routes   Routes               `json:"routes,omitzero" validate:"min=0"`
+	Number   *float64             `json:"number,omitzero"`
+	Protocol ExternalPortProtocol `json:"protocol,omitzero"`
+	Routes   Routes               `json:"routes,omitzero"`
 	Cors     *ExternalPortCors    `json:"cors,omitzero"`
 	Tls      *ExternalPortTls     `json:"tls,omitzero"`
 }

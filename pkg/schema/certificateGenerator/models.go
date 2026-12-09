@@ -39,24 +39,24 @@ func (Dns01Provider) EnumValues() []string {
 }
 
 type Route53Dns01 struct {
-	Region       string     `json:"region" validate:"required"`
-	HostedZoneId string     `json:"hostedZoneId,omitzero" validate:"optional"`
-	SecretLink   SecretLink `json:"secretLink" validate:"required"`
+	Region       string     `json:"region"`
+	HostedZoneId string     `json:"hostedZoneId,omitzero"`
+	SecretLink   SecretLink `json:"secretLink"`
 }
 
 type CloudDnsDns01 struct {
-	Project    string     `json:"project" validate:"required"`
-	SecretLink SecretLink `json:"secretLink" validate:"required"`
+	Project    string     `json:"project"`
+	SecretLink SecretLink `json:"secretLink"`
 }
 
 type AzureDnsDns01 struct {
-	ResourceGroupName string     `json:"resourceGroupName" validate:"required"`
-	HostedZoneName    string     `json:"hostedZoneName,omitzero" validate:"optional"`
-	SecretLink        SecretLink `json:"secretLink" validate:"required"`
+	ResourceGroupName string     `json:"resourceGroupName"`
+	HostedZoneName    string     `json:"hostedZoneName,omitzero"`
+	SecretLink        SecretLink `json:"secretLink"`
 }
 
 type CloudflareDns01 struct {
-	SecretLink SecretLink `json:"secretLink" validate:"required"`
+	SecretLink SecretLink `json:"secretLink"`
 }
 
 // Http01Challenge is `Joi.object({})`: present-but-empty is the whole signal, so any
@@ -66,7 +66,7 @@ type Http01Challenge struct{}
 // Dns01Challenge is the discriminated union over `provider`: the matching provider
 // block is required and the other three are forbidden (the .when()s in validate.go).
 type Dns01Challenge struct {
-	Provider   Dns01Provider    `json:"provider,omitzero" validate:"default=cpln"`
+	Provider   Dns01Provider    `json:"provider,omitzero"`
 	Route53    *Route53Dns01    `json:"route53,omitzero"`
 	CloudDns   *CloudDnsDns01   `json:"cloudDns,omitzero"`
 	AzureDns   *AzureDnsDns01   `json:"azureDns,omitzero"`
@@ -80,15 +80,15 @@ type AcmeChallenge struct {
 }
 
 type ExternalAccountBinding struct {
-	KeyId      string     `json:"keyId" validate:"required"`
-	SecretLink SecretLink `json:"secretLink" validate:"required"`
+	KeyId      string     `json:"keyId"`
+	SecretLink SecretLink `json:"secretLink"`
 }
 
 type AcmeGenerator struct {
-	Server                 AcmeDirectoryUrl        `json:"server" validate:"required"`
-	Email                  string                  `json:"email,omitzero" validate:"email,optional"`
-	ExternalAccountBinding *ExternalAccountBinding `json:"externalAccountBinding,omitzero" validate:"optional"`
-	Challenge              AcmeChallenge           `json:"challenge" validate:"required"`
+	Server                 AcmeDirectoryUrl        `json:"server"`
+	Email                  string                  `json:"email,omitzero"`
+	ExternalAccountBinding *ExternalAccountBinding `json:"externalAccountBinding,omitzero"`
+	Challenge              AcmeChallenge           `json:"challenge"`
 }
 
 type CertificateGeneratorProvider string
@@ -104,14 +104,14 @@ func (CertificateGeneratorProvider) EnumValues() []string {
 // CertificateGeneratorSpec is the discriminated union over `provider`; `acme` is
 // required for provider acme and forbidden otherwise (the .when in validate.go).
 type CertificateGeneratorSpec struct {
-	Provider CertificateGeneratorProvider `json:"provider,omitzero" validate:"required"`
+	Provider CertificateGeneratorProvider `json:"provider,omitzero"`
 	Acme     *AcmeGenerator               `json:"acme,omitzero"`
 }
 
 type CertificateGeneratorStatus struct {
 	Ready       *bool  `json:"ready,omitzero"`
 	Message     string `json:"message,omitzero"`
-	LastUpdated string `json:"lastUpdated,omitzero" validate:"date,iso"`
+	LastUpdated string `json:"lastUpdated,omitzero"`
 }
 
 // CertificateGeneratorTags aliases base.Tags so the reflection base-type registry
@@ -119,15 +119,15 @@ type CertificateGeneratorStatus struct {
 type CertificateGeneratorTags = base.Tags
 
 type CertificateGenerator struct {
-	Id           string                      `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string                      `json:"id,omitzero"`
 	Name         base.Name                   `json:"name,omitzero"`
 	Kind         base.Kind                   `json:"kind,omitzero"`
-	Version      *float64                    `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string                      `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         CertificateGeneratorTags    `json:"tags,omitzero" validate:"default={}"`
-	Created      string                      `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string                      `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links                  `json:"links,omitzero" validate:"readOnly"`
-	Spec         CertificateGeneratorSpec    `json:"spec" validate:"required"`
+	Version      *float64                    `json:"version,omitzero"`
+	Description  string                      `json:"description,omitzero"`
+	Tags         CertificateGeneratorTags    `json:"tags,omitzero"`
+	Created      string                      `json:"created,omitzero"`
+	LastModified string                      `json:"lastModified,omitzero"`
+	Links        base.Links                  `json:"links,omitzero"`
+	Spec         CertificateGeneratorSpec    `json:"spec"`
 	Status       *CertificateGeneratorStatus `json:"status,omitzero"`
 }

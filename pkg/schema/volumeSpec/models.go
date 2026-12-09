@@ -37,10 +37,10 @@ const (
 func (VolumeSpecBus) EnumValues() []string { return []string{"virtio", "sata", "scsi"} }
 
 type VolumeSpec struct {
-	Uri            VolumeSpecUri            `json:"uri" validate:"required"`
-	RecoveryPolicy VolumeSpecRecoveryPolicy `json:"recoveryPolicy,omitzero" validate:"default=retain"`
+	Uri            VolumeSpecUri            `json:"uri"`
+	RecoveryPolicy VolumeSpecRecoveryPolicy `json:"recoveryPolicy,omitzero"`
 	Path           VolumeSpecPath           `json:"path,omitzero"`
-	Name           VolumeSpecName           `json:"name,omitzero" validate:"max=63"`
+	Name           VolumeSpecName           `json:"name,omitzero"`
 	Bus            VolumeSpecBus            `json:"bus,omitzero"`
-	BootOrder      *float64                 `json:"bootOrder,omitzero" validate:"integer,min=1,max=16"`
+	BootOrder      *float64                 `json:"bootOrder,omitzero"`
 }

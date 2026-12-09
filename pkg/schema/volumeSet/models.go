@@ -132,26 +132,26 @@ func (DiskType) EnumValues() []string {
 type PersistentVolumeStatusDiskType = DiskType
 
 type PersistentVolumeStatus struct {
-	Lifecycle           PersistentVolumeStatusLifecycle  `json:"lifecycle,omitzero" validate:"default=creating"`
+	Lifecycle           PersistentVolumeStatusLifecycle  `json:"lifecycle,omitzero"`
 	StorageDeviceId     string                           `json:"storageDeviceId,omitzero"`
 	OldStorageDeviceIds []string                         `json:"oldStorageDeviceIds,omitzero"`
 	ResourceName        string                           `json:"resourceName,omitzero"`
-	Index               float64                          `json:"index" validate:"required,integer,min=0"`
-	CurrentSize         float64                          `json:"currentSize" validate:"required,min=0"`
-	CurrentBytesUsed    *float64                         `json:"currentBytesUsed,omitzero" validate:"min=0"`
-	CurrentBytesFree    *float64                         `json:"currentBytesFree,omitzero" validate:"min=0"`
+	Index               float64                          `json:"index"`
+	CurrentSize         float64                          `json:"currentSize"`
+	CurrentBytesUsed    *float64                         `json:"currentBytesUsed,omitzero"`
+	CurrentBytesFree    *float64                         `json:"currentBytesFree,omitzero"`
 	Iops                *float64                         `json:"iops,omitzero"`
 	Throughput          *float64                         `json:"throughput,omitzero"`
-	Driver              string                           `json:"driver" validate:"required"`
-	DiskType            PersistentVolumeStatusDiskType   `json:"diskType,omitzero" validate:"optional"`
+	Driver              string                           `json:"driver"`
+	DiskType            PersistentVolumeStatusDiskType   `json:"diskType,omitzero"`
 	VolumeSnapshots     []VolumeSnapshot                 `json:"volumeSnapshots,omitzero"`
 	Attributes          PersistentVolumeStatusAttributes `json:"attributes,omitzero"`
-	Zone                string                           `json:"zone,omitzero" validate:"allow="`
-	Node                string                           `json:"node,omitzero" validate:"optional,allow="`
+	Zone                string                           `json:"zone,omitzero"`
+	Node                string                           `json:"node,omitzero"`
 }
 
 type SnapshotSpec struct {
-	CreateFinalSnapshot *bool                     `json:"createFinalSnapshot,omitzero" validate:"default=true"`
+	CreateFinalSnapshot *bool                     `json:"createFinalSnapshot,omitzero"`
 	RetentionDuration   SnapshotRetentionDuration `json:"retentionDuration,omitzero"`
 	Schedule            SnapshotSchedule          `json:"schedule,omitzero"`
 }
@@ -160,18 +160,18 @@ type SnapshotSpec struct {
 type VolumeSetTags = base.Tags
 
 type VolumeSet struct {
-	Id           string           `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string           `json:"id,omitzero"`
 	Name         base.Name        `json:"name,omitzero"`
 	Kind         base.Kind        `json:"kind,omitzero"`
-	Version      *float64         `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string           `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         VolumeSetTags    `json:"tags,omitzero" validate:"default={}"`
-	Created      string           `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string           `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links       `json:"links,omitzero" validate:"readOnly"`
-	Spec         VolumeSetSpec    `json:"spec" validate:"required"`
+	Version      *float64         `json:"version,omitzero"`
+	Description  string           `json:"description,omitzero"`
+	Tags         VolumeSetTags    `json:"tags,omitzero"`
+	Created      string           `json:"created,omitzero"`
+	LastModified string           `json:"lastModified,omitzero"`
+	Links        base.Links       `json:"links,omitzero"`
+	Spec         VolumeSetSpec    `json:"spec"`
 	Status       *VolumeSetStatus `json:"status,omitzero"`
-	Gvc          any              `json:"gvc,omitzero" validate:"allow="`
+	Gvc          any              `json:"gvc,omitzero"`
 }
 
 type VolumeSetConfigLocationVolumeZoneMap map[string]VolumeZoneMap
@@ -187,28 +187,28 @@ type VolumeSetSpecCustomEncryption struct {
 }
 
 type VolumeSetSpecAutoscalingPredictive struct {
-	Enabled                *bool    `json:"enabled,omitzero" validate:"default=false"`
-	LookbackHours          *float64 `json:"lookbackHours,omitzero" validate:"min=1,max=168,default=24"`
-	ProjectionHours        *float64 `json:"projectionHours,omitzero" validate:"min=1,max=72,default=6"`
-	MinDataPoints          *float64 `json:"minDataPoints,omitzero" validate:"min=2,max=100,integer,default=10"`
-	MinGrowthRateGBPerHour *float64 `json:"minGrowthRateGBPerHour,omitzero" validate:"min=0,default=0.01"`
-	ScalingFactor          *float64 `json:"scalingFactor,omitzero" validate:"min=1.1"`
+	Enabled                *bool    `json:"enabled,omitzero"`
+	LookbackHours          *float64 `json:"lookbackHours,omitzero"`
+	ProjectionHours        *float64 `json:"projectionHours,omitzero"`
+	MinDataPoints          *float64 `json:"minDataPoints,omitzero"`
+	MinGrowthRateGBPerHour *float64 `json:"minGrowthRateGBPerHour,omitzero"`
+	ScalingFactor          *float64 `json:"scalingFactor,omitzero"`
 }
 
 type VolumeSetSpecAutoscaling struct {
-	MaxCapacity       *float64                            `json:"maxCapacity,omitzero" validate:"min=10,integer"`
-	MinFreePercentage *float64                            `json:"minFreePercentage,omitzero" validate:"max=100,min=1"`
-	ScalingFactor     *float64                            `json:"scalingFactor,omitzero" validate:"min=1.1"`
+	MaxCapacity       *float64                            `json:"maxCapacity,omitzero"`
+	MinFreePercentage *float64                            `json:"minFreePercentage,omitzero"`
+	ScalingFactor     *float64                            `json:"scalingFactor,omitzero"`
 	Predictive        *VolumeSetSpecAutoscalingPredictive `json:"predictive,omitzero"`
 }
 
 // VolumeSetSpecMountOptionsResources ports MountResources (volumeSet.ts:266); the
 // cpu/memory ratio+range check is the mountResourcesCustom Refine.
 type VolumeSetSpecMountOptionsResources struct {
-	MaxCpu    VsCpu    `json:"maxCpu,omitzero" validate:"default=2000m"`
-	MinCpu    VsCpu    `json:"minCpu,omitzero" validate:"default=500m"`
-	MinMemory VsMemory `json:"minMemory,omitzero" validate:"default=1Gi"`
-	MaxMemory VsMemory `json:"maxMemory,omitzero" validate:"default=2Gi"`
+	MaxCpu    VsCpu    `json:"maxCpu,omitzero"`
+	MinCpu    VsCpu    `json:"minCpu,omitzero"`
+	MinMemory VsMemory `json:"minMemory,omitzero"`
+	MaxMemory VsMemory `json:"maxMemory,omitzero"`
 }
 
 type VolumeSetSpecMountOptions struct {
@@ -219,10 +219,10 @@ type VolumeSetSpecMountOptions struct {
 // volumeSetSpecCustom cross-field .custom() are the `required` tag on the parent
 // field + the VolumeSetSpec Refine.
 type VolumeSetSpec struct {
-	InitialCapacity    float64                        `json:"initialCapacity" validate:"min=10,integer,required"`
+	InitialCapacity    float64                        `json:"initialCapacity"`
 	PerformanceClass   PerformanceClassName           `json:"performanceClass,omitzero"`
 	StorageClassSuffix StorageClassSuffix             `json:"storageClassSuffix,omitzero"`
-	FileSystemType     FileSystemType                 `json:"fileSystemType,omitzero" validate:"default=ext4"`
+	FileSystemType     FileSystemType                 `json:"fileSystemType,omitzero"`
 	CustomEncryption   *VolumeSetSpecCustomEncryption `json:"customEncryption,omitzero"`
 	Snapshots          *SnapshotSpec                  `json:"snapshots,omitzero"`
 	Autoscaling        *VolumeSetSpecAutoscaling      `json:"autoscaling,omitzero"`
@@ -236,24 +236,24 @@ type VolumeSetStatus struct {
 	UsedByWorkload StatusWorkloadLink        `json:"usedByWorkload,omitzero"`
 	WorkloadLinks  []StatusWorkloadLink      `json:"workloadLinks,omitzero"`
 	BindingId      string                    `json:"bindingId,omitzero"`
-	Locations      []VolumeSetStatusLocation `json:"locations,omitzero" validate:"default=[]"`
+	Locations      []VolumeSetStatusLocation `json:"locations,omitzero"`
 }
 
 type VolumeSetStatusLocation struct {
-	Name               string                   `json:"name" validate:"required"`
-	Volumes            []PersistentVolumeStatus `json:"volumes,omitzero" validate:"default=[]"`
-	DesiredVolumeCount *float64                 `json:"desiredVolumeCount,omitzero" validate:"integer,default=0,min=0"`
+	Name               string                   `json:"name"`
+	Volumes            []PersistentVolumeStatus `json:"volumes,omitzero"`
+	DesiredVolumeCount *float64                 `json:"desiredVolumeCount,omitzero"`
 	ClusterId          string                   `json:"clusterId,omitzero"`
 }
 
 type VolumeSnapshotTags map[string]string
 
 type VolumeSnapshot struct {
-	Name    string               `json:"name" validate:"required"`
-	Id      string               `json:"id,omitzero" validate:"default=,allow="`
-	Created string               `json:"created" validate:"date,required"`
-	Expires string               `json:"expires,omitzero" validate:"date"`
-	Size    *float64             `json:"size,omitzero" validate:"default=0,min=0"`
+	Name    string               `json:"name"`
+	Id      string               `json:"id,omitzero"`
+	Created string               `json:"created"`
+	Expires string               `json:"expires,omitzero"`
+	Size    *float64             `json:"size,omitzero"`
 	Tags    []VolumeSnapshotTags `json:"tags,omitzero"`
 }
 

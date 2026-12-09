@@ -53,10 +53,10 @@ type SignInProviderList []SignInProvider
 // ObservabilityConfig ports org.ts:46. The retention fields default to 30; the
 // whole-object default (org.ts:88) is injected by orgSpecRefine when absent.
 type ObservabilityConfig struct {
-	LogsRetentionDays    *float64     `json:"logsRetentionDays,omitzero" validate:"integer,min=0,max=3650,default=30"`
-	MetricsRetentionDays *float64     `json:"metricsRetentionDays,omitzero" validate:"integer,min=0,max=3650,default=30"`
-	TracesRetentionDays  *float64     `json:"tracesRetentionDays,omitzero" validate:"integer,min=0,max=3650,default=30"`
-	DefaultAlertEmails   []AlertEmail `json:"defaultAlertEmails,omitzero" validate:"default=[]"`
+	LogsRetentionDays    *float64     `json:"logsRetentionDays,omitzero"`
+	MetricsRetentionDays *float64     `json:"metricsRetentionDays,omitzero"`
+	TracesRetentionDays  *float64     `json:"tracesRetentionDays,omitzero"`
+	DefaultAlertEmails   []AlertEmail `json:"defaultAlertEmails,omitzero"`
 }
 
 // OrgSpecObservability aliases ObservabilityConfig (org.ts uses one type).
@@ -78,15 +78,15 @@ const (
 )
 
 type ThreatDetectionSyslog struct {
-	Transport ThreatDetectionSyslogTransport `json:"transport,omitzero" validate:"valid=tcp|udp,default=tcp"`
-	Host      SyslogHostname                 `json:"host" validate:"required"`
-	Port      float64                        `json:"port" validate:"integer,min=1,max=100000,required"`
+	Transport ThreatDetectionSyslogTransport `json:"transport,omitzero"`
+	Host      SyslogHostname                 `json:"host"`
+	Port      float64                        `json:"port"`
 }
 
 // ThreatDetection ports org.ts:58. .xor('syslog') is registered on this type.
 type ThreatDetection struct {
-	Enabled         bool                           `json:"enabled" validate:"required"`
-	MinimumSeverity ThreatDetectionMinimumSeverity `json:"minimumSeverity,omitzero" validate:"optional,valid=warning|error|critical"`
+	Enabled         bool                           `json:"enabled"`
+	MinimumSeverity ThreatDetectionMinimumSeverity `json:"minimumSeverity,omitzero"`
 	Syslog          *ThreatDetectionSyslog         `json:"syslog,omitzero"`
 }
 
@@ -117,9 +117,9 @@ type OrgSpecSecurity struct {
 // extraLogging .when('logging') guard live in orgSpecRefine.
 type OrgSpec struct {
 	Logging               *OrgSpecLogging       `json:"logging,omitzero"`
-	ExtraLogging          []OrgSpecExtraLogging `json:"extraLogging,omitzero" validate:"max=3,unique"`
+	ExtraLogging          []OrgSpecExtraLogging `json:"extraLogging,omitzero"`
 	Tracing               *tracing.Tracing      `json:"tracing,omitzero"`
-	SessionTimeoutSeconds *float64              `json:"sessionTimeoutSeconds,omitzero" validate:"min=900"`
+	SessionTimeoutSeconds *float64              `json:"sessionTimeoutSeconds,omitzero"`
 	AuthConfig            *AuthConfig           `json:"authConfig,omitzero"`
 	Observability         *OrgSpecObservability `json:"observability,omitzero"`
 	Security              *OrgSpecSecurity      `json:"security,omitzero"`
@@ -131,22 +131,22 @@ type OrgSpec struct {
 // `links` and `spec` here and not where Base puts it. The order is load-bearing:
 // abortEarly reports the first failing key in declaration order.
 type Org struct {
-	Id           string     `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string     `json:"id,omitzero"`
 	Kind         base.Kind  `json:"kind,omitzero"`
-	Version      *float64   `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string     `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         OrgTags    `json:"tags,omitzero" validate:"default={}"`
-	Created      string     `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string     `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links `json:"links,omitzero" validate:"readOnly"`
+	Version      *float64   `json:"version,omitzero"`
+	Description  string     `json:"description,omitzero"`
+	Tags         OrgTags    `json:"tags,omitzero"`
+	Created      string     `json:"created,omitzero"`
+	LastModified string     `json:"lastModified,omitzero"`
+	Links        base.Links `json:"links,omitzero"`
 	Name         OrgName    `json:"name,omitzero"`
 	Spec         *OrgSpec   `json:"spec,omitzero"`
 	Status       *OrgStatus `json:"status,omitzero"`
 }
 
 type QuotaOverride struct {
-	Name string  `json:"name" validate:"required"`
-	Max  float64 `json:"max" validate:"required,min=0"`
+	Name string  `json:"name"`
+	Max  float64 `json:"max"`
 }
 
 type OrgConfig struct {

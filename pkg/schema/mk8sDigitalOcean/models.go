@@ -60,7 +60,7 @@ type DigitalOceanProviderNetworking struct {
 }
 
 type DigitalOceanProvider struct {
-	Region           DigitalOceanProviderRegion      `json:"region,omitzero" validate:"required"`
+	Region           DigitalOceanProviderRegion      `json:"region,omitzero"`
 	DigitalOceanTags []ValidTag                      `json:"digitalOceanTags,omitzero"`
 	Networking       *DigitalOceanProviderNetworking `json:"networking,omitzero"`
 	PreInstallScript mk8sCommon.PreInstallScript     `json:"preInstallScript,omitzero"`

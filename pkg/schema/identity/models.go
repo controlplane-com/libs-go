@@ -89,7 +89,7 @@ type NetworkPortList []NetworkPort
 // --- aws ---
 
 type AwsIdentity struct {
-	CloudAccountLink CloudAccountLink   `json:"cloudAccountLink" validate:"required"`
+	CloudAccountLink CloudAccountLink   `json:"cloudAccountLink"`
 	PolicyRefs       []PolicyRef        `json:"policyRefs,omitzero"`
 	InlinePolicy     AwsInlinePolicy    `json:"inlinePolicy,omitzero"`
 	TrustPolicy      *AwsPolicyDocument `json:"trustPolicy,omitzero"`
@@ -101,20 +101,20 @@ type AwsPolicyDocumentStatement map[string]any
 // AwsPolicyDocument keeps the AWS-canonical capitalized keys `Version`/`Statement`
 // (identity.ts:18) rather than the joi-to-go lowercased forms.
 type AwsPolicyDocument struct {
-	Version   string                       `json:"Version,omitzero" validate:"default=2012-10-17,optional"`
+	Version   string                       `json:"Version,omitzero"`
 	Statement []AwsPolicyDocumentStatement `json:"Statement,omitzero"`
 }
 
 // --- azure ---
 
 type AzureIdentity struct {
-	CloudAccountLink CloudAccountLink      `json:"cloudAccountLink" validate:"required"`
+	CloudAccountLink CloudAccountLink      `json:"cloudAccountLink"`
 	RoleAssignments  []AzureRoleAssignment `json:"roleAssignments,omitzero"`
 }
 
 type AzureRoleAssignment struct {
 	Scope string   `json:"scope,omitzero"`
-	Roles []string `json:"roles,omitzero" validate:"min=1"`
+	Roles []string `json:"roles,omitzero"`
 }
 
 // --- gcp ---
@@ -126,15 +126,15 @@ type GcpCondition struct {
 }
 
 type GcpIdentityBindings struct {
-	Resource string        `json:"resource,omitzero"`
-	Roles    []GcpRoleName `json:"roles,omitzero" validate:"min=1"`
+	Resource  string        `json:"resource,omitzero"`
+	Roles     []GcpRoleName `json:"roles,omitzero"`
 	Condition *GcpCondition `json:"condition,omitzero"`
 }
 
 type GcpIdentity struct {
-	CloudAccountLink CloudAccountLink      `json:"cloudAccountLink" validate:"required"`
+	CloudAccountLink CloudAccountLink      `json:"cloudAccountLink"`
 	Scopes           []string              `json:"scopes,omitzero"`
-	ServiceAccount   GserviceAccount       `json:"serviceAccount,omitzero" validate:"trim,email"`
+	ServiceAccount   GserviceAccount       `json:"serviceAccount,omitzero"`
 	Bindings         []GcpIdentityBindings `json:"bindings,omitzero"`
 }
 
@@ -151,43 +151,43 @@ type NgsIdentitySub struct {
 }
 
 type NgsIdentityResp struct {
-	Max *float64 `json:"max,omitzero" validate:"integer,min=-1,default=1"`
+	Max *float64 `json:"max,omitzero"`
 	Ttl NgsTtl   `json:"ttl,omitzero"`
 }
 
 type NgsIdentity struct {
-	CloudAccountLink CloudAccountLink `json:"cloudAccountLink" validate:"required"`
+	CloudAccountLink CloudAccountLink `json:"cloudAccountLink"`
 	Pub              *NgsIdentityPub  `json:"pub,omitzero"`
 	Sub              *NgsIdentitySub  `json:"sub,omitzero"`
 	Resp             *NgsIdentityResp `json:"resp,omitzero"`
-	Subs             *float64         `json:"subs,omitzero" validate:"integer,min=-1,default=-1"`
-	Data             *float64         `json:"data,omitzero" validate:"integer,min=-1,default=-1"`
-	Payload          *float64         `json:"payload,omitzero" validate:"integer,min=-1,default=-1"`
+	Subs             *float64         `json:"subs,omitzero"`
+	Data             *float64         `json:"data,omitzero"`
+	Payload          *float64         `json:"payload,omitzero"`
 }
 
 // --- network resources ---
 
 type NetworkResource struct {
-	Name       NetworkName     `json:"name" validate:"required"`
+	Name       NetworkName     `json:"name"`
 	AgentLink  AgentLink       `json:"agentLink,omitzero"`
-	IPs        Ipv4AddrList    `json:"IPs,omitzero" validate:"min=1,max=5"`
-	FQDN       string          `json:"FQDN,omitzero" validate:"domain,lowercase"`
+	IPs        Ipv4AddrList    `json:"IPs,omitzero"`
+	FQDN       string          `json:"FQDN,omitzero"`
 	ResolverIP Ipv4Addr        `json:"resolverIP,omitzero"`
-	Ports      NetworkPortList `json:"ports" validate:"min=1,max=10,sort,required"`
+	Ports      NetworkPortList `json:"ports"`
 }
 
 type NativeNetworkResourceAwsPrivateLink struct {
-	EndpointServiceName string `json:"endpointServiceName" validate:"required"`
+	EndpointServiceName string `json:"endpointServiceName"`
 }
 
 type NativeNetworkResourceGcpServiceConnect struct {
-	TargetService GcpTargetService `json:"targetService" validate:"required"`
+	TargetService GcpTargetService `json:"targetService"`
 }
 
 type NativeNetworkResource struct {
-	Name              NetworkName                             `json:"name" validate:"required"`
-	FQDN              string                                  `json:"FQDN,omitzero" validate:"domain,lowercase"`
-	Ports             NetworkPortList                         `json:"ports" validate:"min=1,max=10,sort,required"`
+	Name              NetworkName                             `json:"name"`
+	FQDN              string                                  `json:"FQDN,omitzero"`
+	Ports             NetworkPortList                         `json:"ports"`
 	AwsPrivateLink    *NativeNetworkResourceAwsPrivateLink    `json:"awsPrivateLink,omitzero"`
 	GcpServiceConnect *NativeNetworkResourceGcpServiceConnect `json:"gcpServiceConnect,omitzero"`
 }
@@ -205,8 +205,8 @@ func (MemcacheAccessRole) EnumValues() []string {
 }
 
 type MemcacheAccess struct {
-	ClusterLink MemcacheClusterLink `json:"clusterLink" validate:"required"`
-	Role        MemcacheAccessRole  `json:"role,omitzero" validate:"required"`
+	ClusterLink MemcacheClusterLink `json:"clusterLink"`
+	Role        MemcacheAccessRole  `json:"role,omitzero"`
 }
 
 type SpicedbAccessRole string
@@ -226,8 +226,8 @@ func (SpicedbAccessRole) EnumValues() []string {
 }
 
 type SpicedbAccess struct {
-	ClusterLink SpicedbClusterLink `json:"clusterLink" validate:"required"`
-	Role        SpicedbAccessRole  `json:"role,omitzero" validate:"required"`
+	ClusterLink SpicedbClusterLink `json:"clusterLink"`
+	Role        SpicedbAccessRole  `json:"role,omitzero"`
 }
 
 // --- status (server-populated) ---
@@ -261,23 +261,23 @@ type Status struct {
 type IdentityTags = base.Tags
 
 type Identity struct {
-	Id                     string                  `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id                     string                  `json:"id,omitzero"`
 	Name                   base.Name               `json:"name,omitzero"`
 	Kind                   base.Kind               `json:"kind,omitzero"`
-	Version                *float64                `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description            string                  `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags                   IdentityTags            `json:"tags,omitzero" validate:"default={}"`
-	Created                string                  `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified           string                  `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links                  base.Links              `json:"links,omitzero" validate:"readOnly"`
+	Version                *float64                `json:"version,omitzero"`
+	Description            string                  `json:"description,omitzero"`
+	Tags                   IdentityTags            `json:"tags,omitzero"`
+	Created                string                  `json:"created,omitzero"`
+	LastModified           string                  `json:"lastModified,omitzero"`
+	Links                  base.Links              `json:"links,omitzero"`
 	Aws                    *AwsIdentity            `json:"aws,omitzero"`
 	Gcp                    *GcpIdentity            `json:"gcp,omitzero"`
 	Azure                  *AzureIdentity          `json:"azure,omitzero"`
 	Ngs                    *NgsIdentity            `json:"ngs,omitzero"`
-	NetworkResources       []NetworkResource       `json:"networkResources,omitzero" validate:"uniqueBy=name,max=50"`
-	NativeNetworkResources []NativeNetworkResource `json:"nativeNetworkResources,omitzero" validate:"uniqueBy=name,max=50"`
-	MemcacheAccess         []MemcacheAccess        `json:"memcacheAccess,omitzero" validate:"uniqueBy=clusterLink,max=5"`
-	SpicedbAccess          []SpicedbAccess         `json:"spicedbAccess,omitzero" validate:"uniqueBy=clusterLink,max=5"`
+	NetworkResources       []NetworkResource       `json:"networkResources,omitzero"`
+	NativeNetworkResources []NativeNetworkResource `json:"nativeNetworkResources,omitzero"`
+	MemcacheAccess         []MemcacheAccess        `json:"memcacheAccess,omitzero"`
+	SpicedbAccess          []SpicedbAccess         `json:"spicedbAccess,omitzero"`
 	Status                 *Status                 `json:"status,omitzero"`
-	Gvc                    string                  `json:"gvc,omitzero" validate:"optional,allow="`
+	Gvc                    string                  `json:"gvc,omitzero"`
 }

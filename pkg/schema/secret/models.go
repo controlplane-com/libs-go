@@ -93,15 +93,15 @@ func (SecretType) EnumValues() []string {
 }
 
 type Secret struct {
-	Id           string     `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string     `json:"id,omitzero"`
 	Name         base.Name  `json:"name,omitzero"`
 	Kind         base.Kind  `json:"kind,omitzero"`
-	Version      *float64   `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string     `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         SecretTags `json:"tags,omitzero" validate:"default={}"`
-	Created      string     `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string     `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links `json:"links,omitzero" validate:"readOnly"`
+	Version      *float64   `json:"version,omitzero"`
+	Description  string     `json:"description,omitzero"`
+	Tags         SecretTags `json:"tags,omitzero"`
+	Created      string     `json:"created,omitzero"`
+	LastModified string     `json:"lastModified,omitzero"`
+	Links        base.Links `json:"links,omitzero"`
 	Type         SecretType `json:"type,omitzero"`
 	// Data is validated by type via a RegisterRefine on Secret (secret.ts:155
 	// alternatives().conditional('type', …)) — see schema_reflect_iam.go.

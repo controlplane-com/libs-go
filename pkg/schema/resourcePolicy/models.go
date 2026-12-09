@@ -32,12 +32,12 @@ type ResourcePolicyBindings struct {
 }
 
 type ResourcePolicy struct {
-	Id           string     `json:"id,omitzero" validate:"uuid"`
+	Id           string     `json:"id,omitzero"`
 	Kind         base.Kind  `json:"kind,omitzero"`
-	Version      *float64   `json:"version,omitzero" validate:"positive"`
-	Created      string     `json:"created,omitzero" validate:"date"`
-	LastModified string     `json:"lastModified,omitzero" validate:"date"`
+	Version      *float64   `json:"version,omitzero"`
+	Created      string     `json:"created,omitzero"`
+	LastModified string     `json:"lastModified,omitzero"`
 	Links        base.Links `json:"links,omitzero"`
 	// makeUnique() with no `by` is _.uniq — a no-op on distinct object refs.
-	Bindings []ResourcePolicyBindings `json:"bindings,omitzero" validate:"max=50"`
+	Bindings []ResourcePolicyBindings `json:"bindings,omitzero"`
 }

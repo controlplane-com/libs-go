@@ -17,7 +17,7 @@ func (ConfigKind) EnumValues() []string { return []string{"config"} }
 type Config[D any] struct {
 	Kind         ConfigKind `json:"kind,omitzero"`
 	Id           string     `json:"id,omitzero"`
-	LastModified string     `json:"lastModified,omitzero" validate:"date"`
+	LastModified string     `json:"lastModified,omitzero"`
 	Version      *float64   `json:"version,omitzero"`
 	Data         D          `json:"data,omitzero"`
 	Links        base.Links `json:"links,omitzero"`

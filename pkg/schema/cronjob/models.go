@@ -8,10 +8,10 @@ package cronjob
 import "github.com/controlplane-com/libs-go/pkg/schema/containerstatus"
 
 type JobExecutionCondition struct {
-	Status             string `json:"status,omitzero" validate:"allow=,default=Unknown"`
-	Type               string `json:"type" validate:"allow=,required"`
-	LastDetectionTime  string `json:"lastDetectionTime,omitzero" validate:"date"`
-	LastTransitionTime string `json:"lastTransitionTime,omitzero" validate:"date"`
+	Status             string `json:"status,omitzero"`
+	Type               string `json:"type"`
+	LastDetectionTime  string `json:"lastDetectionTime,omitzero"`
+	LastTransitionTime string `json:"lastTransitionTime,omitzero"`
 	Message            string `json:"message,omitzero"`
 	Reason             string `json:"reason,omitzero"`
 }
@@ -36,12 +36,12 @@ func (JobExecutionStatusStatus) EnumValues() []string {
 type JobExecutionStatusContainers map[string]containerstatus.ContainerStatus
 
 type JobExecutionStatus struct {
-	WorkloadVersion float64                      `json:"workloadVersion" validate:"required"`
-	Status          JobExecutionStatusStatus     `json:"status,omitzero" validate:"allow=,default=pending"`
-	StartTime       string                       `json:"startTime,omitzero" validate:"date"`
-	CompletionTime  string                       `json:"completionTime,omitzero" validate:"date,allow=null"`
+	WorkloadVersion float64                      `json:"workloadVersion"`
+	Status          JobExecutionStatusStatus     `json:"status,omitzero"`
+	StartTime       string                       `json:"startTime,omitzero"`
+	CompletionTime  string                       `json:"completionTime,omitzero"`
 	Conditions      []JobExecutionCondition      `json:"conditions,omitzero"`
-	Name            string                       `json:"name" validate:"required"`
+	Name            string                       `json:"name"`
 	Replica         string                       `json:"replica,omitzero"`
 	Containers      JobExecutionStatusContainers `json:"containers,omitzero"`
 	Message         string                       `json:"message,omitzero"`

@@ -42,18 +42,18 @@ const (
 )
 
 type Location struct {
-	Id           string           `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string           `json:"id,omitzero"`
 	Name         base.Name        `json:"name,omitzero"`
 	Kind         base.Kind        `json:"kind,omitzero"`
-	Version      *float64         `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string           `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         LocationTags     `json:"tags,omitzero" validate:"default={}"`
-	Created      string           `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string           `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links       `json:"links,omitzero" validate:"readOnly"`
-	Origin       LocationOrigin   `json:"origin,omitzero" validate:"valid=builtin|default|custom,default=default,optional,readOnly"`
-	Provider     LocationProvider `json:"provider,omitzero" validate:"valid=aws|gcp|azure|byok|linode|vultr|equinix|oci|cpln,unmodifiable"`
-	Region       string           `json:"region,omitzero" validate:"unmodifiable"`
+	Version      *float64         `json:"version,omitzero"`
+	Description  string           `json:"description,omitzero"`
+	Tags         LocationTags     `json:"tags,omitzero"`
+	Created      string           `json:"created,omitzero"`
+	LastModified string           `json:"lastModified,omitzero"`
+	Links        base.Links       `json:"links,omitzero"`
+	Origin       LocationOrigin   `json:"origin,omitzero"`
+	Provider     LocationProvider `json:"provider,omitzero"`
+	Region       string           `json:"region,omitzero"`
 	Spec         *LocationSpec    `json:"spec,omitzero"`
 	Status       *LocationStatus  `json:"status,omitzero"`
 }

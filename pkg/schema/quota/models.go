@@ -18,17 +18,17 @@ const (
 )
 
 type Quota struct {
-	Id           string          `json:"id,omitzero" validate:"uuid"`
+	Id           string          `json:"id,omitzero"`
 	Kind         base.Kind       `json:"kind,omitzero"`
-	Version      *float64        `json:"version,omitzero" validate:"positive"`
-	Description  string          `json:"description,omitzero" validate:"trim"`
+	Version      *float64        `json:"version,omitzero"`
+	Description  string          `json:"description,omitzero"`
 	Name         base.Name       `json:"name,omitzero"`
 	Unit         string          `json:"unit,omitzero"`
 	Dimensions   QuotaDimensions `json:"dimensions,omitzero"`
 	Max          *float64        `json:"max,omitzero"`
-	Created      string          `json:"created,omitzero" validate:"date"`
-	LastModified string          `json:"lastModified,omitzero" validate:"date"`
+	Created      string          `json:"created,omitzero"`
+	LastModified string          `json:"lastModified,omitzero"`
 	Current      *float64        `json:"current,omitzero"`
-	Origin       QuotaOrigin     `json:"origin,omitzero" validate:"valid=default|builtin,default=default"`
+	Origin       QuotaOrigin     `json:"origin,omitzero"`
 	Links        base.Links      `json:"links,omitzero"`
 }

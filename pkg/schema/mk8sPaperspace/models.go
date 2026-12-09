@@ -71,9 +71,9 @@ type PaperspacePool struct {
 	MaxPods      *mk8sCommon.MaxPods        `json:"maxPods,omitzero"`
 	MinSize      float64                    `json:"minSize"`
 	MaxSize      float64                    `json:"maxSize"`
-	PublicIpType PaperspacePoolPublicIpType `json:"publicIpType,omitzero" validate:"required"`
+	PublicIpType PaperspacePoolPublicIpType `json:"publicIpType,omitzero"`
 	BootDiskSize *float64                   `json:"bootDiskSize,omitzero"`
-	MachineType  PaperspacePoolMachineType  `json:"machineType,omitzero" validate:"required"`
+	MachineType  PaperspacePoolMachineType  `json:"machineType,omitzero"`
 }
 
 type PaperspaceProviderRegion string
@@ -85,7 +85,7 @@ const (
 )
 
 type PaperspaceProvider struct {
-	Region             PaperspaceProviderRegion     `json:"region,omitzero" validate:"required"`
+	Region             PaperspaceProviderRegion     `json:"region,omitzero"`
 	TokenSecretLink    string                       `json:"tokenSecretLink"`
 	SharedDrives       []string                     `json:"sharedDrives,omitzero"`
 	NodePools          []PaperspacePool             `json:"nodePools,omitzero"`

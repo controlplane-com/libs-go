@@ -45,8 +45,8 @@ type PrincipalLinks []PrincipalLink
 type TargetLinks []TargetLink
 
 type Binding struct {
-	Permissions    Permissions    `json:"permissions" validate:"required"`
-	PrincipalLinks PrincipalLinks `json:"principalLinks" validate:"required"`
+	Permissions    Permissions    `json:"permissions"`
+	PrincipalLinks PrincipalLinks `json:"principalLinks"`
 }
 
 // PolicyTags aliases base.Tags for the reflection base-type registry.
@@ -72,24 +72,24 @@ func (PolicyOrigin) EnumValues() []string {
 }
 
 type Policy struct {
-	Id           string     `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string     `json:"id,omitzero"`
 	Name         base.Name  `json:"name,omitzero"`
 	Kind         base.Kind  `json:"kind,omitzero"`
-	Version      *float64   `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string     `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         PolicyTags `json:"tags,omitzero" validate:"default={}"`
-	Created      string     `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string     `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links `json:"links,omitzero" validate:"readOnly"`
+	Version      *float64   `json:"version,omitzero"`
+	Description  string     `json:"description,omitzero"`
+	Tags         PolicyTags `json:"tags,omitzero"`
+	Created      string     `json:"created,omitzero"`
+	LastModified string     `json:"lastModified,omitzero"`
+	Links        base.Links `json:"links,omitzero"`
 	// targetKind + origin are set on create but immutable after (policy.ts retainProps
 	// ['targetKind','origin']). `unmodifiable` is enforced generically at merge (pinned
 	// to the stored value) — see CRUD.retainProps.
-	TargetKind  base.Kind    `json:"targetKind,omitzero" validate:"unmodifiable"`
+	TargetKind  base.Kind    `json:"targetKind,omitzero"`
 	TargetLinks TargetLinks  `json:"targetLinks,omitzero"`
 	TargetQuery *query.Query `json:"targetQuery,omitzero"`
 	Target      PolicyTarget `json:"target,omitzero"`
-	Origin      PolicyOrigin `json:"origin,omitzero" validate:"default=default,optional,unmodifiable"`
+	Origin      PolicyOrigin `json:"origin,omitzero"`
 	// makeUnique() with no `by` is _.uniq — a no-op on distinct object refs, so no
 	// dedupe custom on bindings (matches the builder).
-	Bindings []Binding `json:"bindings,omitzero" validate:"max=50"`
+	Bindings []Binding `json:"bindings,omitzero"`
 }

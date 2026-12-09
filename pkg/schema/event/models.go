@@ -25,11 +25,11 @@ const (
 // arbitrary properties pass through.
 type EventContext struct {
 	Category      string                `json:"category,omitzero"`
-	Component     EventContextComponent `json:"component,omitzero" validate:"valid=actuator|dns-updater|scheduler|iam-broker|metadata-proxy|data-service|mk8s|other"`
+	Component     EventContextComponent `json:"component,omitzero"`
 	CloudProvider string                `json:"cloudProvider,omitzero"`
 	Cluster       string                `json:"cluster,omitzero"`
 	PrincipalLink string                `json:"principalLink,omitzero"`
-	Fingerprint   string                `json:"fingerprint,omitzero" validate:"max=64"`
+	Fingerprint   string                `json:"fingerprint,omitzero"`
 	// EventContext is .unknown(true) (validate.go:22): properties it does not name
 	// round-trip untouched.
 	Extras base.Extras `json:"-"`
@@ -47,11 +47,11 @@ func (c *EventContext) UnmarshalJSON(b []byte) error {
 
 type Event struct {
 	Id            string        `json:"id,omitzero"`
-	Created       string        `json:"created,omitzero" validate:"date"`
+	Created       string        `json:"created,omitzero"`
 	Kind          string        `json:"kind,omitzero"`
-	LastEventTime string        `json:"lastEventTime,omitzero" validate:"date"`
-	EventCount    *float64      `json:"eventCount,omitzero" validate:"integer"`
-	Status        string        `json:"status" validate:"required"`
+	LastEventTime string        `json:"lastEventTime,omitzero"`
+	EventCount    *float64      `json:"eventCount,omitzero"`
+	Status        string        `json:"status"`
 	Pinned        *bool         `json:"pinned,omitzero"`
-	Context       *EventContext `json:"context,omitzero" validate:"default={},optional"`
+	Context       *EventContext `json:"context,omitzero"`
 }

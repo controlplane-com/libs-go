@@ -142,7 +142,7 @@ type AwsProviderImage struct {
 }
 
 type AwsProvider struct {
-	Region               AwsProviderRegion            `json:"region,omitzero" validate:"required"`
+	Region               AwsProviderRegion            `json:"region,omitzero"`
 	AwsTags              AwsProviderAwsTags           `json:"awsTags,omitzero"`
 	SkipCreateRoles      *bool                        `json:"skipCreateRoles,omitzero"`
 	Networking           *AwsProviderNetworking       `json:"networking,omitzero"`

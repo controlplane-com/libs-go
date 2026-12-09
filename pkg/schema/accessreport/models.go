@@ -21,7 +21,7 @@ func (AccessReportKind) EnumValues() []string {
 type AccessReport struct {
 	Kind        AccessReportKind    `json:"kind,omitzero"`
 	Permissions []GrantedPermission `json:"permissions,omitzero"`
-	Created     string              `json:"created,omitzero" validate:"date"`
+	Created     string              `json:"created,omitzero"`
 	Links       base.Links          `json:"links,omitzero"`
 }
 

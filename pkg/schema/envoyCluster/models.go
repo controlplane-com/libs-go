@@ -15,13 +15,13 @@ const (
 )
 
 type ClusterLoadAssignment struct {
-	Cluster_name string `json:"cluster_name" validate:"required"`
+	Cluster_name string `json:"cluster_name"`
 	Endpoints    any    `json:"endpoints,omitzero"`
 	Policy       any    `json:"policy,omitzero"`
 }
 
 type Cluster struct {
-	Name                                      string                 `json:"name" validate:"required"`
+	Name                                      string                 `json:"name"`
 	ExcludedWorkloads                         []string               `json:"excludedWorkloads,omitzero"`
 	Transport_socket_matches                  any                    `json:"transport_socket_matches,omitzero"`
 	Alt_stat_name                             any                    `json:"alt_stat_name,omitzero"`

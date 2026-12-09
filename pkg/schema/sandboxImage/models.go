@@ -26,13 +26,13 @@ type SandboxImageTags = base.Tags
 // SandboxImageSpecBase carries the sole tenant-controlled build input. `base` is
 // itself optional — omitting it supplements the standard sandbox base.
 type SandboxImageSpecBase struct {
-	Image base.ImageLink `json:"image,omitzero" validate:"optional"`
+	Image base.ImageLink `json:"image,omitzero"`
 }
 
 type SandboxImageSpec struct {
-	Base *SandboxImageSpecBase `json:"base,omitzero" validate:"optional"`
-	Tag  ImageTag              `json:"tag,omitzero" validate:"default=latest"`
-	Type SandboxImageSpecType  `json:"type,omitzero" validate:"default=dev"`
+	Base *SandboxImageSpecBase `json:"base,omitzero"`
+	Tag  ImageTag              `json:"tag,omitzero"`
+	Type SandboxImageSpecType  `json:"type,omitzero"`
 }
 
 // SandboxImageSpecType: dev builds the base plus the sandbox layer; session copies the base alone, for sessions.
@@ -60,25 +60,25 @@ func (SandboxImageStatusPhase) EnumValues() []string {
 
 type SandboxImageStatus struct {
 	Phase            SandboxImageStatusPhase `json:"phase,omitzero"`
-	ImageLink        OrgImageLink            `json:"imageLink,omitzero" validate:"optional"`
-	ImageRef         string                  `json:"imageRef,omitzero" validate:"optional"`
-	BuildId          string                  `json:"buildId,omitzero" validate:"optional"`
-	BuiltFingerprint string                  `json:"builtFingerprint,omitzero" validate:"optional"`
-	Error            string                  `json:"error,omitzero" validate:"allow=,optional"`
-	BuildDuration    *float64                `json:"buildDuration,omitzero" validate:"optional"`
-	LastBuildAt      string                  `json:"lastBuildAt,omitzero" validate:"date,optional"`
+	ImageLink        OrgImageLink            `json:"imageLink,omitzero"`
+	ImageRef         string                  `json:"imageRef,omitzero"`
+	BuildId          string                  `json:"buildId,omitzero"`
+	BuiltFingerprint string                  `json:"builtFingerprint,omitzero"`
+	Error            string                  `json:"error,omitzero"`
+	BuildDuration    *float64                `json:"buildDuration,omitzero"`
+	LastBuildAt      string                  `json:"lastBuildAt,omitzero"`
 }
 
 type SandboxImage struct {
-	Id           string              `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string              `json:"id,omitzero"`
 	Name         base.Name           `json:"name,omitzero"`
 	Kind         base.Kind           `json:"kind,omitzero"`
-	Version      *float64            `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string              `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         SandboxImageTags    `json:"tags,omitzero" validate:"default={}"`
-	Created      string              `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string              `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links          `json:"links,omitzero" validate:"readOnly"`
-	Spec         SandboxImageSpec    `json:"spec" validate:"required"`
+	Version      *float64            `json:"version,omitzero"`
+	Description  string              `json:"description,omitzero"`
+	Tags         SandboxImageTags    `json:"tags,omitzero"`
+	Created      string              `json:"created,omitzero"`
+	LastModified string              `json:"lastModified,omitzero"`
+	Links        base.Links          `json:"links,omitzero"`
+	Spec         SandboxImageSpec    `json:"spec"`
 	Status       *SandboxImageStatus `json:"status,omitzero"`
 }

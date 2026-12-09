@@ -38,12 +38,12 @@ type GcpBridgeAccountEmail string
 type SecretLink string
 
 type AwsConfig struct {
-	RoleArn           AwsRoleArn   `json:"roleArn" validate:"required"`
+	RoleArn           AwsRoleArn   `json:"roleArn"`
 	BoundaryPolicyArn AwsPolicyArn `json:"boundaryPolicyArn,omitzero"`
 }
 
 type AzureConfig struct {
-	SecretLink SecretLink `json:"secretLink" validate:"required"`
+	SecretLink SecretLink `json:"secretLink"`
 }
 
 // CloudAccountTags aliases base.Tags so the reflection base-type registry resolves
@@ -52,28 +52,28 @@ type CloudAccountTags = base.Tags
 
 type CloudAccountStatus struct {
 	Usable      *bool  `json:"usable,omitzero"`
-	LastChecked string `json:"lastChecked,omitzero" validate:"date,iso"`
+	LastChecked string `json:"lastChecked,omitzero"`
 	LastError   string `json:"lastError,omitzero"`
 }
 
 type CloudAccount struct {
-	Id           string              `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string              `json:"id,omitzero"`
 	Name         base.Name           `json:"name,omitzero"`
 	Kind         base.Kind           `json:"kind,omitzero"`
-	Version      *float64            `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string              `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         CloudAccountTags    `json:"tags,omitzero" validate:"default={}"`
-	Created      string              `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string              `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links          `json:"links,omitzero" validate:"readOnly"`
+	Version      *float64            `json:"version,omitzero"`
+	Description  string              `json:"description,omitzero"`
+	Tags         CloudAccountTags    `json:"tags,omitzero"`
+	Created      string              `json:"created,omitzero"`
+	LastModified string              `json:"lastModified,omitzero"`
+	Links        base.Links          `json:"links,omitzero"`
 	Provider     base.CloudProvider  `json:"provider,omitzero"`
-	Data         any                 `json:"data,omitzero" validate:"unmodifiable" ts:"GcpConfig | AwsConfig | AzureConfig | NgsConfig"`
+	Data         any                 `json:"data,omitzero" ts:"GcpConfig | AwsConfig | AzureConfig | NgsConfig"`
 	Status       *CloudAccountStatus `json:"status,omitzero"`
 }
 
 type GcpConfig struct {
-	ProjectId          GcpProjectId          `json:"projectId" validate:"required"`
-	BridgeAccountEmail GcpBridgeAccountEmail `json:"bridgeAccountEmail,omitzero" validate:"readOnly"`
+	ProjectId          GcpProjectId          `json:"projectId"`
+	BridgeAccountEmail GcpBridgeAccountEmail `json:"bridgeAccountEmail,omitzero"`
 }
 
 type InstructionsData map[string]any
@@ -84,5 +84,5 @@ type Instructions struct {
 }
 
 type NgsConfig struct {
-	SecretLink SecretLink `json:"secretLink" validate:"required"`
+	SecretLink SecretLink `json:"secretLink"`
 }

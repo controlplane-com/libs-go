@@ -26,9 +26,9 @@ type UserSettingsOrgs map[string]UserSettingsOrg
 
 type UserSettings struct {
 	Kind         UserSettingsKind   `json:"kind,omitzero"`
-	Version      *float64           `json:"version,omitzero" validate:"integer,min=0"`
-	Created      string             `json:"created,omitzero" validate:"date"`
-	LastModified string             `json:"lastModified,omitzero" validate:"date"`
+	Version      *float64           `json:"version,omitzero"`
+	Created      string             `json:"created,omitzero"`
+	LastModified string             `json:"lastModified,omitzero"`
 	Links        base.Links         `json:"links,omitzero"`
 	Global       UserSettingsGlobal `json:"global,omitzero"`
 	Orgs         UserSettingsOrgs   `json:"orgs,omitzero"`

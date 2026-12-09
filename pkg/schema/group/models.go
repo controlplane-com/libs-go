@@ -47,8 +47,8 @@ func (GroupIdentityMatcherLanguage) EnumValues() []string {
 // GroupIdentityMatcher's object-level expression-parse .custom (group.ts:20) is a
 // Refine on its ValidationRule (validate.go).
 type GroupIdentityMatcher struct {
-	Expression string                       `json:"expression" validate:"required"`
-	Language   GroupIdentityMatcherLanguage `json:"language,omitzero" validate:"default=jmespath,required"`
+	Expression string                       `json:"expression"`
+	Language   GroupIdentityMatcherLanguage `json:"language,omitzero"`
 }
 
 type GroupOrigin string
@@ -66,17 +66,17 @@ func (GroupOrigin) EnumValues() []string {
 }
 
 type Group struct {
-	Id              string                `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id              string                `json:"id,omitzero"`
 	Name            base.Name             `json:"name,omitzero"`
 	Kind            base.Kind             `json:"kind,omitzero"`
-	Version         *float64              `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description     string                `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags            GroupTags             `json:"tags,omitzero" validate:"default={}"`
-	Created         string                `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified    string                `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links           base.Links            `json:"links,omitzero" validate:"readOnly"`
+	Version         *float64              `json:"version,omitzero"`
+	Description     string                `json:"description,omitzero"`
+	Tags            GroupTags             `json:"tags,omitzero"`
+	Created         string                `json:"created,omitzero"`
+	LastModified    string                `json:"lastModified,omitzero"`
+	Links           base.Links            `json:"links,omitzero"`
 	MemberLinks     MemberLinks           `json:"memberLinks,omitzero"`
 	MemberQuery     *query.Query          `json:"memberQuery,omitzero"`
 	IdentityMatcher *GroupIdentityMatcher `json:"identityMatcher,omitzero"`
-	Origin          GroupOrigin           `json:"origin,omitzero" validate:"default=default,readOnly"`
+	Origin          GroupOrigin           `json:"origin,omitzero"`
 }

@@ -55,7 +55,7 @@ type GenericProviderNetworking struct {
 }
 
 type GenericProvider struct {
-	Location   GenericProviderLocation    `json:"location,omitzero" validate:"required"`
+	Location   GenericProviderLocation    `json:"location,omitzero"`
 	Networking *GenericProviderNetworking `json:"networking,omitzero"`
 	NodePools  []GenericPool              `json:"nodePools,omitzero"`
 }

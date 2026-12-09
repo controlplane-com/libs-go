@@ -22,7 +22,7 @@ import "github.com/controlplane-com/libs-go/pkg/schema/containerstatus"
 
 type Cluster struct {
 	ClusterId string `json:"clusterId,omitzero"`
-	Since     string `json:"since,omitzero" validate:"date"`
+	Since     string `json:"since,omitzero"`
 }
 
 type Clusters map[string]Cluster
@@ -35,19 +35,19 @@ type CommandSpec map[string]any
 type CommandStatus map[string]any
 
 type Command struct {
-	Id             string                `json:"id,omitzero" validate:"uuid"`
-	OwnerId        string                `json:"ownerId,omitzero" validate:"uuid"`
+	Id             string                `json:"id,omitzero"`
+	OwnerId        string                `json:"ownerId,omitzero"`
 	Kind           base.Kind             `json:"kind,omitzero"`
-	Version        *float64              `json:"version,omitzero" validate:"positive,integer"`
-	Created        string                `json:"created,omitzero" validate:"date"`
-	LastModified   string                `json:"lastModified,omitzero" validate:"date"`
+	Version        *float64              `json:"version,omitzero"`
+	Created        string                `json:"created,omitzero"`
+	LastModified   string                `json:"lastModified,omitzero"`
 	Links          base.Links            `json:"links,omitzero"`
-	Tags           CommandTags           `json:"tags,omitzero" validate:"optional"`
-	Type           string                `json:"type" validate:"required"`
-	LifecycleStage CommandLifecycleStage `json:"lifecycleStage,omitzero" validate:"default=pending"`
+	Tags           CommandTags           `json:"tags,omitzero"`
+	Type           string                `json:"type"`
+	LifecycleStage CommandLifecycleStage `json:"lifecycleStage,omitzero"`
 	Spec           CommandSpec           `json:"spec,omitzero"`
 	Status         CommandStatus         `json:"status,omitzero"`
-	ConflictQuery  *query.Query          `json:"conflictQuery,omitzero" validate:"optional"`
+	ConflictQuery  *query.Query          `json:"conflictQuery,omitzero"`
 }
 
 type CommandLifecycleStage string //ts:export
@@ -68,10 +68,10 @@ func (CommandLifecycleStage) EnumValues() []string {
 type CreateVolumeSnapshotSpecSnapshotTags map[string]string
 
 type CreateVolumeSnapshotSpec struct {
-	Location               string                                 `json:"location" validate:"required"`
-	VolumeIndex            float64                                `json:"volumeIndex" validate:"required"`
-	SnapshotName           base.Name                              `json:"snapshotName" validate:"required"`
-	SnapshotExpirationDate string                                 `json:"snapshotExpirationDate,omitzero" validate:"date"`
+	Location               string                                 `json:"location"`
+	VolumeIndex            float64                                `json:"volumeIndex"`
+	SnapshotName           base.Name                              `json:"snapshotName"`
+	SnapshotExpirationDate string                                 `json:"snapshotExpirationDate,omitzero"`
 	SnapshotTags           []CreateVolumeSnapshotSpecSnapshotTags `json:"snapshotTags,omitzero"`
 }
 
@@ -87,13 +87,13 @@ const (
 type CreateVolumeSnapshotStatusClusterIdByLocation map[string]string
 
 type CreateVolumeSnapshotStatus struct {
-	Stage               CreateVolumeSnapshotStatusStage               `json:"stage,omitzero" validate:"required,default=create-snapshot,valid=create-snapshot|update-volume-set|cleanup-k8s|revert"`
+	Stage               CreateVolumeSnapshotStatusStage               `json:"stage,omitzero"`
 	Messages            []string                                      `json:"messages,omitzero"`
 	ClusterId           string                                        `json:"clusterId,omitzero"`
 	ClusterIdByLocation CreateVolumeSnapshotStatusClusterIdByLocation `json:"clusterIdByLocation,omitzero"`
 	NewSnapshotId       string                                        `json:"newSnapshotId,omitzero"`
 	NewSnapshotSize     *float64                                      `json:"newSnapshotSize,omitzero"`
-	CreationStartTime   string                                        `json:"creationStartTime,omitzero" validate:"date"`
+	CreationStartTime   string                                        `json:"creationStartTime,omitzero"`
 }
 
 type DeleteCloudDevicesStatusClusterIdByLocation map[string]string
@@ -108,8 +108,8 @@ const (
 )
 
 type DeleteCloudDevicesStatusPvcRef struct {
-	Namespace string `json:"namespace" validate:"required"`
-	Name      string `json:"name" validate:"required"`
+	Namespace string `json:"namespace"`
+	Name      string `json:"name"`
 }
 
 type DeleteCloudDevicesStatusSnapshotDeletionStatus map[string]SnapshotDeletionStatus
@@ -117,17 +117,17 @@ type DeleteCloudDevicesStatusSnapshotDeletionStatus map[string]SnapshotDeletionS
 type DeleteCloudDevicesStatus struct {
 	ClusterId              string                                         `json:"clusterId,omitzero"`
 	ClusterIdByLocation    DeleteCloudDevicesStatusClusterIdByLocation    `json:"clusterIdByLocation,omitzero"`
-	Volume                 volumeSet.PersistentVolumeStatus               `json:"volume" validate:"required"`
-	Stage                  DeleteCloudDevicesStatusStage                  `json:"stage,omitzero" validate:"required,default=delete-snapshots,valid=delete-snapshots|delete-volume|finalize-volume-deletion|update-volume-set"`
+	Volume                 volumeSet.PersistentVolumeStatus               `json:"volume"`
+	Stage                  DeleteCloudDevicesStatusStage                  `json:"stage,omitzero"`
 	Messages               []string                                       `json:"messages,omitzero"`
 	PvcRef                 *DeleteCloudDevicesStatusPvcRef                `json:"pvcRef,omitzero"`
-	SnapshotDeletionStatus DeleteCloudDevicesStatusSnapshotDeletionStatus `json:"snapshotDeletionStatus" validate:"required,default={}"`
+	SnapshotDeletionStatus DeleteCloudDevicesStatusSnapshotDeletionStatus `json:"snapshotDeletionStatus"`
 }
 
 type DeleteOrphanedVolumeSnapshotSpec struct {
-	Location    string  `json:"location" validate:"required"`
-	SnapshotId  string  `json:"snapshotId" validate:"required"`
-	VolumeIndex float64 `json:"volumeIndex" validate:"required"`
+	Location    string  `json:"location"`
+	SnapshotId  string  `json:"snapshotId"`
+	VolumeIndex float64 `json:"volumeIndex"`
 }
 
 type DeleteOrphanedVolumeSnapshotStatusStage string
@@ -142,16 +142,16 @@ const (
 type DeleteOrphanedVolumeSnapshotStatusClusterIdByLocation map[string]string
 
 type DeleteOrphanedVolumeSnapshotStatus struct {
-	Stage               DeleteOrphanedVolumeSnapshotStatusStage               `json:"stage,omitzero" validate:"required,default=delete-snapshot,valid=delete-snapshot|update-volume-set|fail"`
+	Stage               DeleteOrphanedVolumeSnapshotStatusStage               `json:"stage,omitzero"`
 	ClusterId           string                                                `json:"clusterId,omitzero"`
 	ClusterIdByLocation DeleteOrphanedVolumeSnapshotStatusClusterIdByLocation `json:"clusterIdByLocation,omitzero"`
 	Messages            []string                                              `json:"messages,omitzero"`
 }
 
 type DeleteOrphanedVolumeSpec struct {
-	Location                     string  `json:"location" validate:"required"`
-	StorageDeviceId              string  `json:"storageDeviceId" validate:"required"`
-	VolumeIndex                  float64 `json:"volumeIndex" validate:"required"`
+	Location                     string  `json:"location"`
+	StorageDeviceId              string  `json:"storageDeviceId"`
+	VolumeIndex                  float64 `json:"volumeIndex"`
 	NewlyObservedStorageDeviceId string  `json:"newlyObservedStorageDeviceId,omitzero"`
 }
 
@@ -167,7 +167,7 @@ const (
 type DeleteOrphanedVolumeStatusClusterIdByLocation map[string]string
 
 type DeleteOrphanedVolumeStatus struct {
-	Stage               DeleteOrphanedVolumeStatusStage               `json:"stage,omitzero" validate:"required,default=delete-storage-resources,valid=delete-storage-resources|cleanup-k8s|update-volume-set|fail"`
+	Stage               DeleteOrphanedVolumeStatusStage               `json:"stage,omitzero"`
 	ClusterId           string                                        `json:"clusterId,omitzero"`
 	ClusterIdByLocation DeleteOrphanedVolumeStatusClusterIdByLocation `json:"clusterIdByLocation,omitzero"`
 	Messages            []string                                      `json:"messages,omitzero"`
@@ -187,12 +187,12 @@ const (
 type DeleteVolumeSetLocationStatusVolumes map[string]DeleteCloudDevicesStatus
 
 type DeleteVolumeSetLocationStatus struct {
-	Stage   DeleteVolumeSetLocationStatusStage   `json:"stage,omitzero" validate:"required,default=delete-volumes,valid=delete-volumes|delete-orphaned-volumes|cleanup-filesystem|complete"`
+	Stage   DeleteVolumeSetLocationStatusStage   `json:"stage,omitzero"`
 	Volumes DeleteVolumeSetLocationStatusVolumes `json:"volumes,omitzero"`
 }
 
 type DeleteVolumeSetSpec struct {
-	VolumeSet volumeSet.VolumeSet `json:"volumeSet" validate:"required"`
+	VolumeSet volumeSet.VolumeSet `json:"volumeSet"`
 	// command.ts:405 `Joi.array().items(Joi.string().required())`. The rule is built in
 	// validate.go: the engine now has Joi's required-item semantics, so this reports
 	// array.includesRequiredUnknowns rather than array.min's different message.
@@ -202,9 +202,9 @@ type DeleteVolumeSetSpec struct {
 type DeleteVolumeSetStatus map[string]DeleteVolumeSetLocationStatus
 
 type DeleteVolumeSnapshotSpec struct {
-	Location     string  `json:"location" validate:"required"`
-	VolumeIndex  float64 `json:"volumeIndex" validate:"required"`
-	SnapshotName string  `json:"snapshotName" validate:"required"`
+	Location     string  `json:"location"`
+	VolumeIndex  float64 `json:"volumeIndex"`
+	SnapshotName string  `json:"snapshotName"`
 }
 
 type DeleteVolumeSnapshotStatusClusterIdByLocation map[string]string
@@ -220,15 +220,15 @@ const (
 type DeleteVolumeSnapshotStatus struct {
 	ClusterId           string                                        `json:"clusterId,omitzero"`
 	ClusterIdByLocation DeleteVolumeSnapshotStatusClusterIdByLocation `json:"clusterIdByLocation,omitzero"`
-	Snapshot            volumeSet.VolumeSnapshot                      `json:"snapshot" validate:"required"`
-	Stage               DeleteVolumeSnapshotStatusStage               `json:"stage,omitzero" validate:"required,default=delete-snapshot,valid=delete-snapshot|update-volume-set"`
+	Snapshot            volumeSet.VolumeSnapshot                      `json:"snapshot"`
+	Stage               DeleteVolumeSnapshotStatusStage               `json:"stage,omitzero"`
 	Messages            []string                                      `json:"messages,omitzero"`
 	SnapshotId          string                                        `json:"snapshotId,omitzero"`
 }
 
 type DeleteVolumeSpec struct {
-	Location    string  `json:"location" validate:"required"`
-	VolumeIndex float64 `json:"volumeIndex" validate:"required"`
+	Location    string  `json:"location"`
+	VolumeIndex float64 `json:"volumeIndex"`
 }
 
 type DeleteVolumeStatusStage string
@@ -245,7 +245,7 @@ const (
 type DeleteVolumeStatusClusterIdByLocation map[string]string
 
 type DeleteVolumeStatus struct {
-	Stage                   DeleteVolumeStatusStage               `json:"stage,omitzero" validate:"required,default=update-volume-set,valid=update-volume-set|delete-storage-resources|shutdown-replica|await-replica-termination|fail|cleanup-k8s"`
+	Stage                   DeleteVolumeStatusStage               `json:"stage,omitzero"`
 	ClusterId               string                                `json:"clusterId,omitzero"`
 	ClusterIdByLocation     DeleteVolumeStatusClusterIdByLocation `json:"clusterIdByLocation,omitzero"`
 	Messages                []string                              `json:"messages,omitzero"`
@@ -255,9 +255,9 @@ type DeleteVolumeStatus struct {
 
 // ExpandVolumeSpec — timeoutSeconds default (600 when not >0) is a Refine.
 type ExpandVolumeSpec struct {
-	Location           string   `json:"location" validate:"required"`
-	VolumeIndex        float64  `json:"volumeIndex" validate:"required"`
-	NewStorageCapacity float64  `json:"newStorageCapacity" validate:"required"`
+	Location           string   `json:"location"`
+	VolumeIndex        float64  `json:"volumeIndex"`
+	NewStorageCapacity float64  `json:"newStorageCapacity"`
 	TimeoutSeconds     *float64 `json:"timeoutSeconds,omitzero"`
 }
 
@@ -281,16 +281,16 @@ type ExpandVolumeStatus struct {
 	ClusterId             string                                `json:"clusterId,omitzero"`
 	ClusterIdByLocation   ExpandVolumeStatusClusterIdByLocation `json:"clusterIdByLocation,omitzero"`
 	Messages              []string                              `json:"messages,omitzero"`
-	Stage                 ExpandVolumeStatusStage               `json:"stage,omitzero" validate:"required,default=expand-volume,valid=expand-volume|delete-stateful-set|await-online-resize|await-replica-termination|await-expansion-completed|update-volume-set|recreate-replica|cleanup-k8s|revert"`
-	ReplicaRestartedAt    string                                `json:"replicaRestartedAt,omitzero" validate:"date"`
-	OnlineResizeStartedAt string                                `json:"onlineResizeStartedAt,omitzero" validate:"date"`
+	Stage                 ExpandVolumeStatusStage               `json:"stage,omitzero"`
+	ReplicaRestartedAt    string                                `json:"replicaRestartedAt,omitzero"`
+	OnlineResizeStartedAt string                                `json:"onlineResizeStartedAt,omitzero"`
 	LockNames             []string                              `json:"lockNames,omitzero"`
 	StorageDeviceId       string                                `json:"storageDeviceId,omitzero"`
 }
 
 type ReplaceVolumeSpec struct {
-	Location    string  `json:"location" validate:"required"`
-	VolumeIndex float64 `json:"volumeIndex" validate:"required"`
+	Location    string  `json:"location"`
+	VolumeIndex float64 `json:"volumeIndex"`
 }
 
 type ReplaceVolumeStatusStage string
@@ -317,7 +317,7 @@ type ReplaceVolumeStatusClusterIdByLocation map[string]string
 type ReplaceVolumeStatusNewVolumeAttributes map[string]string
 
 type ReplaceVolumeStatus struct {
-	Stage                   ReplaceVolumeStatusStage               `json:"stage,omitzero" validate:"required,default=create-volume,valid=create-volume|cleanup-after-volume-creation|update-volume-set|configure-storage-resources|remove-finalizer|shutdown-replica|await-replica-termination|cleanup-k8s|fail|revert|cleanup-old-storage-device|restart-replica"`
+	Stage                   ReplaceVolumeStatusStage               `json:"stage,omitzero"`
 	Messages                []string                               `json:"messages,omitzero"`
 	ClusterId               string                                 `json:"clusterId,omitzero"`
 	ClusterIdByLocation     ReplaceVolumeStatusClusterIdByLocation `json:"clusterIdByLocation,omitzero"`
@@ -332,17 +332,17 @@ type ReplaceVolumeStatus struct {
 }
 
 type RestoreVolumeSpec struct {
-	VolumeIndex  float64 `json:"volumeIndex" validate:"required"`
-	Location     string  `json:"location" validate:"required"`
-	SnapshotName string  `json:"snapshotName" validate:"required"`
-	Zone         string  `json:"zone,omitzero" validate:"allow="`
+	VolumeIndex  float64 `json:"volumeIndex"`
+	Location     string  `json:"location"`
+	SnapshotName string  `json:"snapshotName"`
+	Zone         string  `json:"zone,omitzero"`
 }
 
 type RunCronWorkloadSpec struct {
-	Location              string                       `json:"location" validate:"required"`
+	Location              string                       `json:"location"`
 	ScheduleName          string                       `json:"scheduleName,omitzero"`
 	ContainerOverrides    []workload.ContainerOverride `json:"containerOverrides,omitzero"`
-	ActiveDeadlineSeconds *float64                     `json:"activeDeadlineSeconds,omitzero" validate:"integer,min=1"`
+	ActiveDeadlineSeconds *float64                     `json:"activeDeadlineSeconds,omitzero"`
 }
 
 type RunCronWorkloadStatusClusterIdByLocation map[string]string
@@ -375,30 +375,30 @@ type RunCronWorkloadStatus struct {
 	ClusterIdByLocation         RunCronWorkloadStatusClusterIdByLocation  `json:"clusterIdByLocation,omitzero"`
 	MinimumWorkloadVersion      *float64                                  `json:"minimumWorkloadVersion,omitzero"`
 	Messages                    []string                                  `json:"messages,omitzero"`
-	AdmissionRetries            *float64                                  `json:"admissionRetries,omitzero" validate:"integer"`
+	AdmissionRetries            *float64                                  `json:"admissionRetries,omitzero"`
 	FirstAdmissionRejectionTime string                                    `json:"firstAdmissionRejectionTime,omitzero"`
 	LastRejectedReplica         string                                    `json:"lastRejectedReplica,omitzero"`
 	AdmissionRetryRequested     *bool                                     `json:"admissionRetryRequested,omitzero"`
-	RetryReason                 RunCronWorkloadStatusRetryReason          `json:"retryReason,omitzero" validate:"valid=admission-rejection|never-started"`
-	InfraRetries                *float64                                  `json:"infraRetries,omitzero" validate:"integer"`
-	Disruptions                 *float64                                  `json:"disruptions,omitzero" validate:"integer"`
+	RetryReason                 RunCronWorkloadStatusRetryReason          `json:"retryReason,omitzero"`
+	InfraRetries                *float64                                  `json:"infraRetries,omitzero"`
+	Disruptions                 *float64                                  `json:"disruptions,omitzero"`
 	LastDisruptedReplica        string                                    `json:"lastDisruptedReplica,omitzero"`
-	PendingTerminalStage        RunCronWorkloadStatusPendingTerminalStage `json:"pendingTerminalStage,omitzero" validate:"valid=completed|failed"`
+	PendingTerminalStage        RunCronWorkloadStatusPendingTerminalStage `json:"pendingTerminalStage,omitzero"`
 	JobName                     string                                    `json:"jobName,omitzero"`
-	WorkloadVersion             *float64                                  `json:"workloadVersion,omitzero" validate:"integer"`
-	StartTime                   string                                    `json:"startTime,omitzero" validate:"date"`
-	CompletionTime              string                                    `json:"completionTime,omitzero" validate:"date"`
+	WorkloadVersion             *float64                                  `json:"workloadVersion,omitzero"`
+	StartTime                   string                                    `json:"startTime,omitzero"`
+	CompletionTime              string                                    `json:"completionTime,omitzero"`
 	Conditions                  []cronjob.JobExecutionCondition           `json:"conditions,omitzero"`
 	Containers                  RunCronWorkloadStatusContainers           `json:"containers,omitzero"`
-	FirstImagePullBackOffTime   string                                    `json:"firstImagePullBackOffTime,omitzero" validate:"date"`
-	Details                     RunCronWorkloadStatusDetails              `json:"details,omitzero" validate:"valid=invalid|removed"`
+	FirstImagePullBackOffTime   string                                    `json:"firstImagePullBackOffTime,omitzero"`
+	Details                     RunCronWorkloadStatusDetails              `json:"details,omitzero"`
 }
 
 // ShrinkVolumeSpec — timeoutSeconds default (600 when not >0) is a Refine.
 type ShrinkVolumeSpec struct {
-	Location           string   `json:"location" validate:"required"`
-	VolumeIndex        float64  `json:"volumeIndex" validate:"required"`
-	NewStorageCapacity float64  `json:"newStorageCapacity" validate:"required"`
+	Location           string   `json:"location"`
+	VolumeIndex        float64  `json:"volumeIndex"`
+	NewStorageCapacity float64  `json:"newStorageCapacity"`
 	TimeoutSeconds     *float64 `json:"timeoutSeconds,omitzero"`
 }
 
@@ -406,25 +406,25 @@ type ShrinkVolumeSpec struct {
 // Joi custom (timeoutSeconds default, the same-location check, the derived `locations`)
 // is CopyVolumeSpec.ValidationRule.
 type CopyVolumeSpec struct {
-	Location                             string   `json:"location" validate:"required"`
-	TargetLocation                       string   `json:"targetLocation" validate:"required"`
-	VolumeIndex                          float64  `json:"volumeIndex" validate:"required"`
-	AcknowledgeDestinationVolumeDeletion *bool    `json:"acknowledgeDestinationVolumeDeletion,omitzero" validate:"default=false"`
-	TimeoutSeconds                       *float64 `json:"timeoutSeconds,omitzero" validate:"optional"`
-	TargetVolumeSet                      string   `json:"targetVolumeSet,omitzero" validate:"optional"`
-	TargetVolumeSetId                    string   `json:"targetVolumeSetId,omitzero" validate:"optional"`
-	TargetGvc                            string   `json:"targetGvc,omitzero" validate:"optional"`
-	Locations                            []string `json:"locations,omitzero" validate:"optional"`
+	Location                             string   `json:"location"`
+	TargetLocation                       string   `json:"targetLocation"`
+	VolumeIndex                          float64  `json:"volumeIndex"`
+	AcknowledgeDestinationVolumeDeletion *bool    `json:"acknowledgeDestinationVolumeDeletion,omitzero"`
+	TimeoutSeconds                       *float64 `json:"timeoutSeconds,omitzero"`
+	TargetVolumeSet                      string   `json:"targetVolumeSet,omitzero"`
+	TargetVolumeSetId                    string   `json:"targetVolumeSetId,omitzero"`
+	TargetGvc                            string   `json:"targetGvc,omitzero"`
+	Locations                            []string `json:"locations,omitzero"`
 }
 
 // CopyVolumeSideStatus is one actuator's half of a copy; each side writes only its own.
 type CopyVolumeSideStatus struct {
-	Stage                CopyVolumeSideStatusStage `json:"stage,omitzero" validate:"required"`
+	Stage                CopyVolumeSideStatusStage `json:"stage,omitzero"`
 	Messages             []string                  `json:"messages,omitzero"`
 	LockNames            []string                  `json:"lockNames,omitzero"`
 	TempStorageClassName string                    `json:"tempStorageClassName,omitzero"`
-	Complete             *bool                     `json:"complete,omitzero" validate:"default=false"`
-	CleanedUp            *bool                     `json:"cleanedUp,omitzero" validate:"default=false"`
+	Complete             *bool                     `json:"complete,omitzero"`
+	CleanedUp            *bool                     `json:"cleanedUp,omitzero"`
 }
 
 type CopyVolumeSideStatusStage string
@@ -459,7 +459,7 @@ type CopyVolumeStatus struct {
 	SourceInUse                 *bool                 `json:"sourceInUse,omitzero"`
 	BulkSyncTargetPodUid        string                `json:"bulkSyncTargetPodUid,omitzero"`
 	BulkSyncAttempt             *float64              `json:"bulkSyncAttempt,omitzero"`
-	BulkSyncCompletedAt         string                `json:"bulkSyncCompletedAt,omitzero" validate:"date"`
+	BulkSyncCompletedAt         string                `json:"bulkSyncCompletedAt,omitzero"`
 	BulkSyncProgressPercent     *float64              `json:"bulkSyncProgressPercent,omitzero"`
 	BulkSyncTransferredBytes    *float64              `json:"bulkSyncTransferredBytes,omitzero"`
 	BulkSyncRate                string                `json:"bulkSyncRate,omitzero"`
@@ -493,7 +493,7 @@ type ShrinkVolumeStatusOldVolumeAttributes map[string]string
 type ShrinkVolumeStatusNewVolumeAttributes map[string]string
 
 type ShrinkVolumeStatus struct {
-	Stage                   ShrinkVolumeStatusStage               `json:"stage,omitzero" validate:"required,default=create-volume,valid=create-volume|apply-presync-resources|inject-and-await-presync|apply-delta-source|commit-and-prepare-swap|shutdown-replica|await-replica-termination|await-data-ready|cleanup-k8s|fail"`
+	Stage                   ShrinkVolumeStatusStage               `json:"stage,omitzero"`
 	Messages                []string                              `json:"messages,omitzero"`
 	ClusterId               string                                `json:"clusterId,omitzero"`
 	ClusterIdByLocation     ShrinkVolumeStatusClusterIdByLocation `json:"clusterIdByLocation,omitzero"`
@@ -511,8 +511,8 @@ type ShrinkVolumeStatus struct {
 	PresyncTargetPodUid     string                                `json:"presyncTargetPodUid,omitzero"`
 	PresyncAttempt          *float64                              `json:"presyncAttempt,omitzero"`
 	PresyncProgressPercent  *float64                              `json:"presyncProgressPercent,omitzero"`
-	FinalSyncCompletedAt    string                                `json:"finalSyncCompletedAt,omitzero" validate:"date"`
-	AwaitDataReadySince     string                                `json:"awaitDataReadySince,omitzero" validate:"date"`
+	FinalSyncCompletedAt    string                                `json:"finalSyncCompletedAt,omitzero"`
+	AwaitDataReadySince     string                                `json:"awaitDataReadySince,omitzero"`
 }
 
 type SnapshotDeletionStatusStage string
@@ -524,12 +524,12 @@ const (
 )
 
 type SnapshotDeletionStatus struct {
-	Stage    SnapshotDeletionStatusStage `json:"stage,omitzero" validate:"default=pending,valid=pending|k8s-resources-created|deleted"`
+	Stage    SnapshotDeletionStatusStage `json:"stage,omitzero"`
 	Messages []string                    `json:"messages,omitzero"`
 }
 
 type StopReplicaSpec struct {
-	Location string `json:"location" validate:"required"`
+	Location string `json:"location"`
 	Replica  string `json:"replica,omitzero"`
 }
 
@@ -539,5 +539,5 @@ type StopReplicaStatus struct {
 	ClusterId               string                               `json:"clusterId,omitzero"`
 	ClusterIdByLocation     StopReplicaStatusClusterIdByLocation `json:"clusterIdByLocation,omitzero"`
 	PodCreatedByCommandLink string                               `json:"podCreatedByCommandLink,omitzero"`
-	PodId                   string                               `json:"podId" validate:"required"`
+	PodId                   string                               `json:"podId"`
 }

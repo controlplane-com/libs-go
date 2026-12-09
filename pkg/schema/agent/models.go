@@ -27,15 +27,15 @@ type AgentTags = base.Tags
 type HttpHttpsUri string
 
 type Agent struct {
-	Id           string       `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string       `json:"id,omitzero"`
 	Name         base.Name    `json:"name,omitzero"`
 	Kind         base.Kind    `json:"kind,omitzero"`
-	Version      *float64     `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string       `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         AgentTags    `json:"tags,omitzero" validate:"default={}"`
-	Created      string       `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string       `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links   `json:"links,omitzero" validate:"readOnly"`
+	Version      *float64     `json:"version,omitzero"`
+	Description  string       `json:"description,omitzero"`
+	Tags         AgentTags    `json:"tags,omitzero"`
+	Created      string       `json:"created,omitzero"`
+	LastModified string       `json:"lastModified,omitzero"`
+	Links        base.Links   `json:"links,omitzero"`
 	Status       *AgentStatus `json:"status,omitzero"`
 }
 
@@ -55,10 +55,10 @@ type AgentInfoEnv map[string]any
 type AgentInfo struct {
 	ProtocolVersion AgentInfoProtocolVersion `json:"protocolVersion,omitzero"`
 	InstanceId      string                   `json:"instanceId,omitzero"`
-	LastActive      string                   `json:"lastActive,omitzero" validate:"date,iso"`
+	LastActive      string                   `json:"lastActive,omitzero"`
 	Env             AgentInfoEnv             `json:"env,omitzero"`
-	PeerCount       *float64                 `json:"peerCount,omitzero" validate:"positive,integer"`
-	ServiceCount    *float64                 `json:"serviceCount,omitzero" validate:"positive,integer"`
+	PeerCount       *float64                 `json:"peerCount,omitzero"`
+	ServiceCount    *float64                 `json:"serviceCount,omitzero"`
 }
 
 type AgentStatusProtocolVersion string
@@ -89,9 +89,9 @@ func (BootstrapConfigProtocolVersion) EnumValues() []string {
 }
 
 type BootstrapConfig struct {
-	RegistrationToken string                         `json:"registrationToken" validate:"required"`
-	AgentId           string                         `json:"agentId" validate:"required"`
-	AgentLink         string                         `json:"agentLink" validate:"required"`
-	HubEndpoint       HttpHttpsUri                   `json:"hubEndpoint" validate:"required"`
+	RegistrationToken string                         `json:"registrationToken"`
+	AgentId           string                         `json:"agentId"`
+	AgentLink         string                         `json:"agentLink"`
+	HubEndpoint       HttpHttpsUri                   `json:"hubEndpoint"`
 	ProtocolVersion   BootstrapConfigProtocolVersion `json:"protocolVersion,omitzero"`
 }

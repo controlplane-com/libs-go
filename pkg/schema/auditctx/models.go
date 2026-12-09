@@ -23,15 +23,15 @@ const (
 type AuditContextStatus map[string]any
 
 type AuditContext struct {
-	Id           string             `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string             `json:"id,omitzero"`
 	Name         base.Name          `json:"name,omitzero"`
 	Kind         base.Kind          `json:"kind,omitzero"`
-	Version      *float64           `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string             `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         AuditContextTags   `json:"tags,omitzero" validate:"default={}"`
-	Created      string             `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string             `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links         `json:"links,omitzero" validate:"readOnly"`
+	Version      *float64           `json:"version,omitzero"`
+	Description  string             `json:"description,omitzero"`
+	Tags         AuditContextTags   `json:"tags,omitzero"`
+	Created      string             `json:"created,omitzero"`
+	LastModified string             `json:"lastModified,omitzero"`
+	Links        base.Links         `json:"links,omitzero"`
 	Status       AuditContextStatus `json:"status,omitzero"`
-	Origin       AuditContextOrigin `json:"origin,omitzero" validate:"valid=default|builtin,default=default"`
+	Origin       AuditContextOrigin `json:"origin,omitzero"`
 }

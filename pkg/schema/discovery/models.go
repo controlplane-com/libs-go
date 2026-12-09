@@ -5,10 +5,10 @@
 package discovery
 
 type DiscoveryEndpoints struct {
-	Billing           string `json:"billing,omitzero" validate:"uri"`
-	Console           string `json:"console,omitzero" validate:"uri"`
-	Browser           string `json:"browser,omitzero" validate:"uri"`
-	Hub               string `json:"hub,omitzero" validate:"uri"`
+	Billing           string `json:"billing,omitzero"`
+	Console           string `json:"console,omitzero"`
+	Browser           string `json:"browser,omitzero"`
+	Hub               string `json:"hub,omitzero"`
 	Registry          string `json:"registry,omitzero"`
 	Audit             string `json:"audit,omitzero"`
 	Logs              string `json:"logs,omitzero"`
@@ -22,7 +22,7 @@ type DiscoveryEndpoints struct {
 	TerraformExporter string `json:"terraform-exporter,omitzero"`
 	K8sCrdExporter    string `json:"k8s-crd-exporter,omitzero"`
 	Mcp               string `json:"mcp,omitzero"`
-	Auth              string `json:"auth,omitzero" validate:"uri"`
+	Auth              string `json:"auth,omitzero"`
 	Builder           string `json:"builder,omitzero"`
 }
 

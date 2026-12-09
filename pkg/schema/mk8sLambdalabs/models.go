@@ -37,7 +37,7 @@ type LambdalabsPool struct {
 	MaxPods      *mk8sCommon.MaxPods        `json:"maxPods,omitzero"`
 	MinSize      float64                    `json:"minSize"`
 	MaxSize      float64                    `json:"maxSize"`
-	InstanceType LambdalabsPoolInstanceType `json:"instanceType,omitzero" validate:"required"`
+	InstanceType LambdalabsPoolInstanceType `json:"instanceType,omitzero"`
 }
 
 type LambdalabsProviderRegion string
@@ -59,7 +59,7 @@ const (
 )
 
 type LambdalabsProvider struct {
-	Region             LambdalabsProviderRegion     `json:"region,omitzero" validate:"required"`
+	Region             LambdalabsProviderRegion     `json:"region,omitzero"`
 	TokenSecretLink    string                       `json:"tokenSecretLink"`
 	NodePools          []LambdalabsPool             `json:"nodePools,omitzero"`
 	SshKey             string                       `json:"sshKey"`

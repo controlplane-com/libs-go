@@ -38,12 +38,12 @@ type VmHost string
 type VmBase64 string
 
 type VmSpecBootDiskSourceOci struct {
-	Image VmImageLink `json:"image" validate:"required"`
+	Image VmImageLink `json:"image"`
 }
 
 type VmSpecBootDiskSourceHttp struct {
-	Url      VmHttpUrl  `json:"url" validate:"required"`
-	Checksum VmChecksum `json:"checksum,omitzero" validate:"max=160"`
+	Url      VmHttpUrl  `json:"url"`
+	Checksum VmChecksum `json:"checksum,omitzero"`
 }
 
 type VmSpecBootDiskSource struct {
@@ -52,7 +52,7 @@ type VmSpecBootDiskSource struct {
 }
 
 type VmSpecBootDiskPersist struct {
-	VolumeSet VmVolumeSetUri `json:"volumeSet" validate:"required"`
+	VolumeSet VmVolumeSetUri `json:"volumeSet"`
 }
 
 type VmSpecBootDiskBus string
@@ -68,13 +68,13 @@ func (VmSpecBootDiskBus) EnumValues() []string { return []string{"virtio", "sata
 type VmSpecBootDisk struct {
 	Source    *VmSpecBootDiskSource  `json:"source,omitzero"`
 	Persist   *VmSpecBootDiskPersist `json:"persist,omitzero"`
-	Bus       VmSpecBootDiskBus      `json:"bus,omitzero" validate:"default=virtio"`
-	BootOrder *float64               `json:"bootOrder,omitzero" validate:"integer,min=1,max=16,default=1"`
+	Bus       VmSpecBootDiskBus      `json:"bus,omitzero"`
+	BootOrder *float64               `json:"bootOrder,omitzero"`
 }
 
 type VmSpecCpu struct {
-	Sockets *float64 `json:"sockets,omitzero" validate:"integer,min=1,max=32"`
-	Threads *float64 `json:"threads,omitzero" validate:"integer,min=1,max=8"`
+	Sockets *float64 `json:"sockets,omitzero"`
+	Threads *float64 `json:"threads,omitzero"`
 }
 
 type VmSpecFirmwareBootloader string
@@ -87,18 +87,18 @@ const (
 func (VmSpecFirmwareBootloader) EnumValues() []string { return []string{"bios", "efi"} }
 
 type VmSpecFirmwareSmbios struct {
-	Manufacturer string `json:"manufacturer,omitzero" validate:"max=64"`
-	Product      string `json:"product,omitzero" validate:"max=64"`
-	Version      string `json:"version,omitzero" validate:"max=64"`
-	Sku          string `json:"sku,omitzero" validate:"max=64"`
-	Family       string `json:"family,omitzero" validate:"max=64"`
+	Manufacturer string `json:"manufacturer,omitzero"`
+	Product      string `json:"product,omitzero"`
+	Version      string `json:"version,omitzero"`
+	Sku          string `json:"sku,omitzero"`
+	Family       string `json:"family,omitzero"`
 }
 
 type VmSpecFirmware struct {
-	Bootloader VmSpecFirmwareBootloader `json:"bootloader,omitzero" validate:"default=efi"`
-	SecureBoot *bool                    `json:"secureBoot,omitzero" validate:"default=false"`
-	Uuid       string                   `json:"uuid,omitzero" validate:"uuid"`
-	Serial     string                   `json:"serial,omitzero" validate:"max=64"`
+	Bootloader VmSpecFirmwareBootloader `json:"bootloader,omitzero"`
+	SecureBoot *bool                    `json:"secureBoot,omitzero"`
+	Uuid       string                   `json:"uuid,omitzero"`
+	Serial     string                   `json:"serial,omitzero"`
 	Smbios     *VmSpecFirmwareSmbios    `json:"smbios,omitzero"`
 }
 
@@ -112,14 +112,14 @@ const (
 func (VmSpecGuestOs) EnumValues() []string { return []string{"linux", "windows"} }
 
 type VmSpecNetworks struct {
-	Name VmNetName `json:"name,omitzero" validate:"max=15,default=default"`
+	Name VmNetName `json:"name,omitzero"`
 }
 
 type VmSpecCloudInit struct {
-	UserData            string       `json:"userData,omitzero" validate:"max=16384"`
-	UserDataBase64      VmBase64     `json:"userDataBase64,omitzero" validate:"max=22000"`
+	UserData            string       `json:"userData,omitzero"`
+	UserDataBase64      VmBase64     `json:"userDataBase64,omitzero"`
 	UserDataSecret      SecretLink   `json:"userDataSecret,omitzero"`
-	SshPublicKeySecrets []SecretLink `json:"sshPublicKeySecrets,omitzero" validate:"max=8"`
+	SshPublicKeySecrets []SecretLink `json:"sshPublicKeySecrets,omitzero"`
 }
 
 type VmSpecAccessCredentialsDeliveryMethod string
@@ -134,9 +134,9 @@ func (VmSpecAccessCredentialsDeliveryMethod) EnumValues() []string {
 }
 
 type VmSpecAccessCredentials struct {
-	SshPublicKeySecret SecretLink                            `json:"sshPublicKeySecret" validate:"required"`
-	Users              []VmUser                              `json:"users" validate:"min=1,max=16,required"`
-	DeliveryMethod     VmSpecAccessCredentialsDeliveryMethod `json:"deliveryMethod,omitzero" validate:"default=qemuGuestAgent"`
+	SshPublicKeySecret SecretLink                            `json:"sshPublicKeySecret"`
+	Users              []VmUser                              `json:"users"`
+	DeliveryMethod     VmSpecAccessCredentialsDeliveryMethod `json:"deliveryMethod,omitzero"`
 }
 
 type VmSpecRunStrategy string
@@ -153,19 +153,19 @@ func (VmSpecRunStrategy) EnumValues() []string {
 }
 
 type VmSpecClock struct {
-	Timezone string `json:"timezone,omitzero" validate:"max=64,default=UTC"`
+	Timezone string `json:"timezone,omitzero"`
 }
 
 type VmSpec struct {
-	BootDisk          *VmSpecBootDisk           `json:"bootDisk,omitzero" validate:"default={}"`
+	BootDisk          *VmSpecBootDisk           `json:"bootDisk,omitzero"`
 	Cpu               *VmSpecCpu                `json:"cpu,omitzero"`
-	Firmware          *VmSpecFirmware           `json:"firmware,omitzero" validate:"default={}"`
-	GuestOS           VmSpecGuestOs             `json:"guestOS,omitzero" validate:"default=linux"`
-	Networks          []VmSpecNetworks          `json:"networks,omitzero" validate:"max=1"`
+	Firmware          *VmSpecFirmware           `json:"firmware,omitzero"`
+	GuestOS           VmSpecGuestOs             `json:"guestOS,omitzero"`
+	Networks          []VmSpecNetworks          `json:"networks,omitzero"`
 	CloudInit         *VmSpecCloudInit          `json:"cloudInit,omitzero"`
-	AccessCredentials []VmSpecAccessCredentials `json:"accessCredentials,omitzero" validate:"max=8"`
-	RunStrategy       VmSpecRunStrategy         `json:"runStrategy,omitzero" validate:"default=Always"`
-	Clock             *VmSpecClock              `json:"clock,omitzero" validate:"default={}"`
-	Hostname          VmHost                    `json:"hostname,omitzero" validate:"max=63"`
-	Subdomain         VmHost                    `json:"subdomain,omitzero" validate:"max=63"`
+	AccessCredentials []VmSpecAccessCredentials `json:"accessCredentials,omitzero"`
+	RunStrategy       VmSpecRunStrategy         `json:"runStrategy,omitzero"`
+	Clock             *VmSpecClock              `json:"clock,omitzero"`
+	Hostname          VmHost                    `json:"hostname,omitzero"`
+	Subdomain         VmHost                    `json:"subdomain,omitzero"`
 }

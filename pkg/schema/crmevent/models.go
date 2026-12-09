@@ -4,40 +4,40 @@ package crmevent
 
 type CrmEventPayloadOrgCreated struct {
 	Version   float64 `json:"version"`
-	Name      string  `json:"name,omitzero" validate:"required"`
-	AccountId string  `json:"accountId,omitzero" validate:"required"`
+	Name      string  `json:"name,omitzero"`
+	AccountId string  `json:"accountId,omitzero"`
 }
 
 type CrmEventPayloadOrgUserCreated struct {
 	Version   float64 `json:"version"`
-	Org       string  `json:"org,omitzero" validate:"required"`
-	AccountId string  `json:"accountId,omitzero" validate:"required"`
-	Email     string  `json:"email,omitzero" validate:"required"`
+	Org       string  `json:"org,omitzero"`
+	AccountId string  `json:"accountId,omitzero"`
+	Email     string  `json:"email,omitzero"`
 }
 
 type CrmEventPayloadOrgUserRemoved struct {
 	Version   float64 `json:"version"`
-	Org       string  `json:"org,omitzero" validate:"required"`
-	AccountId string  `json:"accountId,omitzero" validate:"required"`
-	Email     string  `json:"email,omitzero" validate:"required"`
+	Org       string  `json:"org,omitzero"`
+	AccountId string  `json:"accountId,omitzero"`
+	Email     string  `json:"email,omitzero"`
 }
 
 type CrmEventPayloadAccountCreated struct {
 	Version float64 `json:"version"`
-	Name    string  `json:"name,omitzero" validate:"required"`
-	Id      string  `json:"id,omitzero" validate:"required"`
+	Name    string  `json:"name,omitzero"`
+	Id      string  `json:"id,omitzero"`
 }
 
 type CrmEventPayloadAccountUserCreated struct {
 	Version   float64 `json:"version"`
-	AccountId string  `json:"accountId,omitzero" validate:"required"`
-	Email     string  `json:"email,omitzero" validate:"required"`
+	AccountId string  `json:"accountId,omitzero"`
+	Email     string  `json:"email,omitzero"`
 }
 
 type CrmEventPayloadAccountUserRemoved struct {
 	Version   float64 `json:"version"`
-	AccountId string  `json:"accountId,omitzero" validate:"required"`
-	Email     string  `json:"email,omitzero" validate:"required"`
+	AccountId string  `json:"accountId,omitzero"`
+	Email     string  `json:"email,omitzero"`
 }
 
 type CrmEventPayload struct {
@@ -52,6 +52,6 @@ type CrmEventPayload struct {
 type CrmEvent struct {
 	Id        string           `json:"id,omitzero"`
 	Created   string           `json:"created,omitzero"`
-	Delivered string           `json:"delivered,omitzero" validate:"date"`
+	Delivered string           `json:"delivered,omitzero"`
 	Payload   *CrmEventPayload `json:"payload,omitzero"`
 }

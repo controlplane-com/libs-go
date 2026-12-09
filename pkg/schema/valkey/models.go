@@ -22,25 +22,25 @@ type ValkeyReplicas float64
 
 // ValkeyOptions ports `ValkeyOptions` (valkey.ts:7).
 type ValkeyOptions struct {
-	Memory   ValkeyMemory    `json:"memory,omitzero" validate:"default=256Mi"`
-	Cpu      ValkeyCpu       `json:"cpu,omitzero" validate:"default=50m"`
-	Suspend  *bool           `json:"suspend,omitzero" validate:"default=false"`
-	Replicas *ValkeyReplicas `json:"replicas,omitzero" validate:"integer,min=3"`
+	Memory   ValkeyMemory    `json:"memory,omitzero"`
+	Cpu      ValkeyCpu       `json:"cpu,omitzero"`
+	Suspend  *bool           `json:"suspend,omitzero"`
+	Replicas *ValkeyReplicas `json:"replicas,omitzero"`
 }
 
 // ValkeyLocalOptions ports `ValkeyOptions.append({location})` (valkey.ts:18).
 type ValkeyLocalOptions struct {
-	Memory   ValkeyMemory       `json:"memory,omitzero" validate:"default=256Mi"`
-	Cpu      ValkeyCpu          `json:"cpu,omitzero" validate:"default=50m"`
-	Suspend  *bool              `json:"suspend,omitzero" validate:"default=false"`
-	Replicas *ValkeyReplicas    `json:"replicas,omitzero" validate:"integer,min=3"`
+	Memory   ValkeyMemory       `json:"memory,omitzero"`
+	Cpu      ValkeyCpu          `json:"cpu,omitzero"`
+	Suspend  *bool              `json:"suspend,omitzero"`
+	Replicas *ValkeyReplicas    `json:"replicas,omitzero"`
 	Location ValkeyLocationLink `json:"location,omitzero"`
 }
 
 // ValkeyPersistenceOptions ports `ValkeyPersistenceOptions` (valkey.ts:22).
 type ValkeyPersistenceOptions struct {
-	Enabled  *bool    `json:"enabled,omitzero" validate:"default=false"`
-	Capacity *float64 `json:"capacity,omitzero" validate:"required,default=10,integer,min=10"`
+	Enabled  *bool    `json:"enabled,omitzero"`
+	Capacity *float64 `json:"capacity,omitzero"`
 }
 
 type ValkeySpecMode string
@@ -54,12 +54,12 @@ type ValkeySpecEvictionPolicy string
 
 // ValkeySpec ports `ValkeySpec` (valkey.ts:31).
 type ValkeySpec struct {
-	Mode                  ValkeySpecMode            `json:"mode,omitzero" validate:"required,valid=sentinel|cluster"`
+	Mode                  ValkeySpecMode            `json:"mode,omitzero"`
 	Persistence           *ValkeyPersistenceOptions `json:"persistence,omitzero"`
-	DefaultOptions        ValkeyOptions             `json:"defaultOptions" validate:"required"`
+	DefaultOptions        ValkeyOptions             `json:"defaultOptions"`
 	LocalOptions          []ValkeyLocalOptions      `json:"localOptions,omitzero"`
-	EvictionPolicy        ValkeySpecEvictionPolicy  `json:"evictionPolicy,omitzero" validate:"valid=noeviction|allkey-lru|allkeys-lfu|volatile-lru|volatile-lfu|allkeys-random|volatile-random|volatile-ttl"`
-	AdvancedConfiguration string                    `json:"advancedConfiguration,omitzero" validate:"default=,allow="`
+	EvictionPolicy        ValkeySpecEvictionPolicy  `json:"evictionPolicy,omitzero"`
+	AdvancedConfiguration string                    `json:"advancedConfiguration,omitzero"`
 }
 
 // ValkeyStatus ports `Joi.object({})`.
@@ -68,8 +68,8 @@ type ValkeyStatus struct{}
 // Valkey ports `Valkey = Joi.object({name, gvc, spec, status})` (valkey.ts:42).
 // NOTE: valkey is a plain object (NOT Base.keys); name is Name.max(49).
 type Valkey struct {
-	Name   base.Name     `json:"name,omitzero" validate:"max=49"`
-	Gvc    any           `json:"gvc,omitzero" validate:"allow="`
+	Name   base.Name     `json:"name,omitzero"`
+	Gvc    any           `json:"gvc,omitzero"`
 	Spec   *ValkeySpec   `json:"spec,omitzero"`
 	Status *ValkeyStatus `json:"status,omitzero"`
 }

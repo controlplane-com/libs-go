@@ -37,11 +37,11 @@ type User struct {
 	Id           string     `json:"id,omitzero"`
 	Name         string     `json:"name,omitzero"`
 	Kind         UserKind   `json:"kind,omitzero"`
-	Version      *float64   `json:"version,omitzero" validate:"positive"`
-	Tags         UserTags   `json:"tags,omitzero" validate:"default={}"`
-	Created      string     `json:"created,omitzero" validate:"date"`
-	LastModified string     `json:"lastModified,omitzero" validate:"date"`
+	Version      *float64   `json:"version,omitzero"`
+	Tags         UserTags   `json:"tags,omitzero"`
+	Created      string     `json:"created,omitzero"`
+	LastModified string     `json:"lastModified,omitzero"`
 	Links        base.Links `json:"links,omitzero"`
 	Idp          string     `json:"idp,omitzero"`
-	Email        string     `json:"email,omitzero" validate:"email,trim"`
+	Email        string     `json:"email,omitzero"`
 }

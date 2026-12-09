@@ -10,6 +10,6 @@ package statefulSet
 import "github.com/controlplane-com/libs-go/pkg/schema/volumeSet"
 
 type StatefulSetStatus struct {
-	ReplicaCount *float64                   `json:"replicaCount,omitzero" validate:"integer"`
+	ReplicaCount *float64                   `json:"replicaCount,omitzero"`
 	VolumeSet    *volumeSet.VolumeSetStatus `json:"volumeSet,omitzero"`
 }

@@ -21,8 +21,8 @@ const (
 )
 
 type ClusterSpec struct {
-	Version   ClusterSpecVersion    `json:"version,omitzero" validate:"valid=1.14.1"`
-	Locations []SpicedbLocationLink `json:"locations,omitzero" validate:"sort,min=1,dedupe"`
+	Version   ClusterSpecVersion    `json:"version,omitzero"`
+	Locations []SpicedbLocationLink `json:"locations,omitzero"`
 }
 
 // ClusterStatus ports `Joi.object({externalEndpoint}).unknown(true)`.
@@ -37,22 +37,22 @@ const (
 )
 
 type SpicedbClusterSpec struct {
-	Version   SpicedbClusterSpecVersion `json:"version,omitzero" validate:"valid=1.14.1"`
-	Locations []SpicedbLocationLink     `json:"locations,omitzero" validate:"sort,min=1,dedupe"`
+	Version   SpicedbClusterSpecVersion `json:"version,omitzero"`
+	Locations []SpicedbLocationLink     `json:"locations,omitzero"`
 }
 
 // SpicedbCluster ports `Base.keys({spec: required, alias: optional readOnly, status})`.
 type SpicedbCluster struct {
-	Id           string             `json:"id,omitzero" validate:"uuid,readOnly"`
+	Id           string             `json:"id,omitzero"`
 	Name         base.Name          `json:"name,omitzero"`
 	Kind         base.Kind          `json:"kind,omitzero"`
-	Version      *float64           `json:"version,omitzero" validate:"positive,integer,readOnly"`
-	Description  string             `json:"description,omitzero" validate:"trim,max=250,allow="`
-	Tags         SpicedbClusterTags `json:"tags,omitzero" validate:"default={}"`
-	Created      string             `json:"created,omitzero" validate:"date,readOnly"`
-	LastModified string             `json:"lastModified,omitzero" validate:"date,readOnly"`
-	Links        base.Links         `json:"links,omitzero" validate:"readOnly"`
-	Spec         SpicedbClusterSpec `json:"spec" validate:"required"`
-	Alias        string             `json:"alias,omitzero" validate:"readOnly"`
+	Version      *float64           `json:"version,omitzero"`
+	Description  string             `json:"description,omitzero"`
+	Tags         SpicedbClusterTags `json:"tags,omitzero"`
+	Created      string             `json:"created,omitzero"`
+	LastModified string             `json:"lastModified,omitzero"`
+	Links        base.Links         `json:"links,omitzero"`
+	Spec         SpicedbClusterSpec `json:"spec"`
+	Alias        string             `json:"alias,omitzero"`
 	Status       *ClusterStatus     `json:"status,omitzero"`
 }
