@@ -23,6 +23,14 @@ type DomainError struct {
 	Kind    ErrorKind
 	Message string
 	Cause   error
+	// Reason is the stable, machine-readable cause; clients match on it, never on Message.
+	Reason string
+}
+
+// WithReason sets the stable reason clients match on; call it only on a freshly built error.
+func (e *DomainError) WithReason(reason string) *DomainError {
+	e.Reason = reason
+	return e
 }
 
 func (e *DomainError) Error() string {

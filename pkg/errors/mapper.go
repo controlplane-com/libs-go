@@ -1,6 +1,9 @@
 package errors
 
-import "net/http"
+import (
+	"errors"
+	"net/http"
+)
 
 // ToHTTPStatus maps an error to an HTTP status code.
 // This should ONLY be called at the controller/transport layer.
@@ -9,8 +12,8 @@ func ToHTTPStatus(err error) int {
 		return http.StatusOK
 	}
 
-	// Check for DomainError first
-	if de, ok := err.(*DomainError); ok {
+	var de *DomainError
+	if errors.As(err, &de) {
 		switch de.Kind {
 		case ErrKindValidation:
 			return http.StatusBadRequest
@@ -54,5 +57,13 @@ func ToErrorCode(err error) ErrorCode {
 		return ec
 	}
 
-	return NewErrorCode(err.Error(), ToHTTPStatus(err))
+	reason := ""
+	var de *DomainError
+	if errors.As(err, &de) {
+		reason = de.Reason
+		if reason == "" {
+			reason = string(de.Kind)
+		}
+	}
+	return NewErrorCodeWithReason(err.Error(), ToHTTPStatus(err), reason)
 }

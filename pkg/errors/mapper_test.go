@@ -1,7 +1,9 @@
 package errors
 
 import (
+	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"testing"
 )
@@ -123,5 +125,32 @@ func TestToErrorCodeNil(t *testing.T) {
 	result := ToErrorCode(nil)
 	if result != nil {
 		t.Errorf("ToErrorCode(nil) should return nil, got %v", result)
+	}
+}
+
+func TestToErrorCodeReason(t *testing.T) {
+	tests := []struct {
+		name     string
+		err      error
+		expected string
+	}{
+		{name: "domain error with a reason", err: Validation("bad code").WithReason("code_incorrect"), expected: `{"code":400,"reason":"code_incorrect","error":"bad code"}`},
+		{name: "domain error takes its kind", err: RateLimited("slow down"), expected: `{"code":429,"reason":"rate_limited","error":"slow down"}`},
+		{name: "legacy error code takes its status", err: NewErrorCode("nope", http.StatusForbidden), expected: `{"code":403,"reason":"forbidden","error":"nope"}`},
+		{name: "legacy error code with a reason", err: NewErrorCodeWithReason("nope", http.StatusForbidden, "target_account_not_paying"), expected: `{"code":403,"reason":"target_account_not_paying","error":"nope"}`},
+		{name: "wrapped domain error keeps its status and reason", err: fmt.Errorf("move: %w", Forbidden("no").WithReason("target_account_not_paying")), expected: `{"code":403,"reason":"target_account_not_paying","error":"move: no"}`},
+		{name: "unmapped status", err: NewErrorCode("bad gateway", http.StatusBadGateway), expected: `{"code":502,"reason":"internal","error":"bad gateway"}`},
+		{name: "plain error", err: errors.New("boom"), expected: `{"code":500,"reason":"internal","error":"boom"}`},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			body, err := json.Marshal(ToErrorCode(tt.err))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if string(body) != tt.expected {
+				t.Errorf("got %s, want %s", body, tt.expected)
+			}
+		})
 	}
 }
