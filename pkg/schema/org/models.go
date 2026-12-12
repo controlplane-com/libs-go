@@ -36,6 +36,7 @@ type OrgStatus struct {
 	AccountLink    OrgAccountLink `json:"accountLink,omitzero"`
 	Active         *bool          `json:"active,omitzero"`
 	EndpointPrefix string         `json:"endpointPrefix,omitzero"`
+	Plan           string         `json:"plan,omitzero"`
 }
 
 type AuthConfig struct {

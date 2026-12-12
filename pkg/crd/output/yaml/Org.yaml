@@ -467,6 +467,8 @@ spec:
                 type: object
               phase:
                 type: string
+              plan:
+                type: string
             type: object
           tags:
             additionalProperties:
