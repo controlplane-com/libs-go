@@ -1,7 +1,7 @@
 package time_utils
 
 import (
-	"math"
+	"cmp"
 	"time"
 )
 
@@ -22,26 +22,34 @@ type directionalTime struct {
 }
 
 func (d directionalTime) lt(o directionalTime) bool {
-	return d.number() < o.number()
+	return d.compare(o) < 0
 }
 
 func (d directionalTime) lte(o directionalTime) bool {
-	return d.number() <= o.number()
+	return d.compare(o) <= 0
 }
 
 func (d directionalTime) gt(o directionalTime) bool {
-	return d.number() > o.number()
+	return d.compare(o) > 0
 }
 
 func (d directionalTime) gte(o directionalTime) bool {
-	return d.number() >= o.number()
+	return d.compare(o) >= 0
 }
 
-func (d directionalTime) number() float64 {
-	if d.Time != zero {
-		return float64(d.UnixNano())
+func (d directionalTime) compare(o directionalTime) int {
+	if di, oi := d.infinity(), o.infinity(); di != 0 || oi != 0 {
+		return cmp.Compare(di, oi)
 	}
-	return math.Inf(d.forward)
+	return d.Time.Compare(o.Time)
+}
+
+// infinity is the zero time's direction, else 0.
+func (d directionalTime) infinity() int {
+	if d.Time.IsZero() {
+		return d.forward
+	}
+	return 0
 }
 
 func TimeBetweenInclusive(now time.Time, startTime time.Time, endTime time.Time) bool {
@@ -73,10 +81,7 @@ func PtrCompare(a *time.Time, b *time.Time) bool {
 }
 
 func IsZero(a *time.Time) bool {
-	if a == nil {
-		return true
-	}
-	return *a == zero
+	return a == nil || a.IsZero()
 }
 
 func Zero() *time.Time {
@@ -85,7 +90,7 @@ func Zero() *time.Time {
 }
 
 func PtrTo(t time.Time) *time.Time {
-	if t == zero {
+	if t.IsZero() {
 		return nil
 	}
 	return &t
@@ -99,14 +104,14 @@ func Copy(t *time.Time) *time.Time {
 }
 
 func lessThanEnd(toTest time.Time, endTime time.Time) bool {
-	if endTime == zero {
+	if endTime.IsZero() {
 		return true
 	}
 	return toTest.Before(endTime)
 }
 
 func lessThanEqualEnd(toTest time.Time, endTime time.Time) bool {
-	if endTime == zero {
+	if endTime.IsZero() {
 		return true
 	}
 	return !toTest.After(endTime)
@@ -121,15 +126,15 @@ func lessThanEqualStart(toTest time.Time, startTime time.Time) bool {
 }
 
 func greaterThanEnd(toTest time.Time, endTime time.Time) bool {
-	if endTime == zero {
+	if endTime.IsZero() {
 		return false
 	}
 	return toTest.After(endTime)
 }
 
 func greaterThanEqualEnd(toTest time.Time, endTime time.Time) bool {
-	if endTime == zero {
-		return toTest == zero
+	if endTime.IsZero() {
+		return toTest.IsZero()
 	}
 	return !toTest.Before(endTime)
 }
