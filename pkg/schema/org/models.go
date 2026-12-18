@@ -154,6 +154,8 @@ type OrgConfig struct {
 	AwsPrivateLinks    StringDedupeList  `json:"awsPrivateLinks,omitzero"`
 	GcpServiceConnects StringDedupeList  `json:"gcpServiceConnects,omitzero"`
 	QuotaOverrides     QuotaOverrideList `json:"quotaOverrides,omitzero"`
+	IstioShards        OrgIstioShards    `json:"istioShards,omitzero"`
+	Clusters           OrgConfigClusters `json:"clusters,omitzero"`
 }
 
 // --- validation leaf & collection types (ValidationRule methods live in validate.go) ---
@@ -178,6 +180,21 @@ type DomainNameList []DomainName
 // StringDedupeList ports the OrgConfig aws/gcp `custom=dedupeEmpty` string lists:
 // an array of strings with duplicates removed in place.
 type StringDedupeList []string
+
+// OrgIstioShards is OrgConfig.istioShards: the org's istio shard per location name and cluster id.
+type OrgIstioShards map[string]OrgClusterIstioShards
+
+// OrgClusterIstioShards is the org's istio shard per cluster id of one location.
+type OrgClusterIstioShards map[string]IstioShardName
+
+// IstioShardName is "default" or a shard number.
+type IstioShardName string
+
+// OrgConfigClusters ports OrgConfig.clusters: location name to cluster ids.
+type OrgConfigClusters map[string]ClusterIdList
+
+// ClusterIdList ports the OrgConfig.clusters values: a non-empty list of cluster ids, duplicates removed.
+type ClusterIdList []string
 
 // QuotaOverrideList ports OrgConfig.quotaOverrides `custom=dedupeEmpty,custom=
 // sortByName`: dedupe (makeUnique with no key) then sort by the "name" field.

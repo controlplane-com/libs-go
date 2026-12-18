@@ -46,6 +46,8 @@ spec:
                 type: object
               tag:
                 type: string
+              type:
+                type: string
             type: object
           status:
             properties:

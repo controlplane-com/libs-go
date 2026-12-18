@@ -119,10 +119,13 @@ type AzureRoleAssignment struct {
 
 // --- gcp ---
 
+// GcpConditionExpression is an IAM condition in CEL, naming only IAM attributes.
+type GcpConditionExpression string
+
 type GcpCondition struct {
-	Title       string `json:"title"`
-	Description string `json:"description,omitzero"`
-	Expression  string `json:"expression"`
+	Title       string                 `json:"title"`
+	Description string                 `json:"description,omitzero"`
+	Expression  GcpConditionExpression `json:"expression"`
 }
 
 type GcpIdentityBindings struct {

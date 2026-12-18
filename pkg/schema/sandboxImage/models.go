@@ -3,7 +3,7 @@
  * replacing the joi-to-go emission.
  *
  * `validate:` struct tags carry the rules validate.Reflect can express; the
- * ImageTag pattern, the two link types and the phase enum live in validate.go.
+ * ImageTag pattern lives in validate.go.
  * See go-libs/schema/ipSet/models.go for the tag DSL.
  */
 
@@ -14,10 +14,6 @@ import "github.com/controlplane-com/libs-go/pkg/schema/base"
 // ImageTag ports `Joi.string().regex(/^[a-zA-Z0-9_][a-zA-Z0-9_\-.]*$/).max(128)` —
 // the tag of the built image, an OCI tag without the leading separator classes.
 type ImageTag string
-
-// OrgImageLink ports `LocalLink.custom(toKind('image'))`: the org image the latest
-// successful build produced.
-type OrgImageLink string
 
 // SandboxImageTags aliases base.Tags so the reflection base-type registry resolves
 // it to the shared TagsRule.
@@ -60,7 +56,7 @@ func (SandboxImageStatusPhase) EnumValues() []string {
 
 type SandboxImageStatus struct {
 	Phase            SandboxImageStatusPhase `json:"phase,omitzero"`
-	ImageLink        OrgImageLink            `json:"imageLink,omitzero"`
+	ImageLink        string                  `json:"imageLink,omitzero"`
 	ImageRef         string                  `json:"imageRef,omitzero"`
 	BuildId          string                  `json:"buildId,omitzero"`
 	BuiltFingerprint string                  `json:"builtFingerprint,omitzero"`

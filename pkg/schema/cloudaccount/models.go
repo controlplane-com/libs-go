@@ -12,7 +12,10 @@
 
 package cloudaccount
 
-import "github.com/controlplane-com/libs-go/pkg/schema/base"
+import (
+	"github.com/controlplane-com/libs-go/pkg/schema/base"
+	"github.com/controlplane-com/libs-go/pkg/schema/identity"
+)
 
 // AwsRoleArn is an AWS IAM role ARN — the strongly-typed replacement for the
 // `pattern=cloudAccountAwsRoleArn` tag (Joi.string().regex(awsRoleArnRe)).
@@ -74,6 +77,14 @@ type CloudAccount struct {
 type GcpConfig struct {
 	ProjectId          GcpProjectId          `json:"projectId"`
 	BridgeAccountEmail GcpBridgeAccountEmail `json:"bridgeAccountEmail,omitzero"`
+	// roles Control Plane may grant on the project, and the condition each is capped with
+	ProjectBoundaryBindings []GcpBoundaryBinding `json:"projectBoundaryBindings,omitzero"`
+}
+
+// GcpBoundaryBinding is one binding Control Plane may write on the project.
+type GcpBoundaryBinding struct {
+	Roles     []identity.GcpRoleName `json:"roles"`
+	Condition *identity.GcpCondition `json:"condition,omitzero"`
 }
 
 type InstructionsData map[string]any
