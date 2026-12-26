@@ -41,6 +41,7 @@ type WorkloadConfigSeccomp struct {
 type WorkloadConfig struct {
 	Scheduling         *WorkloadConfigScheduling        `json:"scheduling,omitzero"`
 	ThinProvision      *float64                         `json:"thinProvision,omitzero"`
+	Runtime            string                           `json:"runtime,omitzero"`
 	PodZoneMap         WorkloadConfigPodZoneMap         `json:"podZoneMap,omitzero"`
 	LocationPodZoneMap WorkloadConfigLocationPodZoneMap `json:"locationPodZoneMap,omitzero"`
 	Proxy              *WorkloadConfigProxy             `json:"proxy,omitzero"`
